@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Main App Icon Background -->
+    <path
+        android:fillColor="#FF5722"
+        android:pathData="M10,10 L98,10 L98,98 L10,98 Z" /> <!-- Square Background -->
+
+    <!-- Badge (Small Circle at Bottom Right) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:translateX="60"
+        android:translateY="60"
+        android:pathData="M20,10 A10,10 0 1,1 40,10 A10,10 0 1,1 20,10 Z" />
+</vector>
