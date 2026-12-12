@@ -1,23 +1,5 @@
 // // ignore_for_file: unnecessary_null_comparison, unnecessary_string_interpolations, prefer_const_constructors_in_immutables, unnecessary_type_check, prefer_typing_uninitialized_variables, avoid_print, prefer_final_fields, prefer_iterable_wheretype, prefer_const_constructors, deprecated_member_use, prefer_const_literals_to_create_immutables, library_private_types_in_public_api, use_build_context_synchronously, unused_element, curly_braces_in_flow_control_structures, unused_import
-// _BoLFVuWD4iXiEzdRKwWmowSSx0oLi34Canl5Rjp94M
 // ignore_for_file: use_build_context_synchronously, deprecated_member_use, avoid_print, curly_braces_in_flow_control_structures
-
-// https://2captcha.com/demo/cloudflare-turnstile
-
-// https://www.cloudflare.com/products/turnstile/
-
-//106349292
-// bluetoothctl connect 87:77:1F:27:09:AC
-// bluetoothctl scan on
-// git add -A
-// git status
-// git commit -m "2.1.1 a good version"
-// rafaybaloch.com
-
-
-// The webpage at https://www.youtube.com/live_chat?continuation=0ofMyAOEARpeQ2lrcUp3b1lWVU15ZDB0bWFteHBiMDlEVEZBMGVGRk5UMWRPWTJkbkVndFdhMkprZGpFd1pVWmpTUm9UNnFqZHVRRU5DZ3RXYTJKa2RqRXdaVVpqU1NBQk1BQSUzRDABggEMCAQYAiAAKAAwADgAiAEBoAGpzqHsp5uYA6gBALIBAA%253D%253D&dark_theme=true&authuser=0 might be temporarily down or it may have moved permanently to a new web address.
-
-
 
 
 import 'dart:async';
