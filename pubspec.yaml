@@ -73,10 +73,7 @@ dependencies:
   collection: ^1.19.0
   file_picker: ^10.2.4
   flutter_launcher_icons: ^0.14.4
-  in_app_update: ^5.0.0
-  in_app_purchase: ^3.3.1
   android_id: ^1.0.0
-  in_app_purchase_android: ^0.5.5
 
 
 

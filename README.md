@@ -78,3 +78,7 @@ Fonts in the fonts folder belong to their respective owners and are NOT covered 
 <img src="https://capsule-render.vercel.app/api?type=waving&height=120&color=0:2B1A05,100:FF7D03&section=footer" width="100%" alt="">
 
 </div>
+
+## Note on the Google Play build
+
+This repository is the Google-free version of Pesums. The Google Play build also has an optional "Support Pesums" in-app purchase and Google Play's update prompt. Both use proprietary Google libraries, so they are left out here. Everything else, including the Shield, comes from the same code base.

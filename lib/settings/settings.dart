@@ -4,7 +4,6 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
-import 'package:in_app_update/in_app_update.dart';
 import 'package:pesums/Tabs/support.dart';
 
 import 'package:pesums/main.dart';
@@ -110,82 +109,10 @@ class Settings extends StatefulWidget {
 class SettingsState extends State<Settings> {
   LanguageManager get languageManager => Get.find<LanguageManager>();
 
-// ===== PLAY STORE UPDATE (Google's own UI) =====
-  static bool _playUpdateChecked = false;
-  StreamSubscription<InstallStatus>? _updateSub;
-
-  Future<void> checkPlayUpdate() async {
-    if (_playUpdateChecked) return;
-    _playUpdateChecked = true;
-    try {
-      final info = await InAppUpdate.checkForUpdate();
-
-      // Update already downloaded earlier, but the app was never restarted
-      if (info.installStatus == InstallStatus.downloaded) {
-        _showUpdateReadySnackbar();
-        return;
-      }
-
-      if (info.updateAvailability != UpdateAvailability.updateAvailable) return;
-      if (!info.flexibleUpdateAllowed) return;
-
-      // Listen BEFORE starting, so the "downloaded" event cannot be missed
-      _updateSub?.cancel();
-      _updateSub = InAppUpdate.installUpdateListener.listen((status) {
-        if (status == InstallStatus.downloaded) {
-          _updateSub?.cancel();
-          _updateSub = null;
-          _showUpdateReadySnackbar();
-        } else if (status == InstallStatus.failed ||
-            status == InstallStatus.canceled) {
-          _updateSub?.cancel();
-          _updateSub = null;
-        }
-      });
-
-      // This line makes Google Play show ITS OWN "Update available" sheet
-      final result = await InAppUpdate.startFlexibleUpdate();
-      if (result != AppUpdateResult.success) {
-        _updateSub?.cancel();
-        _updateSub = null;
-      }
-    } catch (e) {
-      print(
-          'checkPlayUpdate: $e'); // expected on debug builds (not owned by Play)
-      _updateSub?.cancel();
-      _updateSub = null;
-    }
-  }
-
-// The only custom UI: the bar from the middle screenshot
-  void _showUpdateReadySnackbar() {
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: const Text('Update downloaded'),
-        duration: const Duration(days: 1), // stays until the user taps Restart
-        action: SnackBarAction(
-          label: 'Restart',
-          onPressed: () async {
-            try {
-              await InAppUpdate
-                  .completeFlexibleUpdate(); // Google's "Installing..." screen
-            } catch (e) {
-              print('completeFlexibleUpdate: $e');
-            }
-          },
-        ),
-      ),
-    );
-  }
-
   @override
   void initState() {
     super.initState();
     languageManager.loadLanguage();
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      await checkPlayUpdate();
-    });
   }
 
   void _go(Widget page) => Navigator.push(
