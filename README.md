@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=180&color=0:000000,100:1a1a1a&section=header" width="100%" alt="">
+<img src="https://capsule-render.vercel.app/api?type=waving&height=160&color=0:111111,100:000000&section=header" width="100%" alt="">
 
 <br>
 
@@ -10,7 +10,7 @@
 
 **Independent software to end internet surveillance**
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&duration=2500&pause=900&color=000000&center=true&vCenter=true&width=580&height=45&lines=No+trackers.+No+ads.+No+surveillance.;Shield+blocks+requests+before+they+load.;Your+browsing+stays+on+your+device." alt="Pesums tagline">
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&duration=2200&pause=800&color=000000&center=true&vCenter=true&width=560&height=40&lines=No+trackers.+No+ads.+No+surveillance.;Shield+blocks+requests+before+they+load.;Your+browsing+stays+on+your+device." alt="Pesums tagline">
 
 <br><br>
 
@@ -21,12 +21,12 @@
 <br><br>
 
 <a href="https://pesums.com">
-  <img src="https://img.shields.io/badge/Website-pesums.com-000000?style=for-the-badge&logoColor=white" alt="Website">
+  <img src="https://img.shields.io/badge/Website-pesums.com-000000?style=for-the-badge&labelColor=ffffff&color=000000" alt="Website">
 </a>
 &nbsp;
-<img src="https://img.shields.io/badge/Android-000000?style=for-the-badge&logo=android&logoColor=white" alt="Android">
+<img src="https://img.shields.io/badge/Android-000000?style=for-the-badge&logo=android&logoColor=white&labelColor=000000" alt="Android">
 &nbsp;
-<img src="https://img.shields.io/badge/License-AGPL--3.0-000000?style=for-the-badge" alt="License">
+<img src="https://img.shields.io/badge/License-AGPL--3.0-000000?style=for-the-badge&labelColor=ffffff&color=000000" alt="License">
 
 </div>
 
@@ -122,6 +122,6 @@ Everything else (including Pesums Shield) comes from the exact same codebase.
 
 <br>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=120&color=0:1a1a1a,100:000000&section=footer" width="100%" alt="">
+<img src="https://capsule-render.vercel.app/api?type=waving&height=110&color=0:000000,100:111111&section=footer" width="100%" alt="">
 
 </div>
