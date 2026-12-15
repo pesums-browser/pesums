@@ -1,0 +1,1 @@
+Open-source private browser that stops ads and trackers before they even load

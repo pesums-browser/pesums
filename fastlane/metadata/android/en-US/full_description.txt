@@ -1,0 +1,7 @@
+Pesums is a privacy-first Android browser that blocks ads and trackers before they load.
+
+Pesums Shield works locally on your device. There are no accounts, no sync and no analytics.
+
+Pesums is free and open source (AGPL-3.0). The Shield source code is in the repository, so you can read it, build it and check what it does.
+
+This version does not include Google Play billing or Google Play update prompts.
