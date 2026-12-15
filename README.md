@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=160&color=0:111111,100:000000&section=header" width="100%" alt="">
+<img src="https://capsule-render.vercel.app/api?type=waving&height=150&color=0:f5f5f5,100:e8e8e8&section=header" width="100%" alt="">
 
 <br>
 
@@ -10,7 +10,7 @@
 
 **Independent software to end internet surveillance**
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&duration=2200&pause=800&color=000000&center=true&vCenter=true&width=560&height=40&lines=No+trackers.+No+ads.+No+surveillance.;Shield+blocks+requests+before+they+load.;Your+browsing+stays+on+your+device." alt="Pesums tagline">
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&duration=2200&pause=800&color=FF2D2D&center=true&vCenter=true&width=560&height=40&lines=No+trackers.+No+ads.+No+surveillance.;Shield+blocks+requests+before+they+load.;Your+browsing+stays+on+your+device." alt="Pesums tagline">
 
 <br><br>
 
@@ -21,10 +21,10 @@
 <br><br>
 
 <a href="https://pesums.com">
-  <img src="https://img.shields.io/badge/Website-pesums.com-000000?style=for-the-badge&labelColor=ffffff&color=000000" alt="Website">
+  <img src="https://img.shields.io/badge/Website-pesums.com-FF2D2D?style=for-the-badge&labelColor=ffffff&color=FF2D2D" alt="Website">
 </a>
 &nbsp;
-<img src="https://img.shields.io/badge/Android-000000?style=for-the-badge&logo=android&logoColor=white&labelColor=000000" alt="Android">
+<img src="https://img.shields.io/badge/Android-000000?style=for-the-badge&logo=android&logoColor=white" alt="Android">
 &nbsp;
 <img src="https://img.shields.io/badge/License-AGPL--3.0-000000?style=for-the-badge&labelColor=ffffff&color=000000" alt="License">
 
@@ -122,6 +122,6 @@ Everything else (including Pesums Shield) comes from the exact same codebase.
 
 <br>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=110&color=0:000000,100:111111&section=footer" width="100%" alt="">
+<img src="https://capsule-render.vercel.app/api?type=waving&height=110&color=0:e8e8e8,100:f5f5f5&section=footer" width="100%" alt="">
 
 </div>
