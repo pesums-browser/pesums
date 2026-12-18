@@ -852,7 +852,6 @@ class _PageHistoryState extends State<PageHistory> {
     return History();
   }
 }
-
 class DeepLinkController extends GetxController {
   final AppLinks _appLinks = AppLinks();
   StreamSubscription<Uri>? _sub;
@@ -862,6 +861,8 @@ class DeepLinkController extends GetxController {
 
   String? _lastUrl;
   DateTime? _lastAt;
+  String? _inFlightUrl; // link being opened right now
+  bool _closed = false;
   static const _dedupeWindow = Duration(seconds: 3);
 
   static const _shortcutChannel = MethodChannel('shortcut_channel');
@@ -873,51 +874,54 @@ class DeepLinkController extends GetxController {
   }
 
   Future<void> _init() async {
-    // Register the live handler FIRST so nothing sent during the awaits below is lost.
+    // 1) Register BOTH live listeners first, before any await,
+    //    so nothing arriving during cold start is lost.
     _shortcutChannel.setMethodCallHandler((call) async {
       if (call.method == 'onShortcutTapped') {
         final url = call.arguments as String?;
-        if (url != null && url.contains('.')) {
-          await _handleIncomingLink(Uri.parse(url), source: 'shortcut_channel');
+        if (url != null) {
+          await _handleIncomingLink(url, source: 'shortcut_channel');
         }
       }
     });
 
-    // Cold start via native channel (covers http/https VIEW + shortcuts).
+    _sub?.cancel();
+    _sub = _appLinks.uriLinkStream.listen(
+      (uri) => _handleIncomingLink(uri.toString(), source: 'stream'),
+      onError: (e) => debugPrint('[DeepLink] uriLinkStream error: $e'),
+    );
+
+    // 2) Cold start link (http/https VIEW + shortcuts).
     try {
       final coldUrl =
           await _shortcutChannel.invokeMethod<String>('getShortcutUrl');
-      if (coldUrl != null && coldUrl.contains('.')) {
-        await _handleIncomingLink(Uri.parse(coldUrl), source: 'cold_start');
+      if (coldUrl != null) {
+        await _handleIncomingLink(coldUrl, source: 'cold_start');
       }
     } catch (e) {
-     debugPrint('[DeepLink] getShortcutUrl error: $e');
+      debugPrint('[DeepLink] getShortcutUrl error: $e');
     }
-
-    // Live stream. Deduped, so a duplicate emission can't open a second tab.
-    await _sub?.cancel();
-    _sub = _appLinks.uriLinkStream.listen(
-      (uri) => _handleIncomingLink(uri, source: 'stream'),
-      onError: (e) =>debugPrint('uriLinkStream error: $e'),
-    );
   }
 
-  Future<void> _handleIncomingLink(Uri uri, {required String source}) async {
-    final url = uri.toString();
-    if (!url.contains('.')) return;
+  Future<void> _handleIncomingLink(String url, {required String source}) async {
+    if (_closed || !url.contains('.')) return;
 
-    // Synchronous check-and-set BEFORE any await, so concurrent deliveries can't both pass.
+    // Check-and-set BEFORE any await, so two deliveries of the same link
+    // (cold start + stream) can never both pass.
     final now = DateTime.now();
-    if (_lastUrl == url &&
-        _lastAt != null &&
-        now.difference(_lastAt!) < _dedupeWindow) {
-     debugPrint('[DeepLink] ignored duplicate from $source: $url');
+    final isDuplicate = url == _inFlightUrl ||
+        (_lastUrl == url &&
+            _lastAt != null &&
+            now.difference(_lastAt!) < _dedupeWindow);
+    if (isDuplicate) {
+      debugPrint('[DeepLink] ignored duplicate from $source: $url');
       return;
     }
+    _inFlightUrl = url;
     _lastUrl = url;
     _lastAt = now;
 
-   debugPrint('[DeepLink] incoming from $source: $url');
+    debugPrint('[DeepLink] incoming from $source: $url');
     linkHandledOnStartup = true;
 
     try {
@@ -926,17 +930,20 @@ class DeepLinkController extends GetxController {
       if (ctrl != null) {
         await shieldSettings.loadUrl(url, ctrl);
       } else {
-       debugPrint('[DeepLink] controller never appeared for tab $newId: $url');
+        debugPrint('[DeepLink] controller never appeared for tab $newId: $url');
       }
+    } catch (e) {
+      // Without this, an error here becomes an unhandled crash-style error.
+      debugPrint('[DeepLink] failed to open $url: $e');
     } finally {
-      // Measure the window from completion, not from start.
-      _lastAt = DateTime.now();
+      _inFlightUrl = null;
+      _lastAt = DateTime.now(); // window counts from completion
     }
   }
 
   Future<InAppWebViewController?> _waitForController(int tabId,
       {int retries = 100}) async {
-    for (int i = 0; i < retries; i++) {
+    for (int i = 0; i < retries && !_closed; i++) {
       final ctrl = shieldSettings.getController(tabId);
       if (ctrl != null) return ctrl;
       await Future.delayed(const Duration(milliseconds: 100));
@@ -946,14 +953,12 @@ class DeepLinkController extends GetxController {
 
   @override
   void onClose() {
+    _closed = true;
     _sub?.cancel();
     _shortcutChannel.setMethodCallHandler(null);
     super.onClose();
   }
 }
-
-
-
 
 
 

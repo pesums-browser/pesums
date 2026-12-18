@@ -9,6 +9,7 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:pesums/AppLangChangFung/applangchangfund.dart';
 import 'package:pesums/settings/settings_functions/aboutinfo/legalinfo.dart';
 import 'package:pesums/settings/settings_functions/aboutinfo/pesumsopensourcelicance.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -99,10 +100,28 @@ class _AboutState extends State<About> {
   AndroidDeviceInfo? _androidInfo;
   final int currentYear = DateTime.now().year;
 
+
+
+
+
+
+
+String _appVersion = '';
+
+Future<void> _loadVersion() async {
+  final info = await PackageInfo.fromPlatform();
+  if (!mounted) return;
+  setState(() => _appVersion = 'Pesums ${info.version}');
+}
+
+
+
   @override
   void initState() {
     super.initState();
     languageManager.loadLanguage();
+      _loadVersion();
+
     _loadDeviceInfo();
   }
 
@@ -186,11 +205,11 @@ class _AboutState extends State<About> {
           // ── APP ──────────────────────────────────────────────────────────
           _sectionHeader('App'),
 
-          _infoRow(
-            title: t['apkversion'] ?? 'Version',
-            value: 'Pesums 2.1.1',
-            onLongPress: () => _copy('Pesums 2.1.1'),
-          ),
+       _infoRow(
+  title: t['apkversion'] ?? 'Version',
+  value: _appVersion,
+  onLongPress: () => _copy(_appVersion),
+),
 
           // ── DEVICE ───────────────────────────────────────────────────────
           _sectionHeader('Device'),

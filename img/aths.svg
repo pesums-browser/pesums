@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round" aria-label="Add to Home screen">
+  <!-- rounded box, open at the top-right corner -->
+  <path d="M13 3H8a5 5 0 0 0-5 5v8a5 5 0 0 0 5 5h8a5 5 0 0 0 5-5v-5"/>
+  <!-- arrow going into the box -->
+  <path d="M21 3l-9 9"/>
+  <path d="M12 7v5h5"/>
+</svg>
