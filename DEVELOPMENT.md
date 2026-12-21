@@ -13,7 +13,7 @@ Pesums is built by one person, Younis, a self-taught developer. This file explai
 ## What AI did and did not do
 
 - AI helped with code and with writing text in English (it is not my first language). The README, this file and some posts were written with Claude's help.
-- The product decisions, the architecture and the final testing are mine.
+- The product decisions, the architecture and the final testing are all mine.
 - I don't release code that I haven't run and understood.
 
 ## Honest limits
