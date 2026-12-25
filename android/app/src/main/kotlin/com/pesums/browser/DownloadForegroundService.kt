@@ -164,7 +164,7 @@ class DownloadForegroundService : Service() {
 
             ACTION_TAP -> {
                 if (taskId != null) {
-                    val intentOut = Intent(BROADCAST_STATUS)
+                    val intentOut = Intent(BROADCAST_STATUS).setPackage(packageName)
                     intentOut.putExtra("taskId", taskId)
                     intentOut.putExtra("state", "tapped")
                     intentOut.putExtra("bytesWritten", 0L)
@@ -550,7 +550,7 @@ class DownloadForegroundService : Service() {
         lastStateByTask[taskId] = state
         progressByTask[taskId] = TaskProgress(bytesWritten, totalBytes)
 
-        val intent = Intent(BROADCAST_STATUS)
+       val intent = Intent(BROADCAST_STATUS).setPackage(packageName)
         intent.putExtra("taskId", taskId)
         intent.putExtra("state", state)
         intent.putExtra("bytesWritten", bytesWritten)

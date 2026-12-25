@@ -1,5 +1,6 @@
 // ignore_for_file: use_build_context_synchronously
 
+import 'package:pesums/pesums_color.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:get/get.dart';
 import 'package:flutter_svg/svg.dart';
@@ -95,7 +96,7 @@ class _EditbookmarkState extends State<Editbookmark> {
     return InputDecoration(
       contentPadding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
       filled: true,
-      fillColor: const Color(0xFFFFFFFF),
+      fillColor: const Color(0xFFFFFFFF).pt,
       errorText: errorText,
       enabledBorder: UnderlineInputBorder(
         borderRadius: BorderRadius.circular(0),
@@ -108,12 +109,12 @@ class _EditbookmarkState extends State<Editbookmark> {
             color: Color.fromARGB(255, 71, 133, 255), width: 1.3),
       ),
       hintText: hint,
-      hintStyle: const TextStyle(
+      hintStyle: TextStyle(
         overflow: TextOverflow.ellipsis,
         fontFamily: 'OCRF',
         wordSpacing: -0.9,
         fontSize: 15,
-        color: Color(0xFF404040),
+        color: Color(0xFF404040).pt,
         fontWeight: FontWeight.w600,
         letterSpacing: -0.9,
       ),
@@ -124,12 +125,12 @@ class _EditbookmarkState extends State<Editbookmark> {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      backgroundColor: const Color(0xFFFFFFFF),
+      backgroundColor: const Color(0xFFFFFFFF).pt,
       appBar: AppBar(
-        backgroundColor: const Color(0xFFFFFFFF),
+        backgroundColor: const Color(0xFFFFFFFF).pt,
         shadowColor: Colors.transparent,
-        foregroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
+        foregroundColor: Colors.white.pt,
+        surfaceTintColor: Colors.white.pt,
         leading: IconButton(
           onPressed: () => Navigator.of(context).pop(),
           icon: SvgPicture.asset(
@@ -141,9 +142,9 @@ class _EditbookmarkState extends State<Editbookmark> {
         ),
         title: Text(
           languageManager.translations['updbm'] ?? 'Update Bookmark',
-          style: const TextStyle(
+          style: TextStyle(
             fontWeight: FontWeight.normal,
-            color: Color.fromARGB(255, 27, 27, 27),
+            color: Color.fromARGB(255, 27, 27, 27).pt,
             fontFamily: 'OCRF',
             fontSize: 18,
             letterSpacing: -1,
@@ -172,12 +173,12 @@ class _EditbookmarkState extends State<Editbookmark> {
                       }
                     },
                     cursorColor: Colors.blue,
-                    style: const TextStyle(
+                    style: TextStyle(
                       overflow: TextOverflow.ellipsis,
                       fontSize: 14.5,
                       height: 1.3,
                       fontFamily: 'OCRF',
-                      color: Color(0xFF000000),
+                      color: Color(0xFF000000).pt,
                       fontWeight: FontWeight.w500,
                       letterSpacing: 0,
                     ),
@@ -197,12 +198,12 @@ class _EditbookmarkState extends State<Editbookmark> {
                       if (_urlError != null) setState(() => _urlError = null);
                     },
                     cursorColor: Colors.blue,
-                    style: const TextStyle(
+                    style: TextStyle(
                       overflow: TextOverflow.ellipsis,
                       fontSize: 14.5,
                       height: 1.3,
                       fontFamily: 'OCRF',
-                      color: Color(0xFF000000),
+                      color: Color(0xFF000000).pt,
                       fontWeight: FontWeight.w500,
                       letterSpacing: 0,
                     ),
@@ -224,12 +225,12 @@ class _EditbookmarkState extends State<Editbookmark> {
                   onPressed: _handleUpdate,
                   child: Text(
                     languageManager.translations['update'] ?? 'Update',
-                    style: const TextStyle(
+                    style: TextStyle(
                       overflow: TextOverflow.ellipsis,
                       fontSize: 14.5,
                       height: 1.3,
                       fontFamily: 'OCRF',
-                      color: Color(0xFFFFFFFF),
+                      color: Color(0xFFFFFFFF).pt,
                       fontWeight: FontWeight.w500,
                       letterSpacing: 0,
                     ),

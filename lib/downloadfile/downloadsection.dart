@@ -1,5 +1,6 @@
 // ignore_for_file: deprecated_member_use
 
+import 'package:pesums/pesums_color.dart';
 import 'package:get/get.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:flutter/material.dart';
@@ -62,12 +63,12 @@ class _DloadingfilesState extends State<Dloadingfiles> {
 
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      backgroundColor: const Color(0xFFFFFFFF),
+      backgroundColor: const Color(0xFFFFFFFF).pt,
       appBar: AppBar(
         backgroundColor: const Color.fromARGB(255, 139, 172, 255),
         shadowColor: Colors.transparent,
-        foregroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
+        foregroundColor: Colors.white.pt,
+        surfaceTintColor: Colors.white.pt,
         leading: IconButton(
             onPressed: () {
               Navigator.of(context).pop();
@@ -76,13 +77,13 @@ class _DloadingfilesState extends State<Dloadingfiles> {
               'img/arrow-back-basic-svgrepo-com.svg',
               height: 30,
               // ignore: deprecated_member_use
-              color: Color(0xFFFFFFFF),
+              color: Color(0xFFFFFFFF).pt,
             )),
         title: Text(
           languageManager.translations['dfm'] ?? 'dfm',
           style: TextStyle(
             fontWeight: FontWeight.normal,
-            color: Color(0xFFFFFFFF),
+            color: Color(0xFFFFFFFF).pt,
             fontFamily: 'OCRF',
           ),
         ),
@@ -98,21 +99,21 @@ class _DloadingfilesState extends State<Dloadingfiles> {
                           offset: Offset(-1, -0),
                           child: Theme(
                             data: Theme.of(context).copyWith(
-                              splashColor: const Color(0x00000000),
-                              highlightColor: const Color(0x02000000),
+                              splashColor: const Color(0x00000000).pt,
+                              highlightColor: const Color(0x02000000).pt,
                             ),
                             child: PopupMenuButton(
                               onOpened: () {},
                               tooltip: '',
-                              color: Color.fromARGB(255, 255, 255, 255),
+                              color: Color.fromARGB(255, 255, 255, 255).pt,
                               iconSize: 25,
                               icon: SvgPicture.asset(
                                 'img/settings-svgrepo-com (2).svg',
-                                color: Color(0xFFFFFFFF),
+                                color: Color(0xFFFFFFFF).pt,
                                 height: 25,
                               ),
-                              surfaceTintColor: Color(0xFFFFFFFF),
-                              iconColor: Color.fromARGB(255, 230, 230, 230),
+                              surfaceTintColor: Color(0xFFFFFFFF).pt,
+                              iconColor: Color.fromARGB(255, 230, 230, 230).pt,
                               // initialValue: BouncingScrollPhysics(),
                               offset: Offset(66, 60),
                               itemBuilder: (context) => [
@@ -137,7 +138,7 @@ class _DloadingfilesState extends State<Dloadingfiles> {
                                             leading: SvgPicture.asset(
                                               'img/delete-svgrepo-com.svg',
                                               height: 27,
-                                              color: Color(0xFF232323),
+                                              color: Color(0xFF232323).pt,
                                             ),
                                             title: Text(
                                               languageManager.translations[
@@ -148,7 +149,7 @@ class _DloadingfilesState extends State<Dloadingfiles> {
                                                 fontSize: 15,
                                                 fontFamily: 'OCRF',
                                                 fontWeight: FontWeight.normal,
-                                                color: Color(0xFF1B1B1B),
+                                                color: Color(0xFF1B1B1B).pt,
                                               ),
                                             ),
                                           ),
@@ -196,7 +197,7 @@ class _DloadingfilesState extends State<Dloadingfiles> {
                                             leading: SvgPicture.asset(
                                               'img/arrow-back-basic-svgrepo-com.svg',
                                               height: 29,
-                                              color: Color(0xFF343434),
+                                              color: Color(0xFF343434).pt,
                                             ),
                                             title: Text(
                                               languageManager
@@ -207,7 +208,7 @@ class _DloadingfilesState extends State<Dloadingfiles> {
                                                 fontSize: 15,
                                                 fontFamily: 'OCRF',
                                                 fontWeight: FontWeight.normal,
-                                                color: Color(0xFF1B1B1B),
+                                                color: Color(0xFF1B1B1B).pt,
                                               ),
                                             ),
                                           ),
@@ -234,7 +235,7 @@ class _DloadingfilesState extends State<Dloadingfiles> {
                     Center(
                       child: SvgPicture.asset('img/b1.svg',
                           height: 69,
-                          color: const Color.fromARGB(255, 75, 75, 75)),
+                          color: const Color.fromARGB(255, 75, 75, 75).pt),
                     ),
                     SizedBox(
                       height: 22,
@@ -246,7 +247,7 @@ class _DloadingfilesState extends State<Dloadingfiles> {
                           fontSize: 14,
                           fontFamily: 'OCRF',
                           fontWeight: FontWeight.normal,
-                          color: Colors.grey),
+                          color: Colors.grey.pt),
                     ),
                     Container(
                       padding: EdgeInsets.symmetric(horizontal: 22),
@@ -258,7 +259,7 @@ class _DloadingfilesState extends State<Dloadingfiles> {
                             fontSize: 11,
                             fontFamily: 'OCRF',
                             fontWeight: FontWeight.normal,
-                            color: const Color(0xFFB6B6B6)),
+                            color: const Color(0xFFB6B6B6).pt),
                       ),
                     ),
                   ],
@@ -276,14 +277,14 @@ class _DloadingfilesState extends State<Dloadingfiles> {
 
                         return Container(
                           padding: EdgeInsets.all(0),
-                          color: Color(0xFFFFFFFF),
+                          color: Color(0xFFFFFFFF).pt,
                           child: Column(
                             children: [
                               ListTile(
                                   leading: GestureDetector(
                                     child: CircleAvatar(
                                       radius: 12,
-                                      backgroundColor: Colors.white,
+                                      backgroundColor: Colors.white.pt,
                                       child: Padding(
                                         padding: EdgeInsets.all(0),
                                         child: Container(
@@ -291,7 +292,7 @@ class _DloadingfilesState extends State<Dloadingfiles> {
                                           height: 44,
                                           decoration: BoxDecoration(
                                             color: const Color.fromARGB(255,
-                                                255, 255, 255), // white color
+                                                255, 255, 255).pt, // white color
                                             borderRadius:
                                                 BorderRadius.circular(99),
                                             //     BorderRadius.circular(99),
@@ -312,7 +313,7 @@ class _DloadingfilesState extends State<Dloadingfiles> {
                                       fontWeight: FontWeight.normal,
                                       fontSize: 13,
                                       fontFamily: 'OCRF',
-                                      color: const Color(0xFF0C0C0C),
+                                      color: const Color(0xFF0C0C0C).pt,
                                     ),
                                   ),
                                   subtitle: Text(
@@ -323,7 +324,7 @@ class _DloadingfilesState extends State<Dloadingfiles> {
                                         fontWeight: FontWeight.normal,
                                         fontSize: 11,
                                         fontFamily: 'OCRF',
-                                        color: const Color(0xFF0C0C0C),
+                                        color: const Color(0xFF0C0C0C).pt,
                                         letterSpacing: -0.6),
                                   ),
                                   trailing: Transform.translate(
@@ -331,14 +332,14 @@ class _DloadingfilesState extends State<Dloadingfiles> {
                                       offset: Offset(11, 0),
                                       child: Theme(
                                         data: Theme.of(context).copyWith(
-                                          splashColor: const Color(0x00000000),
+                                          splashColor: const Color(0x00000000).pt,
                                           highlightColor:
-                                              const Color.fromARGB(4, 0, 0, 0),
+                                              const Color.fromARGB(4, 0, 0, 0).pt,
                                         ),
                                         child: PopupMenuButton(
                                           onOpened: () {},
                                           tooltip: '',
-                                          color: Color(0xFFFFFFFF),
+                                          color: Color(0xFFFFFFFF).pt,
                                           iconSize: 25,
                                           icon: SvgPicture.asset(
                                             'img/menu-vertical-svgrepo-com.svg',
@@ -346,8 +347,8 @@ class _DloadingfilesState extends State<Dloadingfiles> {
                                                 255, 136, 174, 209),
                                             height: 25,
                                           ),
-                                          surfaceTintColor: Color(0x00FFFFFF),
-                                          iconColor: Color(0xFF000000),
+                                          surfaceTintColor: Color(0x00FFFFFF).pt,
+                                          iconColor: Color(0xFF000000).pt,
                                           // initialValue: BouncingScrollPhysics(),
                                           offset: Offset(66, 60),
                                           itemBuilder: (context) => [
@@ -563,7 +564,7 @@ class _DloadingfilesState extends State<Dloadingfiles> {
                   fontSize: 15,
                   fontFamily: 'OCRF',
                   fontWeight: FontWeight.normal,
-                  color: Colors.black,
+                  color: Colors.black.pt,
                 ),
               ),
             ),
@@ -605,7 +606,7 @@ class _DloadingfilesState extends State<Dloadingfiles> {
               fontSize: 15,
               fontFamily: 'OCRF',
               fontWeight: FontWeight.normal,
-              color: Color(0xFF1B1B1B),
+              color: Color(0xFF1B1B1B).pt,
             ),
           ),
           content: Text(
@@ -615,7 +616,7 @@ class _DloadingfilesState extends State<Dloadingfiles> {
               fontSize: 12,
               fontFamily: 'OCRF',
               fontWeight: FontWeight.normal,
-              color: Color(0xFF1B1B1B),
+              color: Color(0xFF1B1B1B).pt,
             ),
           ),
         );
@@ -631,13 +632,13 @@ class DownloadingFilesView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      backgroundColor: const Color(0xFFFFFFFF),
+      backgroundColor: const Color(0xFFFFFFFF).pt,
       appBar: AppBar(
         toolbarHeight: 1,
         shadowColor: Colors.transparent,
         backgroundColor: const Color.fromARGB(255, 119, 144, 170),
-        foregroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
+        foregroundColor: Colors.white.pt,
+        surfaceTintColor: Colors.white.pt,
         bottomOpacity: 0,
         toolbarOpacity: 0,
       ),

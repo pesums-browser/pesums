@@ -1,3 +1,4 @@
+import 'package:pesums/pesums_color.dart';
 import 'package:flutter/services.dart';
 import 'package:pesums/Tabs/allTabs.dart';
 import 'package:flutter/material.dart';
@@ -93,12 +94,12 @@ class _EditTabsState extends State<EditTabs> {
                         style: TextStyle(
                           fontWeight:
                               isFemale ? FontWeight.normal : FontWeight.normal,
-                          color: isFemale ? Colors.grey : Colors.blue,
+                          color: isFemale ? Colors.grey.pt : Colors.blue,
                         ),
                       ),
                       Icon(
                         Icons.male,
-                        color: isFemale ? Colors.grey : Colors.blue,
+                        color: isFemale ? Colors.grey.pt : Colors.blue,
                       ),
                     ],
                   ),
@@ -118,12 +119,12 @@ class _EditTabsState extends State<EditTabs> {
                         style: TextStyle(
                           fontWeight:
                               isFemale ? FontWeight.normal : FontWeight.normal,
-                          color: isFemale ? Colors.pink : Colors.grey,
+                          color: isFemale ? Colors.pink : Colors.grey.pt,
                         ),
                       ),
                       Icon(
                         Icons.male,
-                        color: isFemale ? Colors.pink : Colors.grey,
+                        color: isFemale ? Colors.pink : Colors.grey.pt,
                       ),
                     ],
                   ),

@@ -1,3 +1,4 @@
+import 'package:pesums/pesums_color.dart';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -103,12 +104,12 @@ class _AddHistoryState extends State<AddHistory> {
                         style: TextStyle(
                           fontWeight:
                               isFico ? FontWeight.normal : FontWeight.normal,
-                          color: isFico ? Colors.grey : Colors.blue,
+                          color: isFico ? Colors.grey.pt : Colors.blue,
                         ),
                       ),
                       Icon(
                         Icons.male,
-                        color: isFico ? Colors.grey : Colors.blue,
+                        color: isFico ? Colors.grey.pt : Colors.blue,
                       ),
                     ],
                   ),
@@ -128,12 +129,12 @@ class _AddHistoryState extends State<AddHistory> {
                         style: TextStyle(
                           fontWeight:
                               isFico ? FontWeight.normal : FontWeight.normal,
-                          color: isFico ? Colors.pink : Colors.grey,
+                          color: isFico ? Colors.pink : Colors.grey.pt,
                         ),
                       ),
                       Icon(
                         Icons.male,
-                        color: isFico ? Colors.pink : Colors.grey,
+                        color: isFico ? Colors.pink : Colors.grey.pt,
                       ),
                     ],
                   ),

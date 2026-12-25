@@ -1,4 +1,5 @@
 // ignore_for_file: deprecated_member_use, sized_box_for_whitespace, unrelated_type_equality_checks, unnecessary_brace_in_string_interps, use_build_context_synchronously, avoid_print, duplicate_import, unused_import, unnecessary_overrides, unused_local_variable, collection_methods_unrelated_type, no_leading_underscores_for_local_identifiers, strict_top_level_inference
+import 'package:pesums/pesums_color.dart';
 import 'dart:collection';
 import 'dart:math';
 import 'dart:typed_data';
@@ -105,6 +106,7 @@ class Achilles extends GetxController {
 
       disableContextMenu: false,
       algorithmicDarkeningAllowed: false,
+      transparentBackground: true,
       useHybridComposition: true, // ✅ fixes invisible selection handles
       disableLongPressContextMenuOnLinks: false, // ✅ this too
       forceDarkStrategy: ForceDarkStrategy.USER_AGENT_DARKENING_ONLY,
@@ -113,8 +115,7 @@ class Achilles extends GetxController {
       offscreenPreRaster: true,
       resourceCustomSchemes: List.empty(),
       safeBrowsingEnabled: true,
-      transparentBackground: false,
-      underPageBackgroundColor: Colors.white,
+      underPageBackgroundColor: Colors.white.pt,
       defaultFixedFontSize: 17,
       defaultFontSize: 16,
       // PER-SITE: blockScript is this site's Shield-popup value.
@@ -1605,9 +1606,9 @@ Future<bool> smartNav(InAppWebViewController controller,
                 value: value,
                 onChanged: onChanged,
                 activeTrackColor: const Color(0xFFFF6123),
-                activeColor: Colors.white,
-                inactiveTrackColor: const Color(0xFFE0E0E0),
-                inactiveThumbColor: Colors.white,
+                activeColor: Colors.white.pt,
+                inactiveTrackColor: const Color(0xFFE0E0E0).pt,
+                inactiveThumbColor: Colors.white.pt,
                 trackOutlineColor:
                     MaterialStateProperty.all(Colors.transparent),
                 trackOutlineWidth: MaterialStateProperty.all(0),
@@ -1620,12 +1621,12 @@ Future<bool> smartNav(InAppWebViewController controller,
           );
           final boxDecoration = BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(6)),
-            color: Colors.white,
+            color: Colors.white.pt,
             border: Border.all(
-                color: const Color.fromARGB(255, 197, 197, 197), width: 0.2),
+                color: const Color.fromARGB(255, 197, 197, 197).pt, width: 0.2),
             boxShadow: [
               BoxShadow(
-                  color: const Color.fromARGB(63, 0, 0, 0),
+                  color: const Color.fromARGB(63, 0, 0, 0).sh,
                   blurRadius: 4,
                   spreadRadius: 1,
                   offset: Offset(1, 1)),
@@ -1650,13 +1651,13 @@ Future<bool> smartNav(InAppWebViewController controller,
                         leading: SvgPicture.asset(
                           'img/arrow-back-basic-svgrepo-com.svg',
                           height: 33,
-                          color: const Color(0xFF2A2A2A),
+                          color: const Color(0xFF2A2A2A).pt,
                         ),
                         title: Text(
                           languageManager.translations['blockcookies'] ??
                               "Block Cookies",
-                          style: const TextStyle(
-                            color: Colors.black,
+                          style: TextStyle(
+                            color: Colors.black.pt,
                             fontFamily: 'BBQ',
                             fontSize: 16,
                             letterSpacing: -4,
@@ -1703,8 +1704,8 @@ Future<bool> smartNav(InAppWebViewController controller,
                               controller.reload();
                             }),
                             title: Text(e.$2,
-                                style: const TextStyle(
-                                    color: Colors.black,
+                                style: TextStyle(
+                                    color: Colors.black.pt,
                                     fontSize: 17,
                                     fontFamily: 'OCRF')),
                           )),
@@ -1733,13 +1734,13 @@ Future<bool> smartNav(InAppWebViewController controller,
                         leading: SvgPicture.asset(
                           'img/arrow-back-basic-svgrepo-com.svg',
                           height: 33,
-                          color: const Color(0xFF2A2A2A),
+                          color: const Color(0xFF2A2A2A).pt,
                         ),
                         title: Text(
                           languageManager.translations['blocktrackersandads'] ??
                               "Block trackers & ads",
-                          style: const TextStyle(
-                            color: Colors.black,
+                          style: TextStyle(
+                            color: Colors.black.pt,
                             fontFamily: 'BBQ',
                             fontSize: 16,
                             letterSpacing: -4,
@@ -1788,8 +1789,8 @@ Future<bool> smartNav(InAppWebViewController controller,
                               controller.reload();
                             }),
                             title: Text(e.$2,
-                                style: const TextStyle(
-                                    color: Colors.black,
+                                style: TextStyle(
+                                    color: Colors.black.pt,
                                     fontSize: 17,
                                     fontFamily: 'OCRF')),
                           )),
@@ -1831,7 +1832,7 @@ Future<bool> smartNav(InAppWebViewController controller,
                               decoration: BoxDecoration(
                                 color: pesumsSHIELD == true
                                     ? Color.fromARGB(255, 123, 199, 24)
-                                    : Color.fromARGB(255, 145, 145, 145),
+                                    : Color.fromARGB(255, 145, 145, 145).pt,
                                 borderRadius: BorderRadius.circular(22),
                               ),
                               child: Center(
@@ -1849,9 +1850,9 @@ Future<bool> smartNav(InAppWebViewController controller,
                                               .characters
                                               .first
                                               .toUpperCase(),
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         decoration: TextDecoration.none,
-                                        color: Colors.white,
+                                        color: Colors.white.pt,
                                         fontFamily: 'BBQ',
                                         fontSize: 21,
                                         overflow: TextOverflow.clip,
@@ -1870,10 +1871,10 @@ Future<bool> smartNav(InAppWebViewController controller,
                                     ? ''
                                     : _extractMainDomain(mainTitle),
                                 maxLines: 2,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   decoration: TextDecoration.none,
                                   letterSpacing: -3,
-                                  color: Color(0xFF111111),
+                                  color: Color(0xFF111111).pt,
                                   fontFamily: 'BBQ',
                                   fontSize: 17,
                                   overflow: TextOverflow.clip,
@@ -1904,9 +1905,9 @@ Future<bool> smartNav(InAppWebViewController controller,
                         pesumsSHIELD == true
                             ? 'Pesums Shield UP'
                             : 'Pesums Shield DOWN',
-                        style: const TextStyle(
+                        style: TextStyle(
                           decoration: TextDecoration.none,
-                          color: Color.fromARGB(255, 45, 45, 45),
+                          color: Color.fromARGB(255, 45, 45, 45).pt,
                           fontFamily: 'BBQ',
                           fontSize: 18,
                           letterSpacing: -3,
@@ -1919,9 +1920,9 @@ Future<bool> smartNav(InAppWebViewController controller,
                           leading: pesumsSHIELD == true
                               ? Obx(() => Text(
                                     '${achilles.getBlockCountRx(tabId).value}',
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       decoration: TextDecoration.none,
-                                      color: Color(0xFF111111),
+                                      color: Color(0xFF111111).pt,
                                       fontFamily: 'BBQ',
                                       fontSize: 33,
                                       height: 1.4,
@@ -1932,9 +1933,9 @@ Future<bool> smartNav(InAppWebViewController controller,
                             pesumsSHIELD == true
                                 ? 'Shield is on.\nYou\'re good to go.'
                                 : 'Shield is off.\nNot (recommended) even site is break.',
-                            style: const TextStyle(
+                            style: TextStyle(
                               decoration: TextDecoration.none,
-                              color: Color(0xFF111111),
+                              color: Color(0xFF111111).pt,
                               fontFamily: 'OCRF',
                               fontSize: 16,
                               height: 1.4,
@@ -1953,9 +1954,9 @@ Future<bool> smartNav(InAppWebViewController controller,
                                   child: Text(
                                 languageManager.translations['isabttsd'] ??
                                     'If the site is broken?\nDon\'t turn the shield down\nGo to Block trackers & ads > Change the mode',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   decoration: TextDecoration.none,
-                                  color: Color(0xFF646464),
+                                  color: Color(0xFF646464).pt,
                                   fontFamily: 'OCRF',
                                   fontSize: 16,
                                   height: 1.4,
@@ -1968,7 +1969,7 @@ Future<bool> smartNav(InAppWebViewController controller,
                       if (pesumsSHIELD == true) ...[
                         divider,
                         Material(
-                          color: const Color(0xE9FAFAFA),
+                          color: const Color(0xE9FAFAFA).pt,
                           child: ListTile(
                             onTap: () => setState(() =>
                                 viewadvancedcontrols = !viewadvancedcontrols),
@@ -1976,9 +1977,9 @@ Future<bool> smartNav(InAppWebViewController controller,
                               languageManager
                                       .translations['advancedcontrols'] ??
                                   "Advanced controls",
-                              style: const TextStyle(
+                              style: TextStyle(
                                 decoration: TextDecoration.none,
-                                color: Color(0xFF111111),
+                                color: Color(0xFF111111).pt,
                                 fontFamily: 'OCRF',
                                 fontSize: 16,
                                 fontWeight: FontWeight.w600,
@@ -1989,7 +1990,7 @@ Future<bool> smartNav(InAppWebViewController controller,
                               child: SvgPicture.asset(
                                 'img/play-svgrepo-com.svg',
                                 height: 33,
-                                color: const Color(0xFF282828),
+                                color: const Color(0xFF282828).pt,
                               ),
                             ),
                           ),
@@ -2003,9 +2004,9 @@ Future<bool> smartNav(InAppWebViewController controller,
                             mainTitle.isEmpty
                                 ? ''
                                 : _extractMainDomain(mainTitle),
-                            style: const TextStyle(
+                            style: TextStyle(
                               decoration: TextDecoration.none,
-                              color: Color(0xFF111111),
+                              color: Color(0xFF111111).pt,
                               fontFamily: 'OCR',
                               fontSize: 22,
                               letterSpacing: -2,
@@ -2029,9 +2030,9 @@ Future<bool> smartNav(InAppWebViewController controller,
                           title: Text(
                             languageManager.translations['blockscript'] ??
                                 "Block Scripts",
-                            style: const TextStyle(
+                            style: TextStyle(
                               decoration: TextDecoration.none,
-                              color: Color(0xFF111111),
+                              color: Color(0xFF111111).pt,
                               fontFamily: 'OCRF',
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
@@ -2052,16 +2053,16 @@ Future<bool> smartNav(InAppWebViewController controller,
                         ),
                         divider,
                         Material(
-                          color: const Color(0xE9FAFAFA),
+                          color: const Color(0xE9FAFAFA).pt,
                           child: ListTile(
                             onTap: () => setState(() =>
                                 viewCookiesBlocking = !viewCookiesBlocking),
                             title: Text(
                               languageManager.translations['blockcookies'] ??
                                   "Block Cookies",
-                              style: const TextStyle(
+                              style: TextStyle(
                                 decoration: TextDecoration.none,
-                                color: Color(0xFF111111),
+                                color: Color(0xFF111111).pt,
                                 fontFamily: 'OCRF',
                                 fontSize: 16,
                                 fontWeight: FontWeight.w600,
@@ -2072,7 +2073,7 @@ Future<bool> smartNav(InAppWebViewController controller,
                               child: SvgPicture.asset(
                                 'img/play-svgrepo-com.svg',
                                 height: 33,
-                                color: const Color(0xFF282828),
+                                color: const Color(0xFF282828).pt,
                               ),
                             ),
                           ),
@@ -2097,9 +2098,9 @@ Future<bool> smartNav(InAppWebViewController controller,
                             languageManager
                                     .translations['blockfingerprinting'] ??
                                 "Block Fingerprinting",
-                            style: const TextStyle(
+                            style: TextStyle(
                               decoration: TextDecoration.none,
-                              color: Color(0xFF111111),
+                              color: Color(0xFF111111).pt,
                               fontFamily: 'OCRF',
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
@@ -2122,7 +2123,7 @@ Future<bool> smartNav(InAppWebViewController controller,
                         ),
                         divider,
                         Material(
-                          color: const Color(0xE9FAFAFA),
+                          color: const Color(0xE9FAFAFA).pt,
                           child: ListTile(
                             onTap: () => setState(() =>
                                 viewBlockingTrackersandads =
@@ -2131,9 +2132,9 @@ Future<bool> smartNav(InAppWebViewController controller,
                               languageManager
                                       .translations['blocktrackersandads'] ??
                                   "Block trackers & ads",
-                              style: const TextStyle(
+                              style: TextStyle(
                                 decoration: TextDecoration.none,
-                                color: Color(0xFF111111),
+                                color: Color(0xFF111111).pt,
                                 fontFamily: 'OCRF',
                                 fontSize: 16,
                                 fontWeight: FontWeight.w600,
@@ -2144,7 +2145,7 @@ Future<bool> smartNav(InAppWebViewController controller,
                               child: SvgPicture.asset(
                                 'img/play-svgrepo-com.svg',
                                 height: 33,
-                                color: const Color(0xFF282828),
+                                color: const Color(0xFF282828).pt,
                               ),
                             ),
                           ),

@@ -1,3 +1,4 @@
+import 'package:pesums/pesums_color.dart';
 import 'dart:ui';
 
 import 'package:flutter/services.dart';
@@ -60,11 +61,11 @@ class _DownloadSettingsState extends State<DownloadSettings> {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      backgroundColor: Color(0xFFFFFFFF),
+      backgroundColor: Color(0xFFFFFFFF).pt,
       appBar: AppBar(
-        backgroundColor: const Color.fromARGB(0, 255, 255, 255),
-        foregroundColor: const Color.fromARGB(0, 255, 255, 255),
-        surfaceTintColor: const Color.fromARGB(0, 255, 255, 255),
+        backgroundColor: const Color.fromARGB(0, 255, 255, 255).pt,
+        foregroundColor: const Color.fromARGB(0, 255, 255, 255).pt,
+        surfaceTintColor: const Color.fromARGB(0, 255, 255, 255).pt,
         flexibleSpace: ClipRect(
           child: BackdropFilter(
             filter: ImageFilter.blur(
@@ -81,7 +82,7 @@ class _DownloadSettingsState extends State<DownloadSettings> {
               'Downloads Activity',
           style: TextStyle(
               fontFamily: 'OCRF',
-              color: Color.fromARGB(255, 42, 42, 42),
+              color: Color.fromARGB(255, 42, 42, 42).pt,
               fontSize: 19),
         ),
         leading: IconButton(
@@ -91,7 +92,7 @@ class _DownloadSettingsState extends State<DownloadSettings> {
           icon: SvgPicture.asset(
             'img/3.svg',
             height: 22,
-            color: Colors.black,
+            color: Colors.black.pt,
           ),
         ),
       ),
@@ -102,12 +103,12 @@ class _DownloadSettingsState extends State<DownloadSettings> {
             title: Text(
               languageManager.translations['ddl'] ?? 'Download path',
               style: TextStyle(
-                  fontFamily: 'OCRF', fontSize: 16, color: Color(0xFF252525)),
+                  fontFamily: 'OCRF', fontSize: 16, color: Color(0xFF252525).pt),
             ),
             subtitle: Text(
               '/storage/emulated/0/Download',
               style: TextStyle(
-                  fontFamily: 'OCRF', fontSize: 14, color: Colors.grey),
+                  fontFamily: 'OCRF', fontSize: 14, color: Colors.grey.pt),
             ),
             onTap: () {
               downloadLocation();
@@ -115,7 +116,7 @@ class _DownloadSettingsState extends State<DownloadSettings> {
           ),
           Divider(
             height: 1,
-            color: const Color(0xFFF7F7F7),
+            color: const Color(0xFFF7F7F7).pt,
           ),
         ],
       ),
@@ -129,12 +130,12 @@ class _DownloadSettingsState extends State<DownloadSettings> {
         return AlertDialog(
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(3),
-            side: const BorderSide(
-              color: Color.fromARGB(255, 200, 200, 200),
+            side: BorderSide(
+              color: Color.fromARGB(255, 200, 200, 200).pt,
               width: 0.2,
             ),
           ),
-          backgroundColor: Colors.white,
+          backgroundColor: Colors.white.pt,
           shadowColor: Colors.transparent,
           contentPadding: EdgeInsets.all(0),
           surfaceTintColor: Colors.transparent,
@@ -143,7 +144,7 @@ class _DownloadSettingsState extends State<DownloadSettings> {
                   "Device free space",
               style: TextStyle(
                 decoration: TextDecoration.none,
-                color: const Color(0xFF111111),
+                color: const Color(0xFF111111).pt,
                 fontFamily: 'BBQ',
                 fontSize: 17,
                 letterSpacing: -3,
@@ -168,7 +169,7 @@ class _DownloadSettingsState extends State<DownloadSettings> {
               subtitle: Text('${_formatBytes(freeSpace)}  Left',
                   style: TextStyle(
                     decoration: TextDecoration.none,
-                    color: const Color(0xFF464646),
+                    color: const Color(0xFF464646).pt,
                     fontFamily: 'BBQ',
                     letterSpacing: -2,
                     fontSize: 16,
@@ -185,7 +186,7 @@ class _DownloadSettingsState extends State<DownloadSettings> {
               child: Text('Got it',
                   style: TextStyle(
                     decoration: TextDecoration.none,
-                    color: const Color.fromARGB(255, 16, 16, 16),
+                    color: const Color.fromARGB(255, 16, 16, 16).pt,
                     fontFamily: 'BBQ',
                     fontSize: 17,
                     letterSpacing: -4,
@@ -207,13 +208,13 @@ class Jctc2 extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      backgroundColor: Color(0xFFFFFFFF),
+      backgroundColor: Color(0xFFFFFFFF).pt,
       appBar: AppBar(
         toolbarHeight: 1,
         shadowColor: Colors.transparent,
-        backgroundColor: Color(0xFFFFFFFF),
-        foregroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
+        backgroundColor: Color(0xFFFFFFFF).pt,
+        foregroundColor: Colors.white.pt,
+        surfaceTintColor: Colors.white.pt,
         bottomOpacity: 0,
         toolbarOpacity: 0,
       ),

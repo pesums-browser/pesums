@@ -1,5 +1,6 @@
 // ignore_for_file: deprecated_member_use
 
+import 'package:pesums/pesums_color.dart';
 import 'dart:ui';
 // Thread.sleep(3000) // 3 seconds = 3000 milliseconds
 
@@ -28,11 +29,11 @@ class _SetPagContState extends State<SetPagCont> {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      backgroundColor: const Color(0xFFFFFFFF),
+      backgroundColor: const Color(0xFFFFFFFF).pt,
       appBar: AppBar(
-        backgroundColor: const Color.fromARGB(0, 255, 255, 255),
-        foregroundColor: const Color.fromARGB(0, 255, 255, 255),
-        surfaceTintColor: const Color.fromARGB(0, 255, 255, 255),
+        backgroundColor: const Color.fromARGB(0, 255, 255, 255).pt,
+        foregroundColor: const Color.fromARGB(0, 255, 255, 255).pt,
+        surfaceTintColor: const Color.fromARGB(0, 255, 255, 255).pt,
         flexibleSpace: ClipRect(
           child: BackdropFilter(
             filter: ImageFilter.blur(
@@ -57,7 +58,7 @@ class _SetPagContState extends State<SetPagCont> {
                     tooltip: supporter ? 'Thank you!' : 'Support Pesums',
                     icon: Icon(
                       supporter ? Icons.favorite : Icons.favorite_border,
-                      color: supporter ? const Color(0xFFFF1408) : Colors.black,
+                      color: supporter ? const Color(0xFFFF1408) : Colors.black.pt,
                     ),
                     onPressed: supporter ? null : SupportService.instance.buy,
                   );
@@ -71,12 +72,12 @@ class _SetPagContState extends State<SetPagCont> {
           padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
           child: Text(
             languageManager.translations['Settings'] ?? 'Settings',
-            style: const TextStyle(
+            style: TextStyle(
                 fontSize: 24,
                 letterSpacing: -2.1,
                 fontFamily: 'OCRF',
                 fontWeight: FontWeight.normal,
-                color: Color(0xFF444444)),
+                color: Color(0xFF444444).pt),
           ),
         ),
         // leadingWidth: 133,
@@ -84,12 +85,12 @@ class _SetPagContState extends State<SetPagCont> {
           onPressed: () {
             Navigator.of(context).pop();
           },
-          color: const Color(0xFFF3F3F3),
+          color: const Color(0xFFF3F3F3).pt,
           icon: SvgPicture.asset(
             'img/arrow-back-basic-svgrepo-com.svg',
             height: 33,
             // ignore: deprecated_member_use
-            color: Colors.black,
+            color: Colors.black.pt,
             // ignore: deprecated_member_use
             // color: Color.fromARGB(33, 68, 137, 255),
           ),

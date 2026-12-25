@@ -1,5 +1,6 @@
 // ignore_for_file: deprecated_member_use, prefer_const_constructors, non_constant_identifier_names
 
+import 'package:pesums/pesums_color.dart';
 import 'dart:ui';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -17,19 +18,19 @@ Widget _sectionHeader(String label) => Padding(
       padding: const EdgeInsets.fromLTRB(18, 24, 18, 6),
       child: Text(
         label.toUpperCase(),
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 11,
           fontFamily: 'OCRF',
-          color: Color(0xFF999999),
+          color: Color(0xFF999999).pt,
           letterSpacing: 0.8,
         ),
       ),
     );
 
-Widget _divider() => const Divider(
+Widget _divider() => Divider(
       height: 1,
       thickness: 0.18,
-      color: Color(0xFFEEEEEE),
+      color: Color(0xFFEEEEEE).pt,
       indent: 18,
       endIndent: 18,
     );
@@ -55,20 +56,20 @@ Widget _infoRow({
                 children: [
                   Text(
                     title,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 16,
                       fontFamily: 'OCRF',
                       letterSpacing: -0.2,
-                      color: Color(0xFF111111),
+                      color: Color(0xFF111111).pt,
                     ),
                   ),
                   const SizedBox(height: 3),
                   Text(
                     value,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 13,
                       fontFamily: 'OCRF',
-                      color: Color(0xFF888888),
+                      color: Color(0xFF888888).pt,
                       height: 1.4,
                     ),
                   ),
@@ -78,7 +79,7 @@ Widget _infoRow({
             if (tappable)
               SvgPicture.asset(
                 'img/right-arrow-svgrepo-com.svg',
-                color: const Color(0xFFCCCCCC),
+                color: const Color(0xFFCCCCCC).pt,
                 height: 13,
               ),
           ],
@@ -144,15 +145,15 @@ Future<void> _loadVersion() async {
       content: Container(
         padding: const EdgeInsets.all(2),
         decoration: BoxDecoration(
-          color: const Color.fromARGB(255, 222, 222, 222),
+          color: const Color.fromARGB(255, 222, 222, 222).pt,
           borderRadius: BorderRadius.circular(33),
         ),
         alignment: Alignment.center,
         child: Text(
           languageManager.translations['copied'] ?? 'Copied',
-          style: const TextStyle(
+          style: TextStyle(
             overflow: TextOverflow.ellipsis,
-            color: Color(0xFF131313),
+            color: Color(0xFF131313).pt,
             fontFamily: 'OCRF',
             fontSize: 13,
           ),
@@ -160,7 +161,7 @@ Future<void> _loadVersion() async {
       ),
       width: 72,
       behavior: SnackBarBehavior.floating,
-      backgroundColor: const Color(0x00FFFFFF),
+      backgroundColor: const Color(0x00FFFFFF).pt,
       elevation: 0,
     ));
   }
@@ -172,11 +173,11 @@ Future<void> _loadVersion() async {
 
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      backgroundColor: Colors.white,
+      backgroundColor: Colors.white.pt,
       appBar: AppBar(
-        backgroundColor: const Color.fromARGB(0, 255, 255, 255),
-        foregroundColor: const Color.fromARGB(0, 255, 255, 255),
-        surfaceTintColor: const Color.fromARGB(0, 255, 255, 255),
+        backgroundColor: const Color.fromARGB(0, 255, 255, 255).pt,
+        foregroundColor: const Color.fromARGB(0, 255, 255, 255).pt,
+        surfaceTintColor: const Color.fromARGB(0, 255, 255, 255).pt,
         flexibleSpace: ClipRect(
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 46, sigmaY: 64),
@@ -186,12 +187,12 @@ Future<void> _loadVersion() async {
         automaticallyImplyLeading: false,
         leading: IconButton(
           onPressed: () => Navigator.of(context).pop(),
-          icon: SvgPicture.asset('img/3.svg', height: 22, color: Colors.black),
+          icon: SvgPicture.asset('img/3.svg', height: 22, color: Colors.black.pt),
         ),
         title: Text(
           t['aboutpesums'] ?? 'About Pesums',
-          style: const TextStyle(
-            color: Color(0xFF222222),
+          style: TextStyle(
+            color: Color(0xFF222222).pt,
             fontFamily: 'OCRF',
             fontSize: 20,
             letterSpacing: -0.5,
@@ -215,14 +216,14 @@ Future<void> _loadVersion() async {
           _sectionHeader('Device'),
 
           _androidInfo == null
-              ? const Padding(
+              ? Padding(
                   padding: EdgeInsets.fromLTRB(18, 13, 18, 13),
                   child: Text(
                     'Loading...',
                     style: TextStyle(
                       fontSize: 13,
                       fontFamily: 'OCRF',
-                      color: Color(0xFFBBBBBB),
+                      color: Color(0xFFBBBBBB).pt,
                     ),
                   ),
                 )
@@ -280,11 +281,11 @@ class Jctc5 extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      backgroundColor: const Color(0xFFFFFFFF),
+      backgroundColor: const Color(0xFFFFFFFF).pt,
       appBar: AppBar(
         toolbarHeight: 1,
-        backgroundColor: const Color(0xFFFFFFFF),
-        surfaceTintColor: Colors.white,
+        backgroundColor: const Color(0xFFFFFFFF).pt,
+        surfaceTintColor: Colors.white.pt,
         elevation: 0,
       ),
       body: const About(),

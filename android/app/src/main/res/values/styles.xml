@@ -15,4 +15,12 @@
         <item name="android:textSelectHandleLeft">@drawable/text_select_handle_left_orange</item>
         <item name="android:textSelectHandleRight">@drawable/text_select_handle_right_orange</item>
     </style>
+        <style name="PesumsLight">
+        <item name="android:isLightTheme">true</item>
+        <item name="android:alertDialogTheme">@android:style/Theme.Material.Light.Dialog.Alert</item>
+    </style>
+    <style name="PesumsDark">
+        <item name="android:isLightTheme">false</item>
+        <item name="android:alertDialogTheme">@android:style/Theme.Material.Dialog.Alert</item>
+    </style>
 </resources>

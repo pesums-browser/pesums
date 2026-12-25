@@ -1,5 +1,6 @@
 // ignore_for_file: deprecated_member_use, prefer_const_constructors, non_constant_identifier_names
 
+import 'package:pesums/pesums_color.dart';
 import 'dart:ui';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
@@ -8,7 +9,6 @@ import 'package:pesums/AppLangChangFung/applangchangfund.dart';
 import 'package:pesums/settings/settings_functions/aboutinfo/pesumsopensourcelicance.dart';
 import 'package:pesums/settings/settings_functions/aboutinfo/pesumsprivacypolicy.dart';
 import 'package:pesums/settings/settings_functions/aboutinfo/pesumstermsofservice.dart';
-import 'package:pesums/settings/settings_functions/aboutinfo/softwarelicenseagreement.dart';
 
 class LegaliNFO extends StatefulWidget {
   const LegaliNFO({super.key});
@@ -53,20 +53,16 @@ class _LegaliNFOState extends State<LegaliNFO> {
         sub: 'How Pesums handles your data',
         page: const PesumsPrivacyPolicyView(),
       ),
-      (
-        label: t['pesumslicance'] ?? 'Pesums License',
-        sub: 'Software license agreement',
-        page: const PesumsLicenseAgreementView(),
-      ),
+      
     ];
 
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      backgroundColor: Colors.white,
+      backgroundColor: Colors.white.pt,
       appBar: AppBar(
-        backgroundColor: const Color.fromARGB(0, 255, 255, 255),
-        foregroundColor: const Color.fromARGB(0, 255, 255, 255),
-        surfaceTintColor: const Color.fromARGB(0, 255, 255, 255),
+        backgroundColor: const Color.fromARGB(0, 255, 255, 255).pt,
+        foregroundColor: const Color.fromARGB(0, 255, 255, 255).pt,
+        surfaceTintColor: const Color.fromARGB(0, 255, 255, 255).pt,
         flexibleSpace: ClipRect(
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 46, sigmaY: 64),
@@ -76,12 +72,12 @@ class _LegaliNFOState extends State<LegaliNFO> {
         automaticallyImplyLeading: false,
         leading: IconButton(
           onPressed: () => Navigator.of(context).pop(),
-          icon: SvgPicture.asset('img/3.svg', height: 22, color: Colors.black),
+          icon: SvgPicture.asset('img/3.svg', height: 22, color: Colors.black.pt),
         ),
         title: Text(
           t['lginfo'] ?? 'Legal information',
-          style: const TextStyle(
-            color: Color(0xFF222222),
+          style: TextStyle(
+            color: Color(0xFF222222).pt,
             fontFamily: 'OCRF',
             fontSize: 20,
             letterSpacing: -0.5,
@@ -92,10 +88,10 @@ class _LegaliNFOState extends State<LegaliNFO> {
         physics: const BouncingScrollPhysics(),
         padding: const EdgeInsets.only(top: 8, bottom: 40),
         itemCount: items.length,
-        separatorBuilder: (_, __) => const Divider(
+        separatorBuilder: (_, __) => Divider(
           height: 1,
           thickness: 0.18,
-          color: Color(0xFFEEEEEE),
+          color: Color(0xFFEEEEEE).pt,
           indent: 18,
           endIndent: 18,
         ),
@@ -119,17 +115,17 @@ class _LegaliNFOState extends State<LegaliNFO> {
                             fontFamily: 'OCRF',
                             letterSpacing: -0.2,
                             color: item.page != null
-                                ? const Color(0xFF111111)
-                                : const Color(0xFFBBBBBB),
+                                ? const Color(0xFF111111).pt
+                                : const Color(0xFFBBBBBB).pt,
                           ),
                         ),
                         const SizedBox(height: 2),
                         Text(
                           item.sub,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 12,
                             fontFamily: 'OCRF',
-                            color: Color(0xFF999999),
+                            color: Color(0xFF999999).pt,
                           ),
                         ),
                       ],
@@ -138,8 +134,8 @@ class _LegaliNFOState extends State<LegaliNFO> {
                   SvgPicture.asset(
                     'img/right-arrow-svgrepo-com.svg',
                     color: item.page != null
-                        ? const Color(0xFFCCCCCC)
-                        : const Color(0xFFE8E8E8),
+                        ? const Color(0xFFCCCCCC).pt
+                        : const Color(0xFFE8E8E8).pt,
                     height: 13,
                   ),
                 ],
@@ -161,11 +157,11 @@ class LegalInfo extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      backgroundColor: const Color(0xFFFFFFFF),
+      backgroundColor: const Color(0xFFFFFFFF).pt,
       appBar: AppBar(
         toolbarHeight: 1,
-        backgroundColor: const Color(0xFFFFFFFF),
-        surfaceTintColor: Colors.white,
+        backgroundColor: const Color(0xFFFFFFFF).pt,
+        surfaceTintColor: Colors.white.pt,
         elevation: 0,
       ),
       body: const LegaliNFO(),

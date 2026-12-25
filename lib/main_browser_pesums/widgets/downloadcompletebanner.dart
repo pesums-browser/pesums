@@ -1,3 +1,4 @@
+import 'package:pesums/pesums_color.dart';
 import 'package:flutter/material.dart';
 
 class DownloadToast extends StatefulWidget {
@@ -64,7 +65,7 @@ class _DownloadToastState extends State<DownloadToast>
           child: Material(
             elevation: 4,
             borderRadius: BorderRadius.circular(10),
-            color: Colors.white,
+            color: Colors.white.pt,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               child: Row(
@@ -72,9 +73,9 @@ class _DownloadToastState extends State<DownloadToast>
                   Container(
                     width: 22,
                     height: 22,
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: Color(0xFFE6F1FB),
+                      color: Color(0xFFE6F1FB).pt,
                     ),
                     child: const Icon(Icons.check, size: 14, color: Color(0xFF185FA5)),
                   ),
@@ -89,7 +90,7 @@ class _DownloadToastState extends State<DownloadToast>
                         ),
                         Text(
                           widget.size,
-                          style: const TextStyle(fontSize: 12, color: Colors.grey),
+                          style: TextStyle(fontSize: 12, color: Colors.grey.pt),
                         ),
                       ],
                     ),
@@ -100,9 +101,9 @@ class _DownloadToastState extends State<DownloadToast>
                   ),
                   GestureDetector(
                     onTap: _close,
-                    child: const Padding(
+                    child: Padding(
                       padding: EdgeInsets.all(4),
-                      child: Icon(Icons.close, size: 18, color: Colors.grey),
+                      child: Icon(Icons.close, size: 18, color: Colors.grey.pt),
                     ),
                   ),
                 ],

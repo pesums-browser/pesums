@@ -1,5 +1,6 @@
 // ignore_for_file: deprecated_member_use, use_build_context_synchronously, library_private_types_in_public_api
 
+import 'package:pesums/pesums_color.dart';
 import 'dart:convert';
 import 'dart:ui' as ui;
 import 'package:get/get.dart';
@@ -186,14 +187,14 @@ class _LangChangFungState extends State<LangChangFung> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6.0)),
         title: Text(
           languageManager.translations['clr'] ?? 'Refresh',
-          style: const TextStyle(
-              color: Colors.black, fontFamily: 'OCRF', fontSize: 17),
+          style: TextStyle(
+              color: Colors.black.pt, fontFamily: 'OCRF', fontSize: 17),
         ),
         content: Text(
           languageManager.translations['clrs'] ??
               'Changing Language Required Restart App To Configure Settings',
-          style: const TextStyle(
-              color: Colors.black, fontFamily: 'OCRF', fontSize: 16),
+          style: TextStyle(
+              color: Colors.black.pt, fontFamily: 'OCRF', fontSize: 16),
         ),
         actions: [
           TextButton(
@@ -235,8 +236,8 @@ class _LangChangFungState extends State<LangChangFung> {
 
   WidgetStateProperty<Color> get _radioFill =>
       WidgetStateProperty.resolveWith<Color>((states) {
-        if (states.contains(WidgetState.selected)) return Colors.black;
-        return Colors.grey;
+        if (states.contains(WidgetState.selected)) return Colors.black.pt;
+        return Colors.grey.pt;
       });
 
   WidgetStateProperty<Color> get _radioOverlay =>
@@ -257,13 +258,13 @@ class _LangChangFungState extends State<LangChangFung> {
           leading: SvgPicture.asset(lang.flag, height: 39),
           title: Text(
             lang.title,
-            style: const TextStyle(
-                color: Colors.black, fontSize: 18, fontFamily: 'OCRF'),
+            style: TextStyle(
+                color: Colors.black.pt, fontSize: 18, fontFamily: 'OCRF'),
           ),
           subtitle: Text(
             lang.subtitle,
-            style: const TextStyle(
-              color: Color.fromARGB(255, 83, 83, 83),
+            style: TextStyle(
+              color: Color.fromARGB(255, 83, 83, 83).pt,
               fontSize: 16,
               fontFamily: 'OCRF',
             ),
@@ -280,7 +281,7 @@ class _LangChangFungState extends State<LangChangFung> {
             onChanged: (_) => _selectLanguage(lang.code),
           ),
         ),
-        const Divider(height: 1, color: Color(0xFFF7F7F7)),
+        Divider(height: 1, color: Color(0xFFF7F7F7).pt),
       ],
     );
   }
@@ -290,14 +291,14 @@ class _LangChangFungState extends State<LangChangFung> {
     return GetBuilder<LanguageManager>(
       builder: (_) => Scaffold(
         resizeToAvoidBottomInset: true,
-        backgroundColor: Colors.white,
+        backgroundColor: Colors.white.pt,
         appBar: AppBar(
-          backgroundColor: const ui.Color.fromARGB(155, 255, 255, 255),
-          surfaceTintColor: Colors.white,
+          backgroundColor: const ui.Color.fromARGB(155, 255, 255, 255).pt,
+          surfaceTintColor: Colors.white.pt,
           title: Text(
             languageManager.translations['pl'] ?? 'Pesums Languages',
-            style: const TextStyle(
-                color: Colors.black, fontSize: 21, fontFamily: 'OCRF'),
+            style: TextStyle(
+                color: Colors.black.pt, fontSize: 21, fontFamily: 'OCRF'),
           ),
           leading: IconButton(
             onPressed: () => Navigator.of(context).pop(),
@@ -326,13 +327,13 @@ class JctcFung extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      backgroundColor: const Color(0xFFFFFFFF),
+      backgroundColor: const Color(0xFFFFFFFF).pt,
       appBar: AppBar(
         toolbarHeight: 1,
         shadowColor: Colors.transparent,
-        backgroundColor: const ui.Color.fromARGB(255, 255, 255, 255),
-        foregroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
+        backgroundColor: const ui.Color.fromARGB(255, 255, 255, 255).pt,
+        foregroundColor: Colors.white.pt,
+        surfaceTintColor: Colors.white.pt,
         bottomOpacity: 0,
         toolbarOpacity: 0,
       ),

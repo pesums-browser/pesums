@@ -1,5 +1,6 @@
 // ignore_for_file: non_constant_identifier_names, deprecated_member_use, prefer_const_constructors
 
+import 'package:pesums/pesums_color.dart';
 import 'dart:ui';
 import 'package:get/get.dart';
 import 'package:flutter_svg/svg.dart';
@@ -14,9 +15,9 @@ Widget _pSwitch({required bool value, required ValueChanged<bool> onChanged}) =>
       value: value,
       onChanged: onChanged,
       activeTrackColor: const Color(0xFFFF6123),
-      activeColor: Colors.white,
-      inactiveTrackColor: const Color(0xFFE8E8E8),
-      inactiveThumbColor: Colors.white,
+      activeColor: Colors.white.pt,
+      inactiveTrackColor: const Color(0xFFE8E8E8).pt,
+      inactiveThumbColor: Colors.white.pt,
       trackOutlineColor: MaterialStateProperty.all(Colors.transparent),
       trackOutlineWidth: MaterialStateProperty.all(0),
       splashRadius: 0,
@@ -29,10 +30,10 @@ Widget _sectionHeader(String label) => Padding(
       padding: const EdgeInsets.fromLTRB(18, 22, 18, 6),
       child: Text(
         label.toUpperCase(),
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 13,
           fontFamily: 'OCRF',
-          color: Color.fromARGB(255, 61, 61, 61),
+          color: Color.fromARGB(255, 61, 61, 61).pt,
           letterSpacing: 0.8,
         ),
       ),
@@ -66,16 +67,16 @@ Widget _row({
                       letterSpacing: -0.2,
                       color: danger
                           ? const Color(0xFFCC3300)
-                          : const Color(0xFF111111),
+                          : const Color(0xFF111111).pt,
                     ),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     subtitle,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       fontFamily: 'OCRF',
-                      color: Color(0xFF999999),
+                      color: Color(0xFF999999).pt,
                     ),
                   ),
                 ],
@@ -87,10 +88,10 @@ Widget _row({
       ),
     );
 
-Widget _divider() => const Divider(
+Widget _divider() => Divider(
       height: 1,
       thickness: 0.18,
-      color: Color(0xFFEEEEEE),
+      color: Color(0xFFEEEEEE).pt,
       indent: 18,
       endIndent: 18,
     );
@@ -153,11 +154,11 @@ class _SexrxPrivacyControllsOPTState extends State<SexrxPrivacyControllsOPT> {
 
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      backgroundColor: const Color(0xFFFFFFFF),
+      backgroundColor: const Color(0xFFFFFFFF).pt,
       appBar: AppBar(
-        backgroundColor: const Color.fromARGB(0, 255, 255, 255),
-        foregroundColor: const Color.fromARGB(0, 255, 255, 255),
-        surfaceTintColor: const Color.fromARGB(0, 255, 255, 255),
+        backgroundColor: const Color.fromARGB(0, 255, 255, 255).pt,
+        foregroundColor: const Color.fromARGB(0, 255, 255, 255).pt,
+        surfaceTintColor: const Color.fromARGB(0, 255, 255, 255).pt,
         flexibleSpace: ClipRect(
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 46, sigmaY: 64),
@@ -166,16 +167,16 @@ class _SexrxPrivacyControllsOPTState extends State<SexrxPrivacyControllsOPT> {
         ),
         title: Text(
           t['searchingprivaycontrol'] ?? 'Privacy Controls',
-          style: const TextStyle(
+          style: TextStyle(
             fontFamily: 'OCRF',
-            color: Color(0xFF222222),
+            color: Color(0xFF222222).pt,
             fontSize: 20,
             letterSpacing: -0.5,
           ),
         ),
         leading: IconButton(
           onPressed: () => Navigator.of(context).pop(),
-          icon: SvgPicture.asset('img/3.svg', height: 22, color: Colors.black),
+          icon: SvgPicture.asset('img/3.svg', height: 22, color: Colors.black.pt),
         ),
       ),
       body: ListView(
@@ -254,11 +255,11 @@ class SexrxPrivacyControlls extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      backgroundColor: const Color(0xFFFFFFFF),
+      backgroundColor: const Color(0xFFFFFFFF).pt,
       appBar: AppBar(
         toolbarHeight: 1,
-        backgroundColor: const Color(0xFFFFFFFF),
-        surfaceTintColor: Colors.white,
+        backgroundColor: const Color(0xFFFFFFFF).pt,
+        surfaceTintColor: Colors.white.pt,
         elevation: 0,
       ),
       body: SexrxPrivacyControllsOPT(),

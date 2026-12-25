@@ -1,5 +1,6 @@
 // ignore_for_file: deprecated_member_use, avoid_print, unnecessary_brace_in_string_interps, use_build_context_synchronously, unnecessary_string_interpolations
 
+import 'package:pesums/pesums_color.dart';
 import 'dart:ui';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart'
     as android_webkit;
@@ -131,21 +132,21 @@ class _HomePageState extends State<HomePage> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         title: Text(
           languageManager.translations['deleteall'] ?? 'Delete all?',
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 17,
             fontFamily: 'OCRF',
             fontWeight: FontWeight.normal,
-            color: Color(0xFF1B1B1B),
+            color: Color(0xFF1B1B1B).pt,
           ),
         ),
         content: Text(
           languageManager.translations['daadm'] ??
               'This Will Permanently Delete All Browsing History, All Cookies, All Sites Data.\nThis Action Cannot Be Undone.',
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 16,
             fontFamily: 'OCRF',
             fontWeight: FontWeight.normal,
-            color: Color(0xFF1B1B1B),
+            color: Color(0xFF1B1B1B).pt,
           ),
         ),
         actions: [
@@ -153,11 +154,11 @@ class _HomePageState extends State<HomePage> {
             onPressed: () => Navigator.of(context).pop(),
             child: Text(
               languageManager.translations['cancle'] ?? 'Cancel',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 17,
                 fontFamily: 'OCRF',
                 fontWeight: FontWeight.normal,
-                color: Colors.black,
+                color: Colors.black.pt,
               ),
             ),
           ),
@@ -194,23 +195,23 @@ class _HomePageState extends State<HomePage> {
       barrierDismissible: true,
       builder: (context) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        title: const Text(
+        title: Text(
           'Delete Cookies & sites data?',
           style: TextStyle(
             fontSize: 18,
             fontFamily: 'OCRF',
             fontWeight: FontWeight.normal,
-            color: Color(0xFF1B1B1B),
+            color: Color(0xFF1B1B1B).pt,
           ),
         ),
         content: Text(
           languageManager.translations['dsd'] ??
               'Cookies, logins, site sessions will be PERMANENTLY DELETED. You will be logged out of All sites.',
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 16,
             fontFamily: 'OCRF',
             fontWeight: FontWeight.normal,
-            color: Color(0xFF1B1B1B),
+            color: Color(0xFF1B1B1B).pt,
           ),
         ),
         actions: [
@@ -218,11 +219,11 @@ class _HomePageState extends State<HomePage> {
             onPressed: () => Navigator.of(context).pop(),
             child: Text(
               languageManager.translations['cancle'] ?? 'Cancel',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 17,
                 fontFamily: 'OCRF',
                 fontWeight: FontWeight.normal,
-                color: Colors.black,
+                color: Colors.black.pt,
               ),
             ),
           ),
@@ -256,23 +257,23 @@ class _HomePageState extends State<HomePage> {
       barrierDismissible: true,
       builder: (context) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        title: const Text(
+        title: Text(
           'Delete All history?',
           style: TextStyle(
             fontSize: 18,
             fontFamily: 'OCRF',
             fontWeight: FontWeight.normal,
-            color: Color(0xFF1B1B1B),
+            color: Color(0xFF1B1B1B).pt,
           ),
         ),
         content: Text(
           languageManager.translations['delallhis'] ??
               'All browsing history will be PERMANENTLY DELETED. Cookies, logins & site settings will remain unchanged.',
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 16,
             fontFamily: 'OCRF',
             fontWeight: FontWeight.normal,
-            color: Color(0xFF1B1B1B),
+            color: Color(0xFF1B1B1B).pt,
           ),
         ),
         actions: [
@@ -280,11 +281,11 @@ class _HomePageState extends State<HomePage> {
             onPressed: () => Navigator.of(context).pop(),
             child: Text(
               languageManager.translations['cancle'] ?? 'Cancel',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 17,
                 fontFamily: 'OCRF',
                 fontWeight: FontWeight.normal,
-                color: Colors.black,
+                color: Colors.black.pt,
               ),
             ),
           ),
@@ -320,16 +321,16 @@ class _HomePageState extends State<HomePage> {
 
   AppBar _buildSearchAppBar() {
     return AppBar(
-      backgroundColor: const Color(0xFFFFFFFF),
-      foregroundColor: const Color(0xFFFFFFFF),
-      surfaceTintColor: const Color(0xFFFFFFFF),
+      backgroundColor: const Color(0xFFFFFFFF).pt,
+      foregroundColor: const Color(0xFFFFFFFF).pt,
+      surfaceTintColor: const Color(0xFFFFFFFF).pt,
       toolbarHeight: 46,
       toolbarOpacity: 0,
       leadingWidth: double.infinity,
       leading: Container(
         height: 46,
         padding: const EdgeInsets.fromLTRB(6, 9, 46, 7),
-        color: const Color(0xFFFFFFFF),
+        color: const Color(0xFFFFFFFF).pt,
         child: Center(
           child: TextFormField(
             selectionHeightStyle: BoxHeightStyle.strut,
@@ -344,16 +345,16 @@ class _HomePageState extends State<HomePage> {
                 historysearchController.text = value.trimLeft();
               }
             },
-            style: const TextStyle(
+            style: TextStyle(
               overflow: TextOverflow.ellipsis,
               fontSize: 17,
               fontFamily: 'OCRF',
-              color: Color(0xFF212121),
+              color: Color(0xFF212121).pt,
               letterSpacing: 0.4,
               decoration: TextDecoration.none,
               shadows: [
                 Shadow(
-                    blurRadius: 0, offset: Offset(0.1, 0), color: Colors.black),
+                    blurRadius: 0, offset: Offset(0.1, 0), color: Colors.black.pt),
               ],
               fontWeight: FontWeight.w600,
             ),
@@ -362,33 +363,33 @@ class _HomePageState extends State<HomePage> {
             autocorrect: false,
             cursorWidth: 1.8,
             cursorHeight: 27,
-            cursorColor: const Color(0xFF1F1F1F),
+            cursorColor: const Color(0xFF1F1F1F).pt,
             controller: historysearchController,
             textInputAction: TextInputAction.search,
             decoration: InputDecoration(
               contentPadding: EdgeInsets.zero,
               filled: true,
-              fillColor: const Color(0xFFFFFFFF),
+              fillColor: const Color(0xFFFFFFFF).pt,
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(11),
                 borderSide:
-                    const BorderSide(color: Color(0xFFFFFFFF), width: 0.2),
+                    BorderSide(color: Color(0xFFFFFFFF).pt, width: 0.2),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(11),
                 borderSide:
-                    const BorderSide(color: Color(0xFFFFFFFF), width: 0.2),
+                    BorderSide(color: Color(0xFFFFFFFF).pt, width: 0.2),
               ),
               hintText:
                   languageManager.translations['fih'] ?? 'Find in History',
-              hintStyle: const TextStyle(
+              hintStyle: TextStyle(
                 overflow: TextOverflow.ellipsis,
                 fontFamily: 'OCRF',
                 wordSpacing: -1,
                 decoration: TextDecoration.none,
                 letterSpacing: -1,
                 fontSize: 18,
-                color: Color(0xFF6D6D6D),
+                color: Color(0xFF6D6D6D).pt,
                 fontWeight: FontWeight.w600,
               ),
               prefixIcon: const Padding(
@@ -413,7 +414,7 @@ class _HomePageState extends State<HomePage> {
               setState(() => search = false);
             }
           },
-          icon: SvgPicture.asset('img/3.svg', height: 24, color: Colors.black),
+          icon: SvgPicture.asset('img/3.svg', height: 24, color: Colors.black.pt),
         ),
       ],
     );
@@ -421,13 +422,13 @@ class _HomePageState extends State<HomePage> {
 
   AppBar _buildNormalAppBar({required bool isCookieMode}) {
     return AppBar(
-      backgroundColor: const Color(0x00FFFFFF),
-      foregroundColor: const Color(0x00FFFFFF),
-      surfaceTintColor: const Color(0x00FFFFFF),
+      backgroundColor: const Color(0x00FFFFFF).pt,
+      foregroundColor: const Color(0x00FFFFFF).pt,
+      surfaceTintColor: const Color(0x00FFFFFF).pt,
       flexibleSpace: ClipRect(
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 46, sigmaY: 64),
-          child: Container(color: const Color(0xD1FFFFFF)),
+          child: Container(color: const Color(0xD1FFFFFF).pt),
         ),
       ),
       leading: IconButton(
@@ -441,16 +442,16 @@ class _HomePageState extends State<HomePage> {
         icon: SvgPicture.asset(
           'img/arrow-back-basic-svgrepo-com.svg',
           height: 33,
-          color: const Color(0xFF1C1C1C),
+          color: const Color(0xFF1C1C1C).pt,
         ),
       ),
       title: Text(
         isCookieMode
             ? 'Cookies Activity'
             : (languageManager.translations['history'] ?? 'History'),
-        style: const TextStyle(
+        style: TextStyle(
           fontWeight: FontWeight.normal,
-          color: Color(0xFF414141),
+          color: Color(0xFF414141).pt,
           fontFamily: 'OCRF',
           letterSpacing: -1,
         ),
@@ -462,7 +463,7 @@ class _HomePageState extends State<HomePage> {
           child: SvgPicture.asset(
             'img/search-svgrepo-com (1).svg',
             height: 24,
-            color: const Color(0xFF505050),
+            color: const Color(0xFF505050).pt,
           ),
         ),
         Padding(
@@ -472,7 +473,7 @@ class _HomePageState extends State<HomePage> {
             child: SvgPicture.asset(
               'img/menu-vertical-svgrepo-com.svg',
               height: 24,
-              color: const Color(0xFF505050),
+              color: const Color(0xFF505050).pt,
             ),
           ),
         ),
@@ -493,7 +494,7 @@ class _HomePageState extends State<HomePage> {
 
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      backgroundColor: const Color(0xFFFFFFFF),
+      backgroundColor: const Color(0xFFFFFFFF).pt,
       appBar: appBar,
       body: ValueListenableBuilder<int>(
         valueListenable: _myDatabase.historyNotifier,
@@ -502,9 +503,9 @@ class _HomePageState extends State<HomePage> {
             future: _myDatabase.getHistoryList(),
             builder: (context, snapshot) {
               if (!snapshot.hasData) {
-                return const Center(
+                return Center(
                     child: CircularProgressIndicator(
-                  color: Color.fromARGB(255, 238, 238, 238),
+                  color: Color.fromARGB(255, 238, 238, 238).pt,
                 ));
               }
               final all =
@@ -528,22 +529,22 @@ class _HomePageState extends State<HomePage> {
           SvgPicture.asset(
             'img/website-history-web-svgrepo-com.svg',
             height: 69,
-            color: Colors.grey,
+            color: Colors.grey.pt,
           ),
           const SizedBox(height: 22),
-          const Text(
+          Text(
             'Pages that you visit appear here',
             style: TextStyle(
               overflow: TextOverflow.ellipsis,
               fontSize: 17,
               fontFamily: 'OCRF',
               fontWeight: FontWeight.normal,
-              color: Colors.grey,
+              color: Colors.grey.pt,
             ),
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 22),
-            child: const Text(
+            child: Text(
               textAlign: TextAlign.center,
               'Non-private browsing history: Visible here',
               style: TextStyle(
@@ -551,7 +552,7 @@ class _HomePageState extends State<HomePage> {
                 fontSize: 16,
                 fontFamily: 'OCRF',
                 fontWeight: FontWeight.normal,
-                color: Color(0xFFB6B6B6),
+                color: Color(0xFFB6B6B6).pt,
               ),
             ),
           ),
@@ -582,7 +583,7 @@ class _HomePageState extends State<HomePage> {
         }();
 
         return Container(
-          color: const Color(0xFFFFFFFF),
+          color: const Color(0xFFFFFFFF).pt,
           child: ListTile(
             onLongPress: () {
               Clipboard.setData(ClipboardData(text: revhis.hstryUrl));
@@ -602,14 +603,14 @@ class _HomePageState extends State<HomePage> {
               },
               child: CircleAvatar(
                 radius: 12,
-                backgroundColor: const Color.fromARGB(255, 229, 229, 229),
+                backgroundColor: const Color.fromARGB(255, 229, 229, 229).pt,
                 child: Padding(
                   padding: const EdgeInsets.all(2),
                   child: Container(
                     width: 27,
                     height: 27,
                     decoration: BoxDecoration(
-                      color: const Color.fromARGB(255, 255, 255, 255),
+                      color: const Color.fromARGB(255, 255, 255, 255).pt,
                       borderRadius: BorderRadius.circular(10),
                       image: DecorationImage(
                         image: revhis.favico == null
@@ -626,11 +627,11 @@ class _HomePageState extends State<HomePage> {
               revhis.hstryName.replaceAll('http', '').replaceAll('s://', ''),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
+              style: TextStyle(
                 fontWeight: FontWeight.normal,
                 fontSize: 16,
                 fontFamily: 'OCRF',
-                color: Color(0xFF0C0C0C),
+                color: Color(0xFF0C0C0C).pt,
                 letterSpacing: -1,
               ),
             ),
@@ -638,17 +639,17 @@ class _HomePageState extends State<HomePage> {
               '${revhis.hstryUrl.replaceAll('https://', '')}',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
+              style: TextStyle(
                 fontWeight: FontWeight.normal,
                 fontSize: 14,
                 fontFamily: 'OCRF',
-                color: Color(0xFF0C0C0C),
+                color: Color(0xFF0C0C0C).pt,
                 letterSpacing: -1,
               ),
             ),
             trailing: deletecookiebysite
                 ? IconButton(
-                    color: const Color(0xFFF4F4F4),
+                    color: const Color(0xFFF4F4F4).pt,
                     onPressed: () async {
                       final uri = Uri.parse(revhis.hstryUrl);
                       final webhosturi = uri.host;
@@ -696,18 +697,18 @@ class _HomePageState extends State<HomePage> {
                     icon: SvgPicture.asset(
                       'img/delete-svgrepo-com.svg',
                       height: 24,
-                      color: const Color(0xFF444444),
+                      color: const Color(0xFF444444).pt,
                     ),
                   )
                 : IconButton(
-                    color: const Color(0xFFF4F4F4),
+                    color: const Color(0xFFF4F4F4).pt,
                     onPressed: () async {
                       await _myDatabase.deleteONE(revhis.id!);
                     },
                     icon: SvgPicture.asset(
                       'img/3.svg',
                       height: 20,
-                      color: const Color(0xFF444444),
+                      color: const Color(0xFF444444).pt,
                     ),
                   ),
           ),
@@ -741,14 +742,14 @@ class _HomePageState extends State<HomePage> {
                         height: 507,
                         decoration: BoxDecoration(
                           border: Border.all(
-                            color: const Color(0xFF717171),
+                            color: const Color(0xFF717171).pt,
                             width: 0.2,
                           ),
-                          color: const Color(0xFFFFFFFF),
+                          color: const Color(0xFFFFFFFF).pt,
                           borderRadius: BorderRadius.circular(8),
-                          boxShadow: const [
+                          boxShadow: [
                             BoxShadow(
-                              color: Color(0x5AEAEAEA),
+                              color: Color(0x5AEAEAEA).sh,
                               offset: Offset(4, 6),
                               blurRadius: 0,
                             ),
@@ -765,7 +766,7 @@ class _HomePageState extends State<HomePage> {
                             _menuTile(
                               icon: 'img/delete-svgrepo-com.svg',
                               iconHeight: 21,
-                              iconColor: const Color(0xFF505050),
+                              iconColor: const Color(0xFF505050).pt,
                               label: languageManager
                                       .translations['resetfactory'] ??
                                   'Reset Browser to Factory State',
@@ -778,7 +779,7 @@ class _HomePageState extends State<HomePage> {
                             _menuTile(
                               icon: 'img/check-list-list-svgrepo-com.svg',
                               iconHeight: 26,
-                              iconColor: const Color(0xFF4A4A4A),
+                              iconColor: const Color(0xFF4A4A4A).pt,
                               label: languageManager.translations['dcbss'] ??
                                   'Delete Cookies for a Specific Site',
                               onTap: () {
@@ -793,7 +794,7 @@ class _HomePageState extends State<HomePage> {
                             _menuTile(
                               icon: 'img/cookies-svgrepo-comhis.svg',
                               iconHeight: 26,
-                              iconColor: const Color(0xFF4A4A4A),
+                              iconColor: const Color(0xFF4A4A4A).pt,
                               label: languageManager
                                       .translations['clearcookiessitedata'] ??
                                   'Clear All Cookies & Site Data',
@@ -805,7 +806,7 @@ class _HomePageState extends State<HomePage> {
                             _menuTile(
                               icon: 'img/history-svgrepo-comc.svg',
                               iconHeight: 29,
-                              iconColor: const Color(0xFF343434),
+                              iconColor: const Color(0xFF343434).pt,
                               label: languageManager
                                       .translations['clearhistoryonly'] ??
                                   'Clear Browsing History Only',
@@ -815,7 +816,7 @@ class _HomePageState extends State<HomePage> {
                             _menuTile(
                               icon: 'img/search-svgrepo-com (1).svg',
                               iconHeight: 27,
-                              iconColor: const Color(0xFF505050),
+                              iconColor: const Color(0xFF505050).pt,
                               label: languageManager.translations['fih'] ??
                                   'Find in History',
                               onTap: () {
@@ -826,7 +827,7 @@ class _HomePageState extends State<HomePage> {
                             _menuTile(
                               icon: 'img/settings-svgrepo-com (2).svg',
                               iconHeight: 29,
-                              iconColor: const Color(0xFF343434),
+                              iconColor: const Color(0xFF343434).pt,
                               label: languageManager.translations['settings'] ??
                                   'Settings',
                               onTap: () {
@@ -843,7 +844,7 @@ class _HomePageState extends State<HomePage> {
                             _menuTile(
                               icon: 'img/arrow-back-basic-svgrepo-com.svg',
                               iconHeight: 29,
-                              iconColor: const Color(0xFF343434),
+                              iconColor: const Color(0xFF343434).pt,
                               label: languageManager.translations['exit'] ??
                                   'Home',
                               onTap: () {
@@ -860,18 +861,18 @@ class _HomePageState extends State<HomePage> {
                                 child: SvgPicture.asset(
                                   'img/play-svgrepo-com.svg',
                                   height: 30,
-                                  color: const Color(0xFF292929),
+                                  color: const Color(0xFF292929).pt,
                                 ),
                               ),
                               title: Text(
                                 languageManager.translations['close'] ??
                                     'Close',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   overflow: TextOverflow.ellipsis,
                                   fontSize: 17,
                                   fontFamily: 'OCRF',
                                   fontWeight: FontWeight.normal,
-                                  color: Color(0xFF1B1B1B),
+                                  color: Color(0xFF1B1B1B).pt,
                                 ),
                               ),
                             ),
@@ -902,12 +903,12 @@ class _HomePageState extends State<HomePage> {
       leading: SvgPicture.asset(icon, height: iconHeight, color: iconColor),
       title: Text(
         label,
-        style: const TextStyle(
+        style: TextStyle(
           overflow: TextOverflow.clip,
           fontSize: 17,
           fontFamily: 'OCRF',
           fontWeight: FontWeight.normal,
-          color: Color(0xFF1B1B1B),
+          color: Color(0xFF1B1B1B).pt,
         ),
       ),
     );
@@ -921,13 +922,13 @@ class History extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      backgroundColor: const Color(0xFFFFFFFF),
+      backgroundColor: const Color(0xFFFFFFFF).pt,
       appBar: AppBar(
         toolbarHeight: 1,
         shadowColor: Colors.transparent,
-        backgroundColor: const Color(0xFFFFFFFF),
-        foregroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
+        backgroundColor: const Color(0xFFFFFFFF).pt,
+        foregroundColor: Colors.white.pt,
+        surfaceTintColor: Colors.white.pt,
         bottomOpacity: 0,
         toolbarOpacity: 0,
       ),

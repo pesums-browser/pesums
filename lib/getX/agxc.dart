@@ -1,5 +1,6 @@
 // ignore_for_file: unnecessary_late
 
+import 'package:pesums/pesums_color.dart';
 import 'dart:async';
 import 'dart:io';
 import 'dart:math';
@@ -204,18 +205,18 @@ class DownloadManager extends GetxController {
         child: Container(
           decoration: BoxDecoration(
             border: Border.all(
-                width: 0.3, color: const Color.fromARGB(255, 246, 246, 246)),
+                width: 0.3, color: const Color.fromARGB(255, 246, 246, 246).pt),
             borderRadius: BorderRadius.circular(10),
             boxShadow: [
               BoxShadow(
-                color: const Color.fromARGB(93, 31, 31, 31),
+                color: const Color.fromARGB(93, 31, 31, 31).sh,
                 blurRadius: 6,
                 offset: const Offset(2, 4),
               ),
             ],
           ),
           child: Material(
-            color: Colors.white, // opaque color now lives on Material
+            color: Colors.white.pt, // opaque color now lives on Material
             borderRadius: BorderRadius.circular(10),
             clipBehavior: Clip.antiAlias, // clips ink splash to rounded corners
             child: ListTile(
@@ -230,8 +231,8 @@ class DownloadManager extends GetxController {
               title: message.contains('storage/emulated')
                   ? Text(
                       'Download Completed',
-                      style: const TextStyle(
-                        color: Color.fromARGB(255, 75, 75, 75),
+                      style: TextStyle(
+                        color: Color.fromARGB(255, 75, 75, 75).pt,
                         fontSize: 12,
                         fontFamily: 'BBQ',
                         letterSpacing: -2,
@@ -242,8 +243,8 @@ class DownloadManager extends GetxController {
                     )
                   : Text(
                       'Downloading Started',
-                      style: const TextStyle(
-                        color: Color.fromARGB(255, 75, 75, 75),
+                      style: TextStyle(
+                        color: Color.fromARGB(255, 75, 75, 75).pt,
                         fontSize: 12,
                         fontFamily: 'BBQ',
                         letterSpacing: -2,
@@ -268,12 +269,12 @@ class DownloadManager extends GetxController {
               ),
               trailing: TextButton(
                 style: ButtonStyle(
-                  surfaceTintColor: WidgetStateProperty.all(Colors.white),
-                  overlayColor: WidgetStateProperty.all(Colors.white),
-                  shadowColor: WidgetStateProperty.all(Colors.white),
-                  backgroundColor: WidgetStateProperty.all(Colors.white),
+                  surfaceTintColor: WidgetStateProperty.all(Colors.white.pt),
+                  overlayColor: WidgetStateProperty.all(Colors.white.pt),
+                  shadowColor: WidgetStateProperty.all(Colors.white.pt),
+                  backgroundColor: WidgetStateProperty.all(Colors.white.pt),
                   foregroundColor: WidgetStateProperty.all(
-                    const Color.fromARGB(255, 9, 9, 9),
+                    const Color.fromARGB(255, 9, 9, 9).pt,
                   ),
                   shape: WidgetStateProperty.all(
                     RoundedRectangleBorder(
@@ -670,7 +671,7 @@ class DownloadManager extends GetxController {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
         ),
-        backgroundColor: const Color.fromARGB(255, 253, 253, 253),
+        backgroundColor: const Color.fromARGB(255, 253, 253, 253).pt,
         child: Padding(
           padding: const EdgeInsets.all(20),
           child: Column(
@@ -683,24 +684,24 @@ class DownloadManager extends GetxController {
                     width: 36,
                     height: 36,
                     decoration: BoxDecoration(
-                      color: const Color.fromARGB(255, 167, 167, 167),
+                      color: const Color.fromARGB(255, 167, 167, 167).pt,
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(
                         width: 0.4,
-                        color: const Color.fromARGB(255, 255, 255, 255),
+                        color: const Color.fromARGB(255, 255, 255, 255).pt,
                       ),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.warning_amber_rounded,
-                      color: Color.fromARGB(255, 255, 255, 255),
+                      color: Color.fromARGB(255, 255, 255, 255).pt,
                       size: 24,
                     ),
                   ),
                   const SizedBox(width: 12),
-                  const Text(
+                  Text(
                     'Download APK?',
                     style: TextStyle(
-                      color: Color.fromARGB(255, 60, 60, 60),
+                      color: Color.fromARGB(255, 60, 60, 60).pt,
                       fontSize: 15,
                       fontFamily: 'OCRF',
                       fontWeight: FontWeight.w600,
@@ -727,18 +728,18 @@ class DownloadManager extends GetxController {
                   '$host',
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: Color.fromARGB(255, 9, 9, 9),
+                  style: TextStyle(
+                    color: Color.fromARGB(255, 9, 9, 9).pt,
                     fontSize: 13,
                     height: 1.5,
                     letterSpacing: -2,
                     fontFamily: 'BBQ',
                   ),
                 ),
-              const Text(
+              Text(
                 'This file can be harmful to your device. Install it only if you trust the source.',
                 style: TextStyle(
-                  color: Color.fromARGB(255, 79, 79, 79),
+                  color: Color.fromARGB(255, 79, 79, 79).pt,
                   fontSize: 13,
                   height: 1.5,
                   fontFamily: 'OCRF',
@@ -747,7 +748,7 @@ class DownloadManager extends GetxController {
               const SizedBox(height: 20),
               Container(
                 height: 1,
-                color: const Color.fromARGB(255, 191, 191, 191),
+                color: const Color.fromARGB(255, 191, 191, 191).pt,
               ),
               const SizedBox(height: 12),
               Row(
@@ -758,11 +759,11 @@ class DownloadManager extends GetxController {
                       child: Container(
                         height: 40,
                         decoration: BoxDecoration(
-                          color: const Color.fromARGB(255, 255, 255, 255),
+                          color: const Color.fromARGB(255, 255, 255, 255).pt,
                           borderRadius: BorderRadius.circular(8),
                           border: Border.all(
                             width: 1,
-                            color: const Color.fromARGB(255, 39, 39, 39),
+                            color: const Color.fromARGB(255, 39, 39, 39).pt,
                           ),
                         ),
                         alignment: Alignment.center,
@@ -788,15 +789,15 @@ class DownloadManager extends GetxController {
                           color: const Color.fromARGB(255, 255, 51, 15),
                           borderRadius: BorderRadius.circular(8),
                           border: Border.all(
-                            color: const Color(0xFF3A3A3A),
+                            color: const Color(0xFF3A3A3A).pt,
                             width: 1,
                           ),
                         ),
                         alignment: Alignment.center,
-                        child: const Text(
+                        child: Text(
                           'Download',
                           style: TextStyle(
-                            color: Color.fromARGB(255, 255, 255, 255),
+                            color: Color.fromARGB(255, 255, 255, 255).pt,
                             fontSize: 13,
                             fontFamily: 'OCRF',
                             fontWeight: FontWeight.w600,

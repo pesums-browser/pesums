@@ -1,3 +1,4 @@
+import 'package:pesums/pesums_color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -270,7 +271,7 @@ class _ShieldAnimationScreenState extends State<ShieldAnimationScreen> {
         ? _red
         : r.kind == 1
             ? green
-            : const Color.fromARGB(255, 255, 255, 255);
+            : const Color.fromARGB(255, 255, 255, 255).pt;
     final icon = r.kind == 1
         ? Icons.check
         : r.kind == 2
@@ -294,9 +295,9 @@ class _ShieldAnimationScreenState extends State<ShieldAnimationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF181818),
+      backgroundColor: const Color(0xFF181818).pt,
       appBar: AppBar(
-        backgroundColor: const Color.fromARGB(255, 0, 0, 0),
+        backgroundColor: const Color.fromARGB(255, 0, 0, 0).pt,
         elevation: 0,
         leading: IconButton(
           onPressed: () {
@@ -305,10 +306,10 @@ class _ShieldAnimationScreenState extends State<ShieldAnimationScreen> {
           icon: SvgPicture.asset(
             'img/arrow-back-basic-svgrepo-com.svg',
             height: 33,
-            color: const Color.fromARGB(255, 255, 255, 255),
+            color: const Color.fromARGB(255, 255, 255, 255).pt,
           ),
         ),
-        title: const Row(
+        title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             CircleAvatar(
@@ -320,7 +321,7 @@ class _ShieldAnimationScreenState extends State<ShieldAnimationScreen> {
             SizedBox(width: 8),
             Text('Pesums Shield UP',
                 style: TextStyle(
-                    color: Color.fromARGB(255, 255, 255, 255),
+                    color: Color.fromARGB(255, 255, 255, 255).pt,
                     letterSpacing: -3,
                     wordSpacing: 4,
                     fontSize: 17,

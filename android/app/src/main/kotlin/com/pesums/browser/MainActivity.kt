@@ -97,9 +97,9 @@ class MainActivity : FlutterActivity() {
 
  override fun onCreate(savedInstanceState: Bundle?) {
     AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("en-US"))
-    AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+    // AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
     super.onCreate(savedInstanceState)
-
+applyPesumsTheme()
     // Capture BOTH shortcut extra and real VIEW-intent data (http/https link taps)
     pendingShortcutUrl = intent.getStringExtra(WEBSITE_URL_KEY) ?: intent.dataString
     forwardTapToServiceIfNeeded(intent)
@@ -139,7 +139,7 @@ override fun onNewIntent(intent: Intent) {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-
+setupThemeChannel(flutterEngine)
         MethodChannel(
             flutterEngine.dartExecutor.binaryMessenger,
             DOWNLOADS_CHANNEL
@@ -377,6 +377,73 @@ override fun onNewIntent(intent: Intent) {
         //     pendingShortcutUrl = null
         // }
     }
+
+
+
+
+
+
+
+
+
+    // ── theme: Flutter decides, Kotlin follows ──
+    private var themeMode = "system" // system | light | dark | amoled
+
+    // listens for Flutter's choice
+    private fun setupThemeChannel(engine: FlutterEngine) {
+        MethodChannel(engine.dartExecutor.binaryMessenger, "com.pesums.browser/theme")
+            .setMethodCallHandler { call, result ->
+                if (call.method != "setTheme") {
+                    result.notImplemented()
+                    return@setMethodCallHandler
+                }
+                themeMode = call.argument<String>("mode") ?: "system"
+                // Android 12+: tell the system this app's own dark/light choice
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    val night = when (themeMode) {
+                        "light" -> android.app.UiModeManager.MODE_NIGHT_NO
+                        "dark", "amoled" -> android.app.UiModeManager.MODE_NIGHT_YES
+                        else -> android.app.UiModeManager.MODE_NIGHT_AUTO // follow phone
+                    }
+                    getSystemService(android.app.UiModeManager::class.java)
+                        .setApplicationNightMode(night)
+                }
+                applyPesumsTheme()
+                result.success(null)
+            }
+    }
+
+    // applies the choice to the native window and WebView
+    private fun applyPesumsTheme() {
+        val phoneDark = (resources.configuration.uiMode and
+            android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
+            android.content.res.Configuration.UI_MODE_NIGHT_YES
+        val dark = when (themeMode) {
+            "light" -> false
+            "dark", "amoled" -> true
+            else -> phoneDark
+        }
+        theme.applyStyle(if (dark) R.style.PesumsDark else R.style.PesumsLight, true)
+        val bg = when {
+            !dark -> android.graphics.Color.WHITE
+            themeMode == "amoled" -> android.graphics.Color.BLACK
+            else -> android.graphics.Color.rgb(18, 18, 18)
+        }
+        window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(bg))
+        Log.d(TAG, "theme=$themeMode dark=$dark")
+    }
+
+    // runs when the phone switches light/dark
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        super.onConfigurationChanged(newConfig)
+        applyPesumsTheme()
+    }
+
+
+
+
+
+
     private fun pushMedia(i: Intent) {
         val playing = i.getStringExtra("state") == "playing"
         try {

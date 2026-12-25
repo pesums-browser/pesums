@@ -1,4 +1,5 @@
 // ignore_for_file: deprecated_member_use, use_build_context_synchronously, curly_braces_in_flow_control_structures, collection_methods_unrelated_type
+import 'package:pesums/pesums_color.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
@@ -168,15 +169,15 @@ class TabsHomePageState extends State<TabsHomePage> {
       content: Container(
         padding: const EdgeInsets.all(2),
         decoration: BoxDecoration(
-          color: const Color.fromARGB(255, 222, 222, 222),
+          color: const Color.fromARGB(255, 222, 222, 222).pt,
           borderRadius: BorderRadius.circular(33),
         ),
         alignment: Alignment.center,
         child: Text(
           languageManager.translations['copied'] ?? 'Copied',
-          style: const TextStyle(
+          style: TextStyle(
             overflow: TextOverflow.ellipsis,
-            color: Color(0xFF131313),
+            color: Color(0xFF131313).pt,
             fontFamily: 'OCRF',
             fontSize: 13,
           ),
@@ -184,7 +185,7 @@ class TabsHomePageState extends State<TabsHomePage> {
       ),
       width: 68,
       behavior: SnackBarBehavior.floating,
-      backgroundColor: const Color(0x00FFFFFF),
+      backgroundColor: const Color(0x00FFFFFF).pt,
       elevation: 0,
     ));
   }
@@ -203,7 +204,7 @@ class TabsHomePageState extends State<TabsHomePage> {
       },
       child: Scaffold(
         resizeToAvoidBottomInset: true,
-        backgroundColor: const Color.fromARGB(255, 255, 255, 255),
+        backgroundColor: const Color.fromARGB(255, 255, 255, 255).pt,
         appBar: findtabs ? _buildSearchAppBar() : _buildMainAppBar(),
         body: Obx(
           () =>
@@ -239,16 +240,16 @@ class TabsHomePageState extends State<TabsHomePage> {
   // ── AppBar: search mode ────────────────────────────────────────────
   AppBar _buildSearchAppBar() {
     return AppBar(
-      backgroundColor: const Color.fromARGB(255, 255, 255, 255),
-      foregroundColor: const Color.fromARGB(255, 255, 255, 255),
-      surfaceTintColor: const Color.fromARGB(255, 255, 255, 255),
+      backgroundColor: const Color.fromARGB(255, 255, 255, 255).pt,
+      foregroundColor: const Color.fromARGB(255, 255, 255, 255).pt,
+      surfaceTintColor: const Color.fromARGB(255, 255, 255, 255).pt,
       toolbarHeight: 46,
       toolbarOpacity: 0,
       leadingWidth: double.infinity,
       leading: Container(
         height: 46,
         padding: const EdgeInsets.fromLTRB(6, 9, 46, 7),
-        color: const Color(0xFFFFFFFF),
+        color: const Color(0xFFFFFFFF).pt,
         child: Center(
           child: TextFormField(
             selectionHeightStyle: BoxHeightStyle.strut,
@@ -268,16 +269,16 @@ class TabsHomePageState extends State<TabsHomePage> {
               }
             },
             textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
-            style: const TextStyle(
+            style: TextStyle(
               overflow: TextOverflow.ellipsis,
               fontSize: 17,
               fontFamily: 'OCRF',
-              color: Color.fromARGB(255, 33, 33, 33),
+              color: Color.fromARGB(255, 33, 33, 33).pt,
               letterSpacing: 0.4,
               decoration: TextDecoration.none,
               shadows: [
                 Shadow(
-                    blurRadius: 0, offset: Offset(0.1, 0), color: Colors.black),
+                    blurRadius: 0, offset: Offset(0.1, 0), color: Colors.black.pt),
               ],
               fontWeight: FontWeight.w600,
             ),
@@ -286,37 +287,37 @@ class TabsHomePageState extends State<TabsHomePage> {
             autocorrect: false,
             cursorWidth: 1.8,
             cursorHeight: 27,
-            cursorColor: const Color.fromARGB(255, 31, 31, 31),
+            cursorColor: const Color.fromARGB(255, 31, 31, 31).pt,
             controller: findtabscontroller,
             textInputAction: TextInputAction.search,
             decoration: InputDecoration(
               contentPadding: EdgeInsets.zero,
               filled: true,
-              fillColor: const Color(0xFFFFFFFF),
+              fillColor: const Color(0xFFFFFFFF).pt,
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(11),
-                borderSide: const BorderSide(
-                  color: Color.fromARGB(255, 255, 255, 255),
+                borderSide: BorderSide(
+                  color: Color.fromARGB(255, 255, 255, 255).pt,
                   width: 0.2,
                 ),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(11),
-                borderSide: const BorderSide(
-                  color: Color.fromARGB(255, 255, 255, 255),
+                borderSide: BorderSide(
+                  color: Color.fromARGB(255, 255, 255, 255).pt,
                   width: 0.2,
                 ),
               ),
               hintText:
                   languageManager.translations['fot'] ?? 'Find Opened Tabs',
-              hintStyle: const TextStyle(
+              hintStyle: TextStyle(
                 overflow: TextOverflow.ellipsis,
                 fontFamily: 'OCRF',
                 wordSpacing: -1,
                 decoration: TextDecoration.none,
                 letterSpacing: -1,
                 fontSize: 18,
-                color: Color.fromARGB(255, 109, 109, 109),
+                color: Color.fromARGB(255, 109, 109, 109).pt,
                 fontWeight: FontWeight.w600,
               ),
               prefixIcon: GestureDetector(
@@ -347,7 +348,7 @@ class TabsHomePageState extends State<TabsHomePage> {
               });
             }
           },
-          icon: SvgPicture.asset('img/3.svg', height: 24, color: Colors.black),
+          icon: SvgPicture.asset('img/3.svg', height: 24, color: Colors.black.pt),
         ),
       ],
     );
@@ -356,13 +357,13 @@ class TabsHomePageState extends State<TabsHomePage> {
   // ── AppBar: normal mode ────────────────────────────────────────────
   AppBar _buildMainAppBar() {
     return AppBar(
-      backgroundColor: const Color.fromARGB(0, 255, 255, 255),
-      foregroundColor: const Color.fromARGB(0, 255, 255, 255),
-      surfaceTintColor: const Color.fromARGB(0, 255, 255, 255),
+      backgroundColor: const Color.fromARGB(0, 255, 255, 255).pt,
+      foregroundColor: const Color.fromARGB(0, 255, 255, 255).pt,
+      surfaceTintColor: const Color.fromARGB(0, 255, 255, 255).pt,
       flexibleSpace: ClipRect(
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 46, sigmaY: 64),
-          child: Container(color: const Color.fromARGB(231, 255, 255, 255)),
+          child: Container(color: const Color.fromARGB(231, 255, 255, 255).pt),
         ),
       ),
       leading: IconButton(
@@ -372,7 +373,7 @@ class TabsHomePageState extends State<TabsHomePage> {
         icon: SvgPicture.asset(
           'img/arrow-back-basic-svgrepo-com.svg',
           height: 33,
-          color: Colors.black,
+          color: Colors.black.pt,
         ),
       ),
       title: Container(
@@ -380,7 +381,7 @@ class TabsHomePageState extends State<TabsHomePage> {
         decoration: BoxDecoration(borderRadius: BorderRadius.circular(99)),
         child: Theme(
           data: Theme.of(context).copyWith(
-            splashColor: const Color(0x00000000),
+            splashColor: const Color(0x00000000).pt,
             highlightColor: const Color.fromARGB(31, 182, 216, 255),
           ),
           child: ListTile(
@@ -388,9 +389,9 @@ class TabsHomePageState extends State<TabsHomePage> {
             minLeadingWidth: 0,
             title: Text(
               languageManager.translations['newtab'] ?? 'New Tab',
-              style: const TextStyle(
+              style: TextStyle(
                 fontWeight: FontWeight.normal,
-                color: Color.fromARGB(255, 65, 65, 65),
+                color: Color.fromARGB(255, 65, 65, 65).pt,
                 fontFamily: 'OCRF',
                 fontSize: 21,
                 letterSpacing: -1,
@@ -399,7 +400,7 @@ class TabsHomePageState extends State<TabsHomePage> {
             trailing: SvgPicture.asset(
               'img/square-plus-svgrepo-com.svg',
               height: 27,
-              color: const Color.fromARGB(255, 65, 65, 65),
+              color: const Color.fromARGB(255, 65, 65, 65).pt,
             ),
           ),
         ),
@@ -413,17 +414,17 @@ class TabsHomePageState extends State<TabsHomePage> {
           child: SvgPicture.asset(
             'img/search-svgrepo-com (1).svg',
             height: 27,
-            color: const Color.fromARGB(255, 66, 66, 66),
+            color: const Color.fromARGB(255, 66, 66, 66).pt,
           ),
         ),
         IconButton(
           onPressed: () => mENUMoRVERT(context),
-          color: const Color.fromARGB(255, 255, 255, 255),
+          color: const Color.fromARGB(255, 255, 255, 255).pt,
           iconSize: 25,
           tooltip: '',
           icon: SvgPicture.asset(
             'img/menu-vertical-svgrepo-com.svg',
-            color: const Color.fromARGB(255, 0, 0, 0),
+            color: const Color.fromARGB(255, 0, 0, 0).pt,
             height: 25,
           ),
         ),
@@ -441,18 +442,18 @@ class TabsHomePageState extends State<TabsHomePage> {
           SvgPicture.asset(
             'img/website-page-web-svgrepo-com.svg',
             height: 69,
-            color: Colors.grey,
+            color: Colors.grey.pt,
           ),
           const SizedBox(height: 22),
           Text(
             languageManager.translations['ullfpth'] ??
                 "You'll find Pesums tabs here",
-            style: const TextStyle(
+            style: TextStyle(
               overflow: TextOverflow.ellipsis,
               fontSize: 18,
               fontFamily: 'OCRF',
               fontWeight: FontWeight.normal,
-              color: Colors.grey,
+              color: Colors.grey.pt,
             ),
           ),
           Padding(
@@ -461,12 +462,12 @@ class TabsHomePageState extends State<TabsHomePage> {
               textAlign: TextAlign.center,
               languageManager.translations['otvdpst'] ??
                   "Open Tabs to visit different pages at same time",
-              style: const TextStyle(
+              style: TextStyle(
                 overflow: TextOverflow.fade,
                 fontSize: 17,
                 fontFamily: 'OCRF',
                 fontWeight: FontWeight.normal,
-                color: Color(0xFFB6B6B6),
+                color: Color(0xFFB6B6B6).pt,
               ),
             ),
           ),
@@ -482,7 +483,7 @@ class TabsHomePageState extends State<TabsHomePage> {
       displacement: 40,
       edgeOffset: 4,
       strokeWidth: 1.8,
-      backgroundColor: Colors.white,
+      backgroundColor: Colors.white.pt,
       color: Colors.red,
       child: Obx(() {
         // <- make it reactive
@@ -745,7 +746,7 @@ class TabsHomePageState extends State<TabsHomePage> {
         padding: const EdgeInsets.fromLTRB(13, 10, 13, 10),
         child: Center(
           child: Container(
-            color: const Color(0x00FFFFFF),
+            color: const Color(0x00FFFFFF).pt,
             child: Stack(
               children: [
                 Center(
@@ -753,11 +754,11 @@ class TabsHomePageState extends State<TabsHomePage> {
                     height: 300,
                     width: 200,
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: Colors.white.pt,
                       border: Border.all(
                         color: shieldSettings.cl.value == revhis.id
                             ? const Color(0xFFFF3613)
-                            : const Color.fromARGB(255, 212, 212, 212),
+                            : const Color.fromARGB(255, 212, 212, 212).pt,
                         width: 0.9,
                       ),
                       borderRadius: const BorderRadius.all(Radius.circular(12)),
@@ -770,7 +771,7 @@ class TabsHomePageState extends State<TabsHomePage> {
                               color: revhis.tabsLoadedpage == null &&
                                       shieldSettings.cl.value == revhis.id
                                   ? const Color.fromARGB(255, 255, 78, 29)
-                                  : const Color.fromARGB(255, 255, 255, 255),
+                                  : const Color.fromARGB(255, 255, 255, 255).pt,
                               borderRadius: BorderRadius.only(
                                   topLeft: Radius.circular(12),
                                   topRight: Radius.circular(12))),
@@ -781,19 +782,19 @@ class TabsHomePageState extends State<TabsHomePage> {
                                 CircleAvatar(
                                   radius: 14,
                                   backgroundColor:
-                                      const Color.fromARGB(255, 255, 255, 255),
+                                      const Color.fromARGB(255, 255, 255, 255).pt,
                                   child: revhis.favico == null
                                       ? SvgPicture.asset('img/emptyb.svg',
                                           height: 24,
                                           color: const Color.fromARGB(
-                                              255, 151, 151, 151))
+                                              255, 151, 151, 151).pt)
                                       : Container(
                                           width: 27,
                                           height: 27,
                                           padding: EdgeInsets.all(4),
                                           decoration: BoxDecoration(
                                             color: const Color.fromARGB(
-                                                255, 255, 255, 255),
+                                                255, 255, 255, 255).pt,
                                             borderRadius:
                                                 BorderRadius.circular(7),
                                             image: DecorationImage(
@@ -816,11 +817,11 @@ class TabsHomePageState extends State<TabsHomePage> {
                                               shieldSettings.cl.value ==
                                                   revhis.id
                                           ? const Color.fromARGB(
-                                              255, 255, 255, 255)
+                                              255, 255, 255, 255).pt
                                           : shieldSettings.cl.value == revhis.id
                                               ? const Color.fromARGB(
                                                   255, 255, 25, 25)
-                                              : Color.fromARGB(255, 14, 14, 14),
+                                              : Color.fromARGB(255, 14, 14, 14).pt,
                                       fontFamily: 'OCRF',
                                       letterSpacing: -1.2,
                                       overflow: TextOverflow.ellipsis,
@@ -955,11 +956,11 @@ class TabsHomePageState extends State<TabsHomePage> {
                                               shieldSettings.cl.value ==
                                                   revhis.id
                                           ? const Color.fromARGB(
-                                              255, 255, 255, 255)
+                                              255, 255, 255, 255).pt
                                           : shieldSettings.cl.value == revhis.id
                                               ? const Color.fromARGB(
                                                   255, 255, 25, 25)
-                                              : Color.fromARGB(255, 14, 14, 14),
+                                              : Color.fromARGB(255, 14, 14, 14).pt,
                                       height: 27,
                                     ),
                                   ),
@@ -971,7 +972,7 @@ class TabsHomePageState extends State<TabsHomePage> {
                         Divider(
                           color: shieldSettings.cl.value == revhis.id
                               ? const Color(0xFFFF3613)
-                              : Color.fromARGB(255, 186, 186, 186),
+                              : Color.fromARGB(255, 186, 186, 186).pt,
                           height: 0.1,
                         ),
                         Expanded(
@@ -1029,14 +1030,14 @@ class TabsHomePageState extends State<TabsHomePage> {
                         height: 288,
                         decoration: BoxDecoration(
                           border: Border.all(
-                            color: const Color.fromARGB(255, 113, 113, 113),
+                            color: const Color.fromARGB(255, 113, 113, 113).pt,
                             width: 0.2,
                           ),
-                          color: const Color.fromARGB(255, 255, 255, 255),
+                          color: const Color.fromARGB(255, 255, 255, 255).pt,
                           borderRadius: BorderRadius.circular(8),
-                          boxShadow: const [
+                          boxShadow: [
                             BoxShadow(
-                              color: Color.fromARGB(90, 234, 234, 234),
+                              color: Color.fromARGB(90, 234, 234, 234).sh,
                               offset: Offset(4, 6),
                               blurRadius: 0,
                             ),
@@ -1061,16 +1062,16 @@ class TabsHomePageState extends State<TabsHomePage> {
                               leading: SvgPicture.asset(
                                 'img/square-plus-svgrepo-com.svg',
                                 height: 28,
-                                color: const Color.fromARGB(255, 32, 32, 32),
+                                color: const Color.fromARGB(255, 32, 32, 32).pt,
                               ),
                               title: Text(
                                 languageManager.translations['onr'] ??
                                     'New tab',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 17,
                                   fontFamily: 'OCRF',
                                   fontWeight: FontWeight.normal,
-                                  color: Color(0xFF1B1B1B),
+                                  color: Color(0xFF1B1B1B).pt,
                                 ),
                               ),
                             ),
@@ -1082,13 +1083,13 @@ class TabsHomePageState extends State<TabsHomePage> {
                                   context: context,
                                   barrierDismissible: true,
                                   builder: (context) => AlertDialog(
-                                    backgroundColor: const Color(0xFFFFFFFF),
+                                    backgroundColor: const Color(0xFFFFFFFF).pt,
                                     surfaceTintColor: Colors.transparent,
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(10),
-                                      side: const BorderSide(
+                                      side: BorderSide(
                                         color:
-                                            Color.fromARGB(255, 200, 200, 200),
+                                            Color.fromARGB(255, 200, 200, 200).pt,
                                         width: 0.2,
                                       ),
                                     ),
@@ -1102,11 +1103,11 @@ class TabsHomePageState extends State<TabsHomePage> {
                                       languageManager
                                               .translations['closealltabs'] ??
                                           'Close all tabs?',
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 18,
                                         fontFamily: 'OCRF',
                                         fontWeight: FontWeight.normal,
-                                        color: Color(0xFF111111),
+                                        color: Color(0xFF111111).pt,
                                         letterSpacing: -0.5,
                                       ),
                                     ),
@@ -1114,11 +1115,11 @@ class TabsHomePageState extends State<TabsHomePage> {
                                       languageManager.translations[
                                               'desclosealltabs'] ??
                                           'Closed tabs cannot be reopened. You can revisit sites from History.',
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 14,
                                         fontFamily: 'OCRF',
                                         fontWeight: FontWeight.normal,
-                                        color: Color(0xFF555555),
+                                        color: Color(0xFF555555).pt,
                                         height: 1.5,
                                       ),
                                     ),
@@ -1130,11 +1131,11 @@ class TabsHomePageState extends State<TabsHomePage> {
                                           languageManager
                                                   .translations['cancle'] ??
                                               'Cancel',
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             fontSize: 16,
                                             fontFamily: 'OCRF',
                                             fontWeight: FontWeight.normal,
-                                            color: Color(0xFF444444),
+                                            color: Color(0xFF444444).pt,
                                           ),
                                         ),
                                       ),
@@ -1200,17 +1201,17 @@ class TabsHomePageState extends State<TabsHomePage> {
                               leading: SvgPicture.asset(
                                 'img/square-minus-svgrepo-com.svg',
                                 height: 28,
-                                color: const Color.fromARGB(255, 21, 21, 21),
+                                color: const Color.fromARGB(255, 21, 21, 21).pt,
                               ),
                               title: Text(
                                 languageManager
                                         .translations['closealltabsdone'] ??
                                     'Close all tabs',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 17,
                                   fontFamily: 'OCRF',
                                   fontWeight: FontWeight.normal,
-                                  color: Color(0xFF1B1B1B),
+                                  color: Color(0xFF1B1B1B).pt,
                                 ),
                               ),
                             ),
@@ -1230,17 +1231,17 @@ class TabsHomePageState extends State<TabsHomePage> {
                               leading: SvgPicture.asset(
                                 'img/settings-svgrepo-com (2).svg',
                                 height: 29,
-                                color: const Color(0xFF343434),
+                                color: const Color(0xFF343434).pt,
                               ),
                               title: Text(
                                 languageManager.translations['settings'] ??
                                     'Settings',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   overflow: TextOverflow.ellipsis,
                                   fontSize: 17,
                                   fontFamily: 'OCRF',
                                   fontWeight: FontWeight.normal,
-                                  color: Color(0xFF1B1B1B),
+                                  color: Color(0xFF1B1B1B).pt,
                                 ),
                               ),
                             ),
@@ -1259,19 +1260,19 @@ class TabsHomePageState extends State<TabsHomePage> {
                                         .colorScheme
                                         .copyWith(
                                             onSurface: const Color.fromARGB(
-                                                255, 150, 150, 150)),
+                                                255, 150, 150, 150).pt),
                                   ),
                                   child: Checkbox(
                                     activeColor:
                                         const Color.fromARGB(255, 255, 66, 33),
-                                    checkColor: Colors.white,
+                                    checkColor: Colors.white.pt,
                                     fillColor:
                                         WidgetStateProperty.resolveWith<Color>(
                                       (states) =>
                                           states.contains(WidgetState.selected)
                                               ? const Color.fromARGB(
                                                   255, 255, 66, 33)
-                                              : Colors.white,
+                                              : Colors.white.pt,
                                     ),
                                     value: autoclearcache,
                                     onChanged: (_) async {
@@ -1287,13 +1288,13 @@ class TabsHomePageState extends State<TabsHomePage> {
                                   languageManager
                                           .translations['autoclearcache'] ??
                                       'Auto Cache Clear',
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     overflow: TextOverflow.ellipsis,
                                     fontSize: 17,
                                     letterSpacing: -1,
                                     fontFamily: 'OCRF',
                                     fontWeight: FontWeight.normal,
-                                    color: Color(0xFF1B1B1B),
+                                    color: Color(0xFF1B1B1B).pt,
                                   ),
                                 ),
                               ),
@@ -1336,16 +1337,16 @@ class TabsHomePageState extends State<TabsHomePage> {
                               leading: SvgPicture.asset(
                                 'img/search-svgrepo-com (1).svg',
                                 height: 27,
-                                color: const Color.fromARGB(255, 66, 66, 66),
+                                color: const Color.fromARGB(255, 66, 66, 66).pt,
                               ),
                               title: Text(
                                 languageManager.translations['fot'] ??
                                     'Find Opened Tabs',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 17,
                                   fontFamily: 'OCRF',
                                   fontWeight: FontWeight.normal,
-                                  color: Color(0xFF1B1B1B),
+                                  color: Color(0xFF1B1B1B).pt,
                                 ),
                               ),
                             ),
@@ -1366,16 +1367,16 @@ class TabsHomePageState extends State<TabsHomePage> {
                               leading: SvgPicture.asset(
                                 'img/history-svgrepo-comc.svg',
                                 height: 27,
-                                color: const Color.fromARGB(255, 66, 66, 66),
+                                color: const Color.fromARGB(255, 66, 66, 66).pt,
                               ),
                               title: Text(
                                 languageManager.translations['history'] ??
                                     'History',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 17,
                                   fontFamily: 'OCRF',
                                   fontWeight: FontWeight.normal,
-                                  color: Color(0xFF1B1B1B),
+                                  color: Color(0xFF1B1B1B).pt,
                                 ),
                               ),
                             ),
@@ -1402,13 +1403,13 @@ class Tabs extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      backgroundColor: const Color(0xFFFFFFFF),
+      backgroundColor: const Color(0xFFFFFFFF).pt,
       appBar: AppBar(
         toolbarHeight: 1,
         shadowColor: Colors.transparent,
-        backgroundColor: const Color(0xFFFFFFFF),
-        foregroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
+        backgroundColor: const Color(0xFFFFFFFF).pt,
+        foregroundColor: Colors.white.pt,
+        surfaceTintColor: Colors.white.pt,
         bottomOpacity: 0,
         toolbarOpacity: 0,
       ),

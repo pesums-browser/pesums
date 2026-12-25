@@ -1,5 +1,6 @@
 // ignore_for_file: deprecated_member_use, prefer_const_constructors, non_constant_identifier_names
 
+import 'package:pesums/pesums_color.dart';
 import 'dart:ui';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
@@ -8,40 +9,39 @@ import 'package:pesums/AppLangChangFung/applangchangfund.dart';
 
 // ── Styles ────────────────────────────────────────────────────────────────────
 
-const _body = TextStyle(
-  fontSize: 14,
-  fontFamily: 'OCRF',
-  color: Color(0xFF888888),
-  height: 1.6,
-);
+TextStyle get _body => TextStyle(
+      fontSize: 14,
+      fontFamily: 'OCRF',
+      color: Color(0xFF888888).pt,
+      height: 1.6,
+    );
 
-const _strong = TextStyle(
-  fontSize: 14,
-  fontFamily: 'OCRF',
-  color: Color(0xFF111111),
-  fontWeight: FontWeight.w600,
-  height: 1.6,
-);
-
+TextStyle get _strong => TextStyle(
+      fontSize: 14,
+      fontFamily: 'OCRF',
+      color: Color(0xFF111111).pt,
+      fontWeight: FontWeight.w600,
+      height: 1.6,
+    );
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
 Widget _sectionHeader(String label) => Padding(
       padding: const EdgeInsets.fromLTRB(18, 24, 18, 6),
       child: Text(
         label.toUpperCase(),
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 11,
           fontFamily: 'OCRF',
-          color: Color(0xFF999999),
+          color: Color(0xFF999999).pt,
           letterSpacing: 0.8,
         ),
       ),
     );
 
-Widget _divider() => const Divider(
+Widget _divider() => Divider(
       height: 1,
       thickness: 0.18,
-      color: Color(0xFFEEEEEE),
+      color: Color(0xFFEEEEEE).pt,
       indent: 18,
       endIndent: 18,
     );
@@ -50,11 +50,11 @@ Widget _title(String text) => Padding(
       padding: const EdgeInsets.fromLTRB(18, 13, 18, 4),
       child: Text(
         text,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 16,
           fontFamily: 'OCRF',
           letterSpacing: -0.2,
-          color: Color(0xFF111111),
+          color: Color(0xFF111111).pt,
         ),
       ),
     );
@@ -77,8 +77,8 @@ Widget _point(String lead, String rest) => Padding(
             child: Container(
               width: 4,
               height: 4,
-              decoration: const BoxDecoration(
-                color: Color(0xFFBBBBBB),
+              decoration: BoxDecoration(
+                color: Color(0xFFBBBBBB).pt,
                 shape: BoxShape.circle,
               ),
             ),
@@ -115,11 +115,11 @@ class _NetworkHintState extends State<NetworkHint> {
 
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      backgroundColor: Colors.white,
+      backgroundColor: Colors.white.pt,
       appBar: AppBar(
-        backgroundColor: const Color.fromARGB(0, 255, 255, 255),
-        foregroundColor: const Color.fromARGB(0, 255, 255, 255),
-        surfaceTintColor: const Color.fromARGB(0, 255, 255, 255),
+        backgroundColor: const Color.fromARGB(0, 255, 255, 255).pt,
+        foregroundColor: const Color.fromARGB(0, 255, 255, 255).pt,
+        surfaceTintColor: const Color.fromARGB(0, 255, 255, 255).pt,
         flexibleSpace: ClipRect(
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 46, sigmaY: 64),
@@ -129,12 +129,13 @@ class _NetworkHintState extends State<NetworkHint> {
         automaticallyImplyLeading: false,
         leading: IconButton(
           onPressed: () => Navigator.of(context).pop(),
-          icon: SvgPicture.asset('img/3.svg', height: 22, color: Colors.black),
+          icon:
+              SvgPicture.asset('img/3.svg', height: 22, color: Colors.black.pt),
         ),
         title: Text(
           t['internethint'] ?? 'Internet & Performance',
-          style: const TextStyle(
-            color: Color(0xFF222222),
+          style: TextStyle(
+            color: Color(0xFF222222).pt,
             fontFamily: 'OCRF',
             fontSize: 20,
             letterSpacing: -0.5,
@@ -165,7 +166,8 @@ class _NetworkHintState extends State<NetworkHint> {
           ]),
           _point('Pages load fast. ', 'Little to no waiting.'),
           _point('Smooth browsing. ', 'No hanging or freezing mid-load.'),
-          _point('Reliable downloads ', 'and fewer failed or half-loaded pages.'),
+          _point(
+              'Reliable downloads ', 'and fewer failed or half-loaded pages.'),
           const SizedBox(height: 5),
           _divider(),
 
@@ -210,11 +212,11 @@ class NetworkHintWrapper extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      backgroundColor: const Color(0xFFFFFFFF),
+      backgroundColor: const Color(0xFFFFFFFF).pt,
       appBar: AppBar(
         toolbarHeight: 1,
-        backgroundColor: const Color(0xFFFFFFFF),
-        surfaceTintColor: Colors.white,
+        backgroundColor: const Color(0xFFFFFFFF).pt,
+        surfaceTintColor: Colors.white.pt,
         elevation: 0,
       ),
       body: const NetworkHint(),

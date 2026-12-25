@@ -1,3 +1,4 @@
+import 'package:pesums/pesums_color.dart';
 import 'dart:async';
 import 'dart:ui';
 import 'package:flutter/material.dart';
@@ -17,11 +18,11 @@ import 'package:pesums/password_manager/pm_lock_c.dart';
 
 void buis() {
   SystemChrome.setSystemUIOverlayStyle(
-    const SystemUiOverlayStyle(
-      systemNavigationBarColor: Colors.white,
+    SystemUiOverlayStyle(
+      systemNavigationBarColor: Colors.white.pt,
       systemNavigationBarIconBrightness: Brightness.dark,
       statusBarIconBrightness: Brightness.dark,
-      statusBarColor: Colors.white,
+      statusBarColor: Colors.white.pt,
     ),
   );
 }
@@ -79,10 +80,10 @@ class _PasswordManagerScreenState extends State<PasswordManagerScreen>
           future: _lock.hasPinSet(),
           builder: (context, snap) {
             if (!snap.hasData) {
-              return const Scaffold(
-                backgroundColor: Colors.white,
+              return Scaffold(
+                backgroundColor: Colors.white.pt,
                 body: Center(
-                    child: CircularProgressIndicator(color: Colors.black)),
+                    child: CircularProgressIndicator(color: Colors.black.pt)),
               );
             }
             if (!snap.data!) {
@@ -173,28 +174,28 @@ class _PinSetupScreenState extends State<_PinSetupScreen> {
 
     final String displayPin = _confirming ? _confirm : _pin;
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Colors.white.pt,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: Colors.white.pt,
         elevation: 0,
         leading: IconButton(
           onPressed: () {
             Navigator.of(context).pop();
           },
-          color: const Color(0xFFF3F3F3),
+          color: const Color(0xFFF3F3F3).pt,
           icon: SvgPicture.asset(
             'img/arrow-back-basic-svgrepo-com.svg',
             height: 33,
             // ignore: deprecated_member_use
-            color: Colors.black,
+            color: Colors.black.pt,
             // ignore: deprecated_member_use
             // color: Color.fromARGB(33, 68, 137, 255),
           ),
         ),
         title: Text(
           _confirming ? 'Confirm PIN' : 'Create PIN',
-          style: const TextStyle(
-            color: Color(0xFF1B1B1B),
+          style: TextStyle(
+            color: Color(0xFF1B1B1B).pt,
             fontSize: 20,
             fontFamily: 'OCRF',
             fontWeight: FontWeight.normal,
@@ -207,10 +208,10 @@ class _PinSetupScreenState extends State<_PinSetupScreen> {
           const SizedBox(height: 60),
           Text(
             _confirming ? 'Confirm your PIN' : 'Choose a 4-digit PIN',
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 16,
               fontFamily: 'OCRF',
-              color: Color(0xFF5A5A5A),
+              color: Color(0xFF5A5A5A).pt,
               letterSpacing: -0.5,
             ),
           ),
@@ -295,28 +296,28 @@ class _PinEntryScreenState extends State<_PinEntryScreen> {
     buis();
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Colors.white.pt,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: Colors.white.pt,
         elevation: 0,
         leading: IconButton(
           onPressed: () {
             Navigator.of(context).pop();
           },
-          color: const Color(0xFFF3F3F3),
+          color: const Color(0xFFF3F3F3).pt,
           icon: SvgPicture.asset(
             'img/arrow-back-basic-svgrepo-com.svg',
             height: 33,
             // ignore: deprecated_member_use
-            color: Colors.black,
+            color: Colors.black.pt,
             // ignore: deprecated_member_use
             // color: Color.fromARGB(33, 68, 137, 255),
           ),
         ),
-        title: const Text(
+        title: Text(
           'Pesums Vault',
           style: TextStyle(
-            color: Color(0xFF1B1B1B),
+            color: Color(0xFF1B1B1B).pt,
             fontSize: 20,
             fontFamily: 'OCRF',
             fontWeight: FontWeight.normal,
@@ -327,12 +328,12 @@ class _PinEntryScreenState extends State<_PinEntryScreen> {
       body: Column(
         children: [
           const SizedBox(height: 60),
-          const Text(
+          Text(
             'Enter PIN to unlock',
             style: TextStyle(
               fontSize: 16,
               fontFamily: 'OCRF',
-              color: Color(0xFF5A5A5A),
+              color: Color(0xFF5A5A5A).pt,
               letterSpacing: -0.5,
             ),
           ),
@@ -437,7 +438,7 @@ class _VaultScreenState extends State<_VaultScreen> {
     final result = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => Dialog(
-        backgroundColor: Colors.white,
+        backgroundColor: Colors.white.pt,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(6),
         ),
@@ -449,21 +450,21 @@ class _VaultScreenState extends State<_VaultScreen> {
             children: [
               Text(
                 title,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'BBQ',
                   fontSize: 18,
                   letterSpacing: -4,
                   wordSpacing: 4,
-                  color: Colors.black,
+                  color: Colors.black.pt,
                 ),
               ),
               const SizedBox(height: 24),
               Text(
                 content,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'OCRF',
                   fontSize: 16,
-                  color: Colors.black,
+                  color: Colors.black.pt,
                 ),
               ),
               const SizedBox(height: 24),
@@ -472,12 +473,12 @@ class _VaultScreenState extends State<_VaultScreen> {
                 children: [
                   TextButton(
                     onPressed: () => Navigator.of(dialogContext).pop(false),
-                    child: const Text(
+                    child: Text(
                       'No',
                       style: TextStyle(
                         fontFamily: 'BBQ',
                         letterSpacing: -2,
-                        color: Colors.black,
+                        color: Colors.black.pt,
                       ),
                     ),
                   ),
@@ -542,13 +543,13 @@ class _VaultScreenState extends State<_VaultScreen> {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
             decoration: BoxDecoration(
-              color: const Color(0xFFE2E2E2),
+              color: const Color(0xFFE2E2E2).pt,
               borderRadius: BorderRadius.circular(33),
             ),
-            child: const Text(
+            child: Text(
               'Copied',
               style: TextStyle(
-                color: Color(0xFF131313),
+                color: Color(0xFF131313).pt,
                 fontFamily: 'OCRF',
                 fontSize: 13,
                 letterSpacing: -1,
@@ -566,9 +567,9 @@ class _VaultScreenState extends State<_VaultScreen> {
     buis();
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Colors.white.pt,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: Colors.white.pt,
         elevation: 0,
         flexibleSpace: ClipRect(
           child: BackdropFilter(
@@ -580,32 +581,32 @@ class _VaultScreenState extends State<_VaultScreen> {
           onPressed: () {
             Navigator.of(context).pop();
           },
-          color: const Color(0xFFF3F3F3),
+          color: const Color(0xFFF3F3F3).pt,
           icon: SvgPicture.asset(
             'img/arrow-back-basic-svgrepo-com.svg',
             height: 33,
             // ignore: deprecated_member_use
-            color: Colors.black,
+            color: Colors.black.pt,
             // ignore: deprecated_member_use
             // color: Color.fromARGB(33, 68, 137, 255),
           ),
         ),
-        title: const Text(
+        title: Text(
           'Pesums Vault',
           style: TextStyle(
             fontSize: 22,
             fontFamily: 'OCRF',
             fontWeight: FontWeight.normal,
-            color: Color(0xFF343434),
+            color: Color(0xFF343434).pt,
             letterSpacing: -1,
           ),
         ),
         actions: [
           PopupMenuButton<String>(
             tooltip: '',
-            color: Colors.white,
-            shadowColor: const Color.fromARGB(116, 0, 0, 0),
-            icon: const Icon(Icons.more_vert, color: Colors.black),
+            color: Colors.white.pt,
+            shadowColor: const Color.fromARGB(116, 0, 0, 0).sh,
+            icon: Icon(Icons.more_vert, color: Colors.black.pt),
             splashRadius: 4,
             elevation: 0.6,
             borderRadius: BorderRadius.circular(4),
@@ -639,9 +640,9 @@ class _VaultScreenState extends State<_VaultScreen> {
         ],
       ),
       body: _loading
-          ? const Center(child: CircularProgressIndicator(color: Colors.black))
+          ? Center(child: CircularProgressIndicator(color: Colors.black.pt))
           : _entries.isEmpty
-              ? const Center(
+              ? Center(
                   child: Padding(
                     padding: EdgeInsets.all(32),
                     child: Text(
@@ -650,7 +651,7 @@ class _VaultScreenState extends State<_VaultScreen> {
                       style: TextStyle(
                         fontSize: 21,
                         fontFamily: 'OCRF',
-                        color: Colors.black,
+                        color: Colors.black.pt,
                         letterSpacing: -0.6,
                       ),
                     ),
@@ -660,8 +661,8 @@ class _VaultScreenState extends State<_VaultScreen> {
                   physics: const BouncingScrollPhysics(),
                   padding: const EdgeInsets.only(top: 8, bottom: 40),
                   itemCount: _entries.length,
-                  separatorBuilder: (_, __) => const Divider(
-                    color: Color(0xFFF0F0F0),
+                  separatorBuilder: (_, __) => Divider(
+                    color: Color(0xFFF0F0F0).pt,
                     indent: 16,
                     endIndent: 16,
                     height: 1,
@@ -735,14 +736,14 @@ class _CredentialTile extends StatelessWidget {
               leading: SvgPicture.asset(
                 'img/globe-2-svgrepo-com.svg',
                 height: 22,
-                color: const Color.fromARGB(255, 0, 0, 0),
+                color: const Color.fromARGB(255, 0, 0, 0).pt,
               ),
               title: Text(
                 entry.domain,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 18,
                   fontFamily: 'OCRF',
-                  color: Color.fromARGB(255, 20, 20, 20),
+                  color: Color.fromARGB(255, 20, 20, 20).pt,
                 ),
               ),
             ),
@@ -754,10 +755,10 @@ class _CredentialTile extends StatelessWidget {
             leading: Icon(Icons.mail_outline),
             title: Text(
               entry.email,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 18,
                 fontFamily: 'OCRF',
-                color: Color.fromARGB(255, 20, 20, 20),
+                color: Color.fromARGB(255, 20, 20, 20).pt,
               ),
             ),
           ),
@@ -775,7 +776,7 @@ class _CredentialTile extends StatelessWidget {
                     style: TextStyle(
                       fontSize: isRevealed ? 14 : 12,
                       fontFamily: 'OCRF',
-                      color: const Color.fromARGB(255, 27, 27, 27),
+                      color: const Color.fromARGB(255, 27, 27, 27).pt,
                       letterSpacing: 1,
                     ),
                   ),
@@ -787,7 +788,7 @@ class _CredentialTile extends StatelessWidget {
                 icon: Icon(
                   isRevealed ? Icons.visibility_off : Icons.visibility,
                   size: 20,
-                  color: const Color(0xFF909090),
+                  color: const Color(0xFF909090).pt,
                 ),
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
@@ -796,15 +797,15 @@ class _CredentialTile extends StatelessWidget {
               IconButton(
                 onPressed: onCopy,
                 icon:
-                    const Icon(Icons.copy, size: 18, color: Color(0xFF909090)),
+                    Icon(Icons.copy, size: 18, color: Color(0xFF909090).pt),
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
               ),
               // Edit
               IconButton(
                 onPressed: onEdit,
-                icon: const Icon(Icons.edit_outlined,
-                    size: 18, color: Color(0xFF909090)),
+                icon: Icon(Icons.edit_outlined,
+                    size: 18, color: Color(0xFF909090).pt),
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
               ),
@@ -844,10 +845,10 @@ class _EditTile extends StatelessWidget {
 
   InputDecoration _dec(String hint) => InputDecoration(
         hintText: hint,
-        hintStyle: const TextStyle(
+        hintStyle: TextStyle(
           fontFamily: 'OCRF',
           fontSize: 14,
-          color: Color(0xFFAAAAAA),
+          color: Color(0xFFAAAAAA).pt,
         ),
         contentPadding: const EdgeInsets.symmetric(horizontal: 0, vertical: 4),
         enabledBorder: const UnderlineInputBorder(
@@ -879,20 +880,20 @@ class _EditTile extends StatelessWidget {
           const SizedBox(height: 6),
           TextField(
             controller: emailController,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: 'OCRF',
               fontSize: 15,
-              color: Color(0xFF1B1B1B),
+              color: Color(0xFF1B1B1B).pt,
             ),
             decoration: _dec('Email / Username'),
           ),
           const SizedBox(height: 6),
           TextField(
             controller: passwordController,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: 'OCRF',
               fontSize: 15,
-              color: Color(0xFF1B1B1B),
+              color: Color(0xFF1B1B1B).pt,
             ),
             decoration: _dec('Password'),
           ),
@@ -902,12 +903,12 @@ class _EditTile extends StatelessWidget {
             children: [
               TextButton(
                 onPressed: onCancel,
-                child: const Text(
+                child: Text(
                   'Cancel',
                   style: TextStyle(
                     fontFamily: 'OCRF',
                     fontSize: 15,
-                    color: Colors.black,
+                    color: Colors.black.pt,
                   ),
                 ),
               ),
@@ -951,8 +952,8 @@ class _PinDots extends StatelessWidget {
           height: 18,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: i < filled ? Colors.black : Colors.transparent,
-            border: Border.all(color: Colors.black, width: 1.5),
+            color: i < filled ? Colors.black.pt : Colors.transparent,
+            border: Border.all(color: Colors.black.pt, width: 1.5),
           ),
         );
       }),
@@ -998,14 +999,14 @@ class _Numpad extends StatelessWidget {
                 height: 72,
                 alignment: Alignment.center,
                 child: k == '<'
-                    ? const Icon(Icons.backspace_outlined,
-                        size: 22, color: Color(0xFF1B1B1B))
+                    ? Icon(Icons.backspace_outlined,
+                        size: 22, color: Color(0xFF1B1B1B).pt)
                     : Text(
                         k,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 28,
                           fontFamily: 'BBQ',
-                          color: Color(0xFF1B1B1B),
+                          color: Color(0xFF1B1B1B).pt,
                           fontWeight: FontWeight.normal,
                         ),
                       ),

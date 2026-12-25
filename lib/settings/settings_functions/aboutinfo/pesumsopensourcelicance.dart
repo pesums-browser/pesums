@@ -2,6 +2,7 @@
 
 // ignore_for_file: deprecated_member_use
 
+import 'package:pesums/pesums_color.dart';
 import 'dart:io';
 import 'dart:ui';
 
@@ -551,7 +552,7 @@ Color _licenseColor(String license) {
     return const Color.fromARGB(255, 39, 131, 236);
   if (license.contains('BSD')) return const Color.fromARGB(255, 169, 56, 239);
   if (license.contains('MPL')) return const Color.fromARGB(255, 255, 113, 36);
-  return const Color.fromARGB(255, 67, 67, 67);
+  return const Color.fromARGB(255, 67, 67, 67).pt;
 }
 
 // ── Page ──────────────────────────────────────────────────────────────────────
@@ -600,11 +601,11 @@ class _PesumsOpenSourceLINFOState extends State<PesumsOpenSourceLINFO> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Colors.white.pt,
       appBar: AppBar(
-        backgroundColor: const Color.fromARGB(0, 255, 255, 255),
-        foregroundColor: const Color.fromARGB(0, 255, 255, 255),
-        surfaceTintColor: const Color.fromARGB(0, 255, 255, 255),
+        backgroundColor: const Color.fromARGB(0, 255, 255, 255).pt,
+        foregroundColor: const Color.fromARGB(0, 255, 255, 255).pt,
+        surfaceTintColor: const Color.fromARGB(0, 255, 255, 255).pt,
         flexibleSpace: ClipRect(
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 46, sigmaY: 64),
@@ -614,13 +615,13 @@ class _PesumsOpenSourceLINFOState extends State<PesumsOpenSourceLINFO> {
         automaticallyImplyLeading: false,
         leading: IconButton(
           onPressed: () => Navigator.of(context).pop(),
-          icon: SvgPicture.asset('img/3.svg', height: 22, color: Colors.black),
+          icon: SvgPicture.asset('img/3.svg', height: 22, color: Colors.black.pt),
         ),
         title: Text(
           languageManager.translations['PesumsOpenSourceLINFO'] ??
               'Open-source Licenses',
-          style: const TextStyle(
-            color: Colors.black,
+          style: TextStyle(
+            color: Colors.black.pt,
             fontFamily: 'OCRF',
             fontSize: 19,
             letterSpacing: -1,
@@ -634,10 +635,10 @@ class _PesumsOpenSourceLINFOState extends State<PesumsOpenSourceLINFO> {
               children: [
                 Text(
                   '${_licenses.length} libraries',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     fontFamily: 'OCRF',
-                    color: Color(0xFF888888),
+                    color: Color(0xFF888888).pt,
                   ),
                 ),
               ],
@@ -649,10 +650,10 @@ class _PesumsOpenSourceLINFOState extends State<PesumsOpenSourceLINFO> {
         physics: const BouncingScrollPhysics(),
         padding: const EdgeInsets.fromLTRB(0, 6, 0, 40),
         itemCount: _licenses.length,
-        separatorBuilder: (_, __) => const Divider(
+        separatorBuilder: (_, __) => Divider(
           height: 1,
           thickness: 0.18,
-          color: Color(0xFFE8E8E8),
+          color: Color(0xFFE8E8E8).pt,
           indent: 16,
           endIndent: 16,
         ),
@@ -670,10 +671,10 @@ class _PesumsOpenSourceLINFOState extends State<PesumsOpenSourceLINFO> {
                     width: 28,
                     child: Text(
                       '${i + 1}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11,
                         fontFamily: 'OCRF',
-                        color: Color.fromARGB(255, 173, 173, 173),
+                        color: Color.fromARGB(255, 173, 173, 173).pt,
                       ),
                     ),
                   ),
@@ -684,20 +685,20 @@ class _PesumsOpenSourceLINFOState extends State<PesumsOpenSourceLINFO> {
                       children: [
                         Text(
                           lib.name,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 15,
                             fontFamily: 'OCRF',
-                            color: Color.fromARGB(255, 4, 4, 4),
+                            color: Color.fromARGB(255, 4, 4, 4).pt,
                             letterSpacing: -0.3,
                           ),
                         ),
                         const SizedBox(height: 2),
                         Text(
                           lib.author,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11,
                             fontFamily: 'OCRF',
-                            color: Color.fromARGB(255, 133, 133, 133),
+                            color: Color.fromARGB(255, 133, 133, 133).pt,
                           ),
                         ),
                       ],
@@ -729,7 +730,7 @@ class _PesumsOpenSourceLINFOState extends State<PesumsOpenSourceLINFO> {
                   SvgPicture.asset(
                     'img/arrow-back-basic-svgrepo-com.svg',
                     height: 12,
-                    color: const Color(0xFFCCCCCC),
+                    color: const Color(0xFFCCCCCC).pt,
                   ),
                 ],
               ),
@@ -749,11 +750,11 @@ class PesumsOpenSourceLINFOView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFFFFFF),
+      backgroundColor: const Color(0xFFFFFFFF).pt,
       appBar: AppBar(
         toolbarHeight: 1,
-        backgroundColor: const Color(0xFFFFFFFF),
-        surfaceTintColor: Colors.white,
+        backgroundColor: const Color(0xFFFFFFFF).pt,
+        surfaceTintColor: Colors.white.pt,
         elevation: 0,
       ),
       body: const PesumsOpenSourceLINFO(),

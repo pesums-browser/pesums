@@ -1,6 +1,7 @@
 // ignore_for_file: must_be_immutable, avoid_unnecessary_containers
 // ignore_for_file: prefer_const_constructors, use_build_context_synchronously
 
+import 'package:pesums/pesums_color.dart';
 import 'dart:typed_data';
 import 'dart:ui';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
@@ -96,7 +97,7 @@ class _AllBookMarksState extends State<AllBookMarks> {
   void _copyUrl(Bookmark bookmark) {
     Clipboard.setData(ClipboardData(text: bookmark.url));
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      backgroundColor: Colors.white,
+      backgroundColor: Colors.white.pt,
       content: ListTile(
         leading: SvgPicture.asset(
           'img/unlink-chain-svgrepo-com.svg',
@@ -106,11 +107,11 @@ class _AllBookMarksState extends State<AllBookMarks> {
         ),
         title: Text(
           'Copied: ${bookmark.url}',
-          style: const TextStyle(
+          style: TextStyle(
             fontWeight: FontWeight.normal,
             overflow: TextOverflow.ellipsis,
             fontSize: 11.6,
-            color: Colors.black,
+            color: Colors.black.pt,
             fontFamily: 'OCRF',
           ),
         ),
@@ -147,16 +148,16 @@ class _AllBookMarksState extends State<AllBookMarks> {
       leading: SvgPicture.asset(
         iconAsset,
         height: iconHeight,
-        colorFilter: const ColorFilter.mode(Color(0xFF232323), BlendMode.srcIn),
+        colorFilter: ColorFilter.mode(Color(0xFF232323).pt, BlendMode.srcIn),
       ),
       title: Text(
         label,
-        style: const TextStyle(
+        style: TextStyle(
           overflow: TextOverflow.ellipsis,
           fontSize: 17,
           fontFamily: 'OCRF',
           fontWeight: FontWeight.normal,
-          color: Color(0xFF1B1B1B),
+          color: Color(0xFF1B1B1B).pt,
         ),
       ),
     );
@@ -179,11 +180,11 @@ class _AllBookMarksState extends State<AllBookMarks> {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      backgroundColor: const Color(0xFFFFFFFF),
+      backgroundColor: const Color(0xFFFFFFFF).pt,
       appBar: AppBar(
-        backgroundColor: const Color.fromARGB(0, 255, 255, 255),
-        foregroundColor: const Color.fromARGB(0, 255, 255, 255),
-        surfaceTintColor: const Color.fromARGB(0, 255, 255, 255),
+        backgroundColor: const Color.fromARGB(0, 255, 255, 255).pt,
+        foregroundColor: const Color.fromARGB(0, 255, 255, 255).pt,
+        surfaceTintColor: const Color.fromARGB(0, 255, 255, 255).pt,
         flexibleSpace: ClipRect(
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 46, sigmaY: 64),
@@ -195,15 +196,15 @@ class _AllBookMarksState extends State<AllBookMarks> {
           icon: SvgPicture.asset(
             'img/arrow-back-basic-svgrepo-com.svg',
             height: 30,
-            colorFilter: const ColorFilter.mode(Colors.black, BlendMode.srcIn),
+            colorFilter: ColorFilter.mode(Colors.black.pt, BlendMode.srcIn),
           ),
         ),
         title: Text(
           languageManager.translations['bookmarks'] ?? 'Bookmarks',
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 21,
             fontWeight: FontWeight.normal,
-            color: Color(0xFF313131),
+            color: Color(0xFF313131).pt,
             fontFamily: 'OCRF',
           ),
         ),
@@ -213,20 +214,20 @@ class _AllBookMarksState extends State<AllBookMarks> {
             padding: const EdgeInsets.fromLTRB(4, 0, 0, 0),
             child: Theme(
               data: Theme.of(context).copyWith(
-                splashColor: const Color(0x00000000),
-                highlightColor: const Color(0x02000000),
+                splashColor: const Color(0x00000000).pt,
+                highlightColor: const Color(0x02000000).pt,
               ),
               child: PopupMenuButton(
                 tooltip: '',
-                color: const Color.fromARGB(255, 255, 255, 255),
+                color: const Color.fromARGB(255, 255, 255, 255).pt,
                 iconSize: 25,
                 icon: SvgPicture.asset(
                   'img/settings-svgrepo-com (2).svg',
                   colorFilter:
-                      const ColorFilter.mode(Colors.black, BlendMode.srcIn),
+                      ColorFilter.mode(Colors.black.pt, BlendMode.srcIn),
                   height: 25,
                 ),
-                surfaceTintColor: const Color(0xFFFFFFFF),
+                surfaceTintColor: const Color(0xFFFFFFFF).pt,
                 offset: const Offset(66, 60),
                 itemBuilder: (context) => [
                   _popupMenuShell([
@@ -268,25 +269,25 @@ class _AllBookMarksState extends State<AllBookMarks> {
           SvgPicture.asset(
             'img/b1.svg',
             height: 69,
-            colorFilter: const ColorFilter.mode(
-              Color.fromARGB(255, 75, 75, 75),
+            colorFilter: ColorFilter.mode(
+              Color.fromARGB(255, 75, 75, 75).pt,
               BlendMode.srcIn,
             ),
           ),
           const SizedBox(height: 22),
-          const Text(
+          Text(
             "You'll find your bookmarks here",
             style: TextStyle(
               overflow: TextOverflow.ellipsis,
               fontSize: 14,
               fontFamily: 'OCRF',
               fontWeight: FontWeight.normal,
-              color: Colors.grey,
+              color: Colors.grey.pt,
             ),
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 22),
-            child: const Text(
+            child: Text(
               textAlign: TextAlign.center,
               'You can bookmark sites to visit anytime',
               style: TextStyle(
@@ -294,7 +295,7 @@ class _AllBookMarksState extends State<AllBookMarks> {
                 fontSize: 11,
                 fontFamily: 'OCRF',
                 fontWeight: FontWeight.normal,
-                color: Color(0xFFB6B6B6),
+                color: Color(0xFFB6B6B6).pt,
               ),
             ),
           ),
@@ -319,19 +320,19 @@ class _AllBookMarksState extends State<AllBookMarks> {
 
   Widget _bookmarkTile(Bookmark bookmark) {
     return Container(
-      color: const Color(0xFFFFFFFF),
+      color: const Color(0xFFFFFFFF).pt,
       child: ListTile(
         onTap: () => _visitBookmark(bookmark, popTwice: isCurrentPage),
         leading: GestureDetector(
           onTap: () => _copyUrl(bookmark),
           child: CircleAvatar(
             radius: 12,
-            backgroundColor: Colors.white,
+            backgroundColor: Colors.white.pt,
             child: Container(
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: const Color.fromARGB(255, 255, 255, 255),
+                color: const Color.fromARGB(255, 255, 255, 255).pt,
                 image: DecorationImage(
                   image: bookmark.favico == null
                       ? const AssetImage('img/gg.png')
@@ -346,41 +347,41 @@ class _AllBookMarksState extends State<AllBookMarks> {
           bookmark.name.replaceAll('- Google Search', ''),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: const TextStyle(
+          style: TextStyle(
             fontWeight: FontWeight.normal,
             fontSize: 18,
             fontFamily: 'OCRF',
-            color: Color(0xFF0C0C0C),
+            color: Color(0xFF0C0C0C).pt,
           ),
         ),
         subtitle: Text(
           bookmark.url,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: const TextStyle(
+          style: TextStyle(
             fontWeight: FontWeight.normal,
             fontSize: 16,
             fontFamily: 'OCRF',
-            color: Color(0xFF0C0C0C),
+            color: Color(0xFF0C0C0C).pt,
             letterSpacing: -0.6,
           ),
         ),
         trailing: Theme(
           data: Theme.of(context).copyWith(
-            splashColor: const Color(0x00000000),
-            highlightColor: const Color.fromARGB(4, 0, 0, 0),
+            splashColor: const Color(0x00000000).pt,
+            highlightColor: const Color.fromARGB(4, 0, 0, 0).pt,
           ),
           child: PopupMenuButton(
             tooltip: '',
-            color: const Color(0xFFFFFFFF),
+            color: const Color(0xFFFFFFFF).pt,
             iconSize: 25,
             icon: SvgPicture.asset(
               'img/menu-vertical-svgrepo-com.svg',
               colorFilter:
-                  const ColorFilter.mode(Colors.black, BlendMode.srcIn),
+                  ColorFilter.mode(Colors.black.pt, BlendMode.srcIn),
               height: 25,
             ),
-            surfaceTintColor: const Color(0x00FFFFFF),
+            surfaceTintColor: const Color(0x00FFFFFF).pt,
             offset: const Offset(66, 60),
             itemBuilder: (context) => [
               _popupMenuShell([
@@ -435,21 +436,21 @@ class _AllBookMarksState extends State<AllBookMarks> {
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
           title: Text(
             languageManager.translations['deleteall'] ?? 'Delete all',
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 17,
               fontFamily: 'OCRF',
               fontWeight: FontWeight.normal,
-              color: Color(0xFF1B1B1B),
+              color: Color(0xFF1B1B1B).pt,
             ),
           ),
           content: Text(
             languageManager.translations['daadmfbm'] ??
                 'This will permanently remove your bookmarks.\nThis action cannot be undone.',
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 12,
               fontFamily: 'OCRF',
               fontWeight: FontWeight.normal,
-              color: Color(0xFF1B1B1B),
+              color: Color(0xFF1B1B1B).pt,
             ),
           ),
           actions: [
@@ -457,11 +458,11 @@ class _AllBookMarksState extends State<AllBookMarks> {
               onPressed: () => Navigator.of(context).pop(),
               child: Text(
                 languageManager.translations['cancel'] ?? 'Cancel',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 17,
                   fontFamily: 'OCRF',
                   fontWeight: FontWeight.normal,
-                  color: Colors.black,
+                  color: Colors.black.pt,
                 ),
               ),
             ),
@@ -519,13 +520,13 @@ class _BookmarkviewState extends State<Bookmarkview> {
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: 0,
-        backgroundColor: Colors.white,
+        backgroundColor: Colors.white.pt,
         shadowColor: Colors.transparent,
-        foregroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
+        foregroundColor: Colors.white.pt,
+        surfaceTintColor: Colors.white.pt,
         centerTitle: true,
       ),
-      backgroundColor: Colors.white,
+      backgroundColor: Colors.white.pt,
       body: AllBookMarks(
         url: widget.url,
         controller: widget.controller,

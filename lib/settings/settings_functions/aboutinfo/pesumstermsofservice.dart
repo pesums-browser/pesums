@@ -1,5 +1,6 @@
 // ignore_for_file: deprecated_member_use, prefer_const_constructors, non_constant_identifier_names
 
+import 'package:pesums/pesums_color.dart';
 import 'dart:ui';
 import 'package:flutter_email_sender/flutter_email_sender.dart';
 import 'package:get/get.dart';
@@ -9,35 +10,35 @@ import 'package:pesums/AppLangChangFung/applangchangfund.dart';
 
 // ── Text styles ───────────────────────────────────────────────────────────────
 
-const _h1 = TextStyle(
+TextStyle get _h1 => TextStyle(
   fontSize: 21,
   fontFamily: 'OCRF',
   fontWeight: FontWeight.bold,
-  color: Color(0xFF111111),
+  color: Color(0xFF111111).pt,
   height: 1.3,
   letterSpacing: -0.5,
 );
 
-const _h2 = TextStyle(
+TextStyle get _h2 => TextStyle(
   fontSize: 16,
   fontFamily: 'OCRF',
   fontWeight: FontWeight.bold,
-  color: Color(0xFF111111),
+  color: Color(0xFF111111).pt,
   height: 1.4,
   letterSpacing: -0.3,
 );
 
-const _body = TextStyle(
+TextStyle get _body => TextStyle(
   fontSize: 15,
   fontFamily: 'OCRF',
-  color: Color(0xFF333333),
+  color: Color(0xFF333333).pt,
   height: 1.6,
 );
 
-const _meta = TextStyle(
+TextStyle get _meta => TextStyle(
   fontSize: 12,
   fontFamily: 'OCRF',
-  color: Color(0xFF999999),
+  color: Color(0xFF999999).pt,
   height: 1.4,
 );
 
@@ -55,9 +56,9 @@ Widget _section(String title, String body) => Padding(
       ),
     );
 
-Widget _divider() => const Padding(
+Widget _divider() => Padding(
       padding: EdgeInsets.only(top: 24),
-      child: Divider(height: 1, thickness: 0.18, color: Color(0xFFEEEEEE)),
+      child: Divider(height: 1, thickness: 0.18, color: Color(0xFFEEEEEE).pt),
     );
 
 // ── Page ──────────────────────────────────────────────────────────────────────
@@ -92,11 +93,11 @@ class _PesumsTermsofServicefcState extends State<PesumsTermsofServicefc> {
 
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      backgroundColor: Colors.white,
+      backgroundColor: Colors.white.pt,
       appBar: AppBar(
-        backgroundColor: const Color.fromARGB(0, 255, 255, 255),
-        foregroundColor: const Color.fromARGB(0, 255, 255, 255),
-        surfaceTintColor: const Color.fromARGB(0, 255, 255, 255),
+        backgroundColor: const Color.fromARGB(0, 255, 255, 255).pt,
+        foregroundColor: const Color.fromARGB(0, 255, 255, 255).pt,
+        surfaceTintColor: const Color.fromARGB(0, 255, 255, 255).pt,
         flexibleSpace: ClipRect(
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 46, sigmaY: 64),
@@ -106,12 +107,12 @@ class _PesumsTermsofServicefcState extends State<PesumsTermsofServicefc> {
         automaticallyImplyLeading: false,
         leading: IconButton(
           onPressed: () => Navigator.of(context).pop(),
-          icon: SvgPicture.asset('img/3.svg', height: 22, color: Colors.black),
+          icon: SvgPicture.asset('img/3.svg', height: 22, color: Colors.black.pt),
         ),
         title: Text(
           t['PesumsTermsofService'] ?? 'Terms of Service',
-          style: const TextStyle(
-            color: Color(0xFF222222),
+          style: TextStyle(
+            color: Color(0xFF222222).pt,
             fontFamily: 'OCRF',
             fontSize: 20,
             letterSpacing: -0.5,
@@ -126,7 +127,7 @@ class _PesumsTermsofServicefcState extends State<PesumsTermsofServicefc> {
           // ── Header ──────────────────────────────────────────────────────
           Text('Pesums Browser\nTerms of Service', style: _h1),
           const SizedBox(height: 6),
-          const Text('Last updated: February 8, 2026', style: _meta),
+          Text('Last updated: February 8, 2026', style: _meta),
 
           _divider(),
 
@@ -245,21 +246,21 @@ class _PesumsTermsofServicefcState extends State<PesumsTermsofServicefc> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Contact', style: _h2),
+                Text('Contact', style: _h2),
                 const SizedBox(height: 8),
-                const Text(
+                Text(
                   'For any questions about these Terms of Service:',
                   style: _body,
                 ),
                 const SizedBox(height: 10),
                 GestureDetector(
                   onTap: _sendEmail,
-                  child: const Text(
+                  child: Text(
                     'contact@pesums.com',
                     style: TextStyle(
                       fontSize: 15,
                       fontFamily: 'OCRF',
-                      color: Color(0xFF111111),
+                      color: Color(0xFF111111).pt,
                       decoration: TextDecoration.underline,
                       height: 1.6,
                     ),
@@ -282,11 +283,11 @@ class PesumsTermsofService extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFFFFFF),
+      backgroundColor: const Color(0xFFFFFFFF).pt,
       appBar: AppBar(
         toolbarHeight: 1,
-        backgroundColor: const Color(0xFFFFFFFF),
-        surfaceTintColor: Colors.white,
+        backgroundColor: const Color(0xFFFFFFFF).pt,
+        surfaceTintColor: Colors.white.pt,
         elevation: 0,
       ),
       body: const PesumsTermsofServicefc(),

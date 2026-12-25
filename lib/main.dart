@@ -1,7 +1,24 @@
 // // ignore_for_file: unnecessary_null_comparison, unnecessary_string_interpolations, prefer_const_constructors_in_immutables, unnecessary_type_check, prefer_typing_uninitialized_variables, avoid_print, prefer_final_fields, prefer_iterable_wheretype, prefer_const_constructors, deprecated_member_use, prefer_const_literals_to_create_immutables, library_private_types_in_public_api, use_build_context_synchronously, unused_element, curly_braces_in_flow_control_structures, unused_import
 // ignore_for_file: use_build_context_synchronously, deprecated_member_use, avoid_print, curly_braces_in_flow_control_structures
 
+// https://2captcha.com/demo/cloudflare-turnstile
 
+// https://www.cloudflare.com/products/turnstile/
+
+//106349292
+// bluetoothctl connect 87:77:1F:27:09:AC
+// bluetoothctl scan on
+// git add -A
+// git status
+// git commit -m "2.1.2 a good version"
+// rafaybaloch.com
+
+// Acoe6$01AA*O7x.mp4
+
+
+
+import 'package:flutter/gestures.dart';
+import 'pesums_color.dart';
 import 'dart:async';
 import 'dart:io' as io;
 import 'dart:io';
@@ -40,6 +57,7 @@ import 'package:pesums/settings/settings_functions/e_mail_fb.dart';
 import 'package:pesums/settings/settings_functions/sitesettings.dart';
 import 'package:pesums/sqfLite_History/historyDatabase.dart';
 import 'package:pesums/sqfLite_History/historyView.dart';
+import 'package:sqflite/sqflite.dart';
 import 'Tabs/databaseoTabs.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
@@ -63,20 +81,13 @@ Future<void> clearFilePickerCache() async {
   }
 }
 
-
-
-
-
-
-
-
-
-
-
 Future<void> main() async {
   // 1. ALWAYS first — nothing works without this
   WidgetsFlutterBinding.ensureInitialized();
-SupportService.instance.init();
+  const MethodChannel('com.pesums.browser/theme')
+      .invokeMethod('setTheme', {'mode': 'dark'});
+
+  SupportService.instance.init();
   // 2. Platform-level init
   await _configureSystemUI();
   await _configurePlatform();
@@ -87,7 +98,7 @@ SupportService.instance.init();
   try {
     await MediaStore.ensureInitialized().timeout(const Duration(seconds: 5));
   } catch (_) {
-   debugPrint('!! MediaStore init failed');
+    debugPrint('!! MediaStore init failed');
   }
 
   // 4. DB init before controllers that need them
@@ -103,22 +114,15 @@ SupportService.instance.init();
   try {
     await dm.ready;
   } catch (e) {
-   debugPrint('[DM] ready failed: $e');
+    debugPrint('[DM] ready failed: $e');
   }
- debugPrint('[DM] main instance hashCode: ${dm.hashCode}');
-
+  debugPrint('[DM] main instance hashCode: ${dm.hashCode}');
+  await PesumsTheme.load();
   runApp(const Oxeiyueh());
 }
 
 Future<void> _configureSystemUI() async {
-  SystemChrome.setSystemUIOverlayStyle(
-    const SystemUiOverlayStyle(
-      systemNavigationBarColor: Colors.white,
-      systemNavigationBarIconBrightness: Brightness.dark,
-      statusBarIconBrightness: Brightness.dark,
-      statusBarColor: Colors.white,
-    ),
-  );
+  SystemChrome.setSystemUIOverlayStyle(pesumsBars());
   await SystemChrome.setEnabledSystemUIMode(
     SystemUiMode.manual,
     overlays: [SystemUiOverlay.top, SystemUiOverlay.bottom],
@@ -151,18 +155,18 @@ const Duration _kStepTimeout = Duration(seconds: 8);
 final Map<String, String> _bootFailures = {};
 
 Future<void> _step(String name, Future<void> Function() fn) async {
- debugPrint('>> $name starting');
+  debugPrint('>> $name starting');
   try {
     await fn().timeout(_kStepTimeout, onTimeout: () {
       throw TimeoutException('$name exceeded ${_kStepTimeout.inSeconds}s');
     });
-   debugPrint('>> $name OK');
+    debugPrint('>> $name OK');
   } on TimeoutException catch (e) {
     _bootFailures[name] = 'TIMEOUT: $e';
-   debugPrint('!! $name TIMED OUT — skipping');
+    debugPrint('!! $name TIMED OUT — skipping');
   } catch (e, st) {
     _bootFailures[name] = 'ERROR: $e';
-   debugPrint('!! $name FAILED: $e\n$st');
+    debugPrint('!! $name FAILED: $e\n$st');
   }
 }
 
@@ -253,10 +257,11 @@ Future<void> setupDependencies() async {
   });
 
   if (_bootFailures.isEmpty) {
-   debugPrint('>> setupDependencies: all OK');
+    debugPrint('>> setupDependencies: all OK');
   } else {
-   debugPrint('>> setupDependencies done with ${_bootFailures.length} failure(s):');
-    _bootFailures.forEach((k, v) =>debugPrint('   [$k] $v'));
+    debugPrint(
+        '>> setupDependencies done with ${_bootFailures.length} failure(s):');
+    _bootFailures.forEach((k, v) => debugPrint('   [$k] $v'));
   }
 }
 
@@ -264,29 +269,28 @@ Future<void> setupDependencies() async {
 class Oxeiyueh extends StatelessWidget {
   const Oxeiyueh({super.key});
 
-
-
-
-
-
-
-
-
-
-
-
   @override
   Widget build(BuildContext context) {
-    return GetMaterialApp(
-      debugShowCheckedModeBanner: false,
-      debugShowMaterialGrid: false,
-      darkTheme: ThemeData.light(),
-      themeMode: ThemeMode.light,
-      title: 'Pesums',
-      color: Colors.white,
-      theme: _buildThemeData(),
-      home: const _BootstrapScreen(),
-    );
+    return Obx(() {
+      final m = PesumsTheme.mode.value;
+      return GetMaterialApp(
+        debugShowCheckedModeBanner: false,
+        debugShowMaterialGrid: false,
+        title: 'Pesums',
+        color: Colors.white,
+        theme:
+            _buildThemeData().copyWith(extensions: const [PesumsColors.light]),
+        darkTheme: pesumsDarkTheme(_buildThemeData(),
+            m == 'amoled' ? PesumsColors.amoled : PesumsColors.dark),
+        themeMode: PesumsTheme.themeMode,
+        builder: (context, child) {
+          PesumsPaint.sync(context);
+          return AnnotatedRegion<SystemUiOverlayStyle>(
+              value: pesumsBars(), child: child!);
+        },
+        home: const _BootstrapScreen(),
+      );
+    });
   }
 
   ThemeData _buildThemeData() {
@@ -403,8 +407,6 @@ class _BootstrapScreenState extends State<_BootstrapScreen> {
         }
       });
     });
-
-
   }
 
   @override
@@ -419,19 +421,19 @@ class _BootstrapScreenState extends State<_BootstrapScreen> {
       // final license = Get.find<LicenseController>();
       // await license
       //     .initialCheckDone; // wait for the SAME check, don't start a new one
-     
+
       if (mounted) setState(() => _depsReady = true);
     } catch (e) {
-     debugPrint('!! BOOT FAILED: $e');
+      debugPrint('!! BOOT FAILED: $e');
       if (mounted) setState(() => _error = e.toString());
     }
   }
 
+    Widget _loadingScreen() {
+    const orange = ui.Color.fromARGB(255, 255, 78, 29);
 
-
-  Widget _loadingScreen() {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Colors.white.pt,
       body: Center(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 32),
@@ -455,25 +457,26 @@ class _BootstrapScreenState extends State<_BootstrapScreen> {
                               height: 14,
                               child: CircularProgressIndicator(
                                 strokeWidth: 1.5,
-                                color: ui.Color.fromARGB(255, 255, 78, 29),
+                                color: orange,
                               ),
                             )
                           : const Icon(
                               Icons.check_circle,
                               key: ValueKey('done'),
                               size: 16,
-                              color: ui.Color.fromARGB(255, 255, 78, 29),
+                              color: orange,
                             ),
                     ),
                     const SizedBox(width: 10),
                     Text(
                       _bootLines[i],
-                      style: const TextStyle(
-                          fontSize: 12,
-                          letterSpacing: -1,
-                          wordSpacing: 4,
-                          color: ui.Color.fromARGB(255, 52, 52, 52),
-                          fontFamily: 'BBQ'),
+                      style: TextStyle(
+                        fontSize: 12,
+                        letterSpacing: -1,
+                        wordSpacing: 4,
+                        color: const ui.Color.fromARGB(255, 52, 52, 52).pt,
+                        fontFamily: 'BBQ',
+                      ),
                     ),
                   ],
                 ),
@@ -487,16 +490,11 @@ class _BootstrapScreenState extends State<_BootstrapScreen> {
 
   @override
   Widget build(BuildContext context) {
-    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-      systemNavigationBarColor: Colors.white,
-      systemNavigationBarIconBrightness: Brightness.dark,
-      statusBarIconBrightness: Brightness.dark,
-      statusBarColor: Colors.white,
-    ));
+    SystemChrome.setSystemUIOverlayStyle(pesumsBars());
 
     if (_error != null) {
       return Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: Colors.white.pt,
         body: Center(
           child: Padding(
             padding: const EdgeInsets.all(24),
@@ -561,12 +559,6 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
 
   late final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin;
 
-
-
-
-
-
-
   @override
   void initState() {
     super.initState();
@@ -583,7 +575,6 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
     initNotifications();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-
       final deepLink = Get.find<DeepLinkController>();
 
       // Give a real launch-via-link/shortcut a brief window to register itself
@@ -591,7 +582,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       await Future.delayed(const Duration(milliseconds: 100));
 
       if (!deepLink.linkHandledOnStartup) {
-       debugPrint('[deeplink] dont open the tab now');
+        debugPrint('[deeplink] dont open the tab now');
         await tabsGETXC.addTab();
       }
       // else: DeepLinkController already opened the one tab we need — do nothing.
@@ -681,16 +672,8 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     return Scaffold(
       extendBodyBehindAppBar: true,
       resizeToAvoidBottomInset: true,
-      backgroundColor: const Color.fromARGB(255, 255, 255, 255),
-      appBar: AppBar(
-        toolbarHeight: 0,
-        systemOverlayStyle: const SystemUiOverlayStyle(
-          statusBarColor: Color(0xFFFFFFFF),
-          statusBarIconBrightness: Brightness.dark,
-          systemNavigationBarColor: Colors.white,
-          systemNavigationBarIconBrightness: Brightness.dark,
-        ),
-      ),
+      backgroundColor: const Color.fromARGB(255, 255, 255, 255).pt,
+      appBar: AppBar(toolbarHeight: 0, systemOverlayStyle: pesumsBars()),
       body:
 
           // DemoApp()
@@ -767,8 +750,8 @@ class _PageHomeState extends State<PageHome> {
     return Obx(() {
       final tabs = tabsGETXC.pestabs;
       if (tabs.isEmpty) {
-        return const Center(
-            child: CircularProgressIndicator(color: Colors.white));
+        return  Center(
+            child: CircularProgressIndicator(color: Colors.white.pt));
       }
 
       return ValueListenableBuilder<int>(
@@ -852,6 +835,7 @@ class _PageHistoryState extends State<PageHistory> {
     return History();
   }
 }
+
 class DeepLinkController extends GetxController {
   final AppLinks _appLinks = AppLinks();
   StreamSubscription<Uri>? _sub;
@@ -960,6 +944,187 @@ class DeepLinkController extends GetxController {
   }
 }
 
+// ───── PESUMS THEME ─────
+class PesumsColors extends ThemeExtension<PesumsColors> {
+  final Color bg, surface, field, text, textSoft, textFaint, divider;
+  const PesumsColors({
+    required this.bg,
+    required this.surface,
+    required this.field,
+    required this.text,
+    required this.textSoft,
+    required this.textFaint,
+    required this.divider,
+  });
 
+  static const light = PesumsColors(
+      bg: Color(0xFFFFFFFF),
+      surface: Color(0xFFF7F7F7),
+      field: Color(0xFFF1F1F1),
+      text: Color(0xFF111111),
+      textSoft: Color(0xFF555555),
+      textFaint: Color(0xFF999999),
+      divider: Color(0xFFE6E6E6));
+  static const dark = PesumsColors(
+      bg: Color(0xFF121212),
+      surface: Color(0xFF1C1C1C),
+      field: Color(0xFF262626),
+      text: Color(0xFFEDEDED),
+      textSoft: Color(0xFFBBBBBB),
+      textFaint: Color(0xFF808080),
+      divider: Color(0xFF303030));
+  static const amoled = PesumsColors(
+      bg: Color(0xFF000000),
+      surface: Color(0xFF0D0D0D),
+      field: Color(0xFF161616),
+      text: Color(0xFFEDEDED),
+      textSoft: Color(0xFFBBBBBB),
+      textFaint: Color(0xFF808080),
+      divider: Color(0xFF222222));
 
+  @override
+  PesumsColors copyWith() => this;
 
+  @override
+  PesumsColors lerp(ThemeExtension<PesumsColors>? other, double t) {
+    if (other is! PesumsColors) return this;
+    Color mix(Color a, Color b) => Color.lerp(a, b, t)!;
+    return PesumsColors(
+        bg: mix(bg, other.bg),
+        surface: mix(surface, other.surface),
+        field: mix(field, other.field),
+        text: mix(text, other.text),
+        textSoft: mix(textSoft, other.textSoft),
+        textFaint: mix(textFaint, other.textFaint),
+        divider: mix(divider, other.divider));
+  }
+}
+
+extension PesumsColorsX on BuildContext {
+  PesumsColors get c =>
+      Theme.of(this).extension<PesumsColors>() ?? PesumsColors.light;
+}
+
+class PesumsTheme {
+  static final mode = 'system'.obs; // system | light | dark | amoled
+  static Database? _db;
+  static const _channel = MethodChannel('com.pesums.browser/theme');
+
+  static ThemeMode get themeMode => mode.value == 'system'
+      ? ThemeMode.system
+      : mode.value == 'light'
+          ? ThemeMode.light
+          : ThemeMode.dark;
+
+  static Future<void> load() async {
+    try {
+      _db = await openDatabase('pesums_theme.db',
+          version: 1,
+          onCreate: (db, _) => db.execute(
+              'CREATE TABLE settings(key TEXT PRIMARY KEY, value TEXT)'));
+      final rows =
+          await _db!.query('settings', where: 'key = ?', whereArgs: ['mode']);
+      if (rows.isNotEmpty) mode.value = rows.first['value'] as String;
+    } catch (e) {
+      debugPrint('theme load failed: $e');
+    }
+    await _tellKotlin();
+  }
+
+  static Future<void> change(String m) async {
+    mode.value = m;
+    await _tellKotlin();
+    await _db?.insert('settings', {'key': 'mode', 'value': m},
+        conflictAlgorithm: ConflictAlgorithm.replace);
+  }
+
+  static Future<void> _tellKotlin() async {
+    try {
+      await _channel.invokeMethod('setTheme', {'mode': mode.value});
+    } catch (e) {
+      debugPrint('theme channel failed: $e');
+    }
+  }
+}
+
+ThemeData pesumsDarkTheme(ThemeData base, PesumsColors p) => base.copyWith(
+      extensions: [p],
+      colorScheme: base.colorScheme.copyWith(
+          brightness: Brightness.dark, surface: p.surface, onSurface: p.text),
+      scaffoldBackgroundColor: p.bg,
+      canvasColor: p.surface,
+      cardColor: p.surface,
+      dividerColor: p.divider,
+      hintColor: p.textFaint,
+      shadowColor: Colors.black,
+      iconTheme: IconThemeData(color: p.text),
+      textTheme: base.textTheme.apply(bodyColor: p.text, displayColor: p.text),
+      appBarTheme:
+          AppBarThemeData(backgroundColor: p.bg, foregroundColor: p.text),
+      dialogTheme: DialogThemeData(backgroundColor: p.surface),
+      bottomSheetTheme: BottomSheetThemeData(backgroundColor: p.surface),
+      popupMenuTheme: base.popupMenuTheme.copyWith(color: p.surface),
+      bottomNavigationBarTheme:
+          BottomNavigationBarThemeData(backgroundColor: p.bg),
+      scrollbarTheme: ScrollbarThemeData(
+          thickness: base.scrollbarTheme.thickness,
+          thumbColor: WidgetStatePropertyAll(p.field)),
+      textSelectionTheme: base.textSelectionTheme.copyWith(cursorColor: p.text),
+    );
+
+void showPesumsThemePicker(BuildContext context) {
+  const options = {
+    'system': 'Follow system',
+    'light': 'Light',
+    'dark': 'Dark',
+    'amoled': 'AMOLED black',
+  };
+  showModalBottomSheet(
+    context: context,
+    builder: (sheet) => SafeArea(
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Center(
+                      child: Text(
+                    'Theme',
+                    style: TextStyle(fontFamily: 'BBQ', fontSize: 17),
+                  )),
+                ),
+        for (final o in options.entries)
+          ListTile(
+            contentPadding: EdgeInsets.fromLTRB(18, 3, 18, 3),
+            title: Text(
+              o.value,
+              style: TextStyle(fontFamily: 'OCRF', fontSize: 17),
+            ),
+            trailing: PesumsTheme.mode.value == o.key
+                ? const Icon(Icons.check)
+                : null,
+            onTap: () {
+              Navigator.pop(sheet);
+              PesumsTheme.change(o.key);
+            },
+          ),
+      ]),
+    ),
+  );
+}
+
+// status bar + bottom bar colors for the current theme
+SystemUiOverlayStyle pesumsBars() {
+  final dark = PesumsPaint.dark;
+  final bar = !dark
+      ? const Color(0xFFFFFFFF)
+      : PesumsPaint.black
+          ? const Color(0xFF000000)
+          : const Color(0xFF121212);
+  final icons = dark ? Brightness.light : Brightness.dark;
+  return SystemUiOverlayStyle(
+    statusBarColor: bar,
+    statusBarIconBrightness: icons,
+    statusBarBrightness: dark ? Brightness.dark : Brightness.light,
+    systemNavigationBarColor: bar,
+    systemNavigationBarIconBrightness: icons,
+  );
+}

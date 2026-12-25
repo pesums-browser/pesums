@@ -10,6 +10,7 @@
 // https://browserleaks.com/geo
 // Has a "Get Current Position" button — fires location permission request. Also shows exactly what coordinates get exposed if granted — useful for verifying your JS kill injection works too.
 
+import 'package:pesums/pesums_color.dart';
 import 'dart:collection';
 import 'dart:io';
 import 'dart:math';
@@ -226,21 +227,20 @@ final List<String> blockedUrlPatterns = [
 // https://worncalmy.cfd/iFbEsZqHloYLMoANoD/78325/?scontext_r=I_WxDXGUEWaLOAXDS7hCU6WRMebAQFWCbGOykBHBaoo&nrb=1&param_3=nortb_fallback&md=eyJ1YWgiOnsiYSI6Ing4NiIsImIiOiI2NCIsInB2IjoiIiwidXYiOiIxNTIuMC4wLjAiLCJ1bCI6W3siYiI6IkNocm9taXVtIiwidiI6IjE1Mi4wLjAuMCJ9LHsiYiI6Ik5vdD9BX0JyYW5kIiwidiI6IjI0LjAuMC4wIn0seyJiIjoiQnJhdmUiLCJ2IjoiMTUyLjAuMC4wIn1dfSwibiI6MCwidHZjIjowLCJ0dmNkIjowLCJucGwiOjIsInRuIjoiQSIsInB0IjoidGFidXAiLCJjIjoxOTkyMzIsImQiOjE2Njk1MywicyI6IjE0NDB4OTAwIiwiYiI6IjE0MjN4NzgzIiwiciI6IiIsInEiOiJodHRwczovL21vdmllc21vZC51ay5jb20vIiwiaCI6MTEwOCwidCI6LTMwMCwieiI6NzY2MiwiayI6MSwidSI6IiIsImYiOmZhbHNlLCJ3aCI6Im5vdCBpbiBpZnJhbWUiLCJpaCI6IjE0MzB4Nzg5IiwiZSI6IjB2bm8xeXN6N3Fsd2RqMyIsIm8iOnRydWUsIm0iOjE3OTI3NDk4NjIwMzcsInciOiIlN0IlMjJ0aXRsZSUyMiUzQSUyMk1vdmllc01vZCUyMCU3QyUyME1vdmllcyUyME1vZCUyMDIwMjUlMkMlMjBNb3ZpZXNNb2QlMjBPZmZpY2lhbCUyQyUyME0lMjIlMkMlMjJrZXl3b3JkcyUyMiUzQSU1QiUyMm1vdmllcyUyMG1vZCUyMiUyQyUyMm1vdmllc21vZCUyMiUyQyUyMk1vdmllc21vZC5ob3clMjIlMkMlMjJNbW92aWVzbW9kJTIwMjAyNSUyMiU1RCUyQyUyMnRvcHdvcmRzJTIyJTNBJTVCJTIyYXVkaW8lM0EyNiUyMiUyQyUyMmRvd25sb2FkJTNBMjYlMjIlMkMlMjIxMDgwcCUzQTI1JTIyJTVEJTdEIiwidHMiOjAsInByIjoxLjA5Mzc1LCJkbSI6OCwiaGMiOjIsImJsIjoxLCJiYyI6MiwidnYiOiJHb29nbGUgSW5jLiAoSW50ZWwpIiwidnIiOiJBTkdMRSAoSW50ZWwsIE1lc2EgSW50ZWwoUikgSEQgR3JhcGhpY3MgMzAwMCAoU05CIEdUMiksIE9wZW5HTCAzLjMpIiwiYWMiOjAsImN0IjoidW5rbm93biIsImNldCI6InVua25vd24iLCJjZGxtIjotMSwiY2RsIjotMSwiY3J0dCI6LTEsInRtcyI6MSwiY2UiOnRydWUsImNkIjoyNCwib3IiOiJsYW5kc2NhcGUtcHJpbWFyeSIsImR0Ijp0cnVlLCJjbSI6eyJmYyI6MTEsImhsIjoyLCJtZGMiOjMsIm1pIjoiMjc3ODEwMiw0MTk0MzA0MDAwLDMzNzQ2NjIiLCJwbWkiOiIwV1N0MThleDhXcWpWX0xUYVZMdnVYbjl2SW9qdllxRXpOMkUiLCJwdCI6Im1vdXNlIiwic2QiOjI0NDYsInN2YyI6MCwic3h5IjoiMCwxIn19&ec=snI0JiOwwiI0RmI6ADLiInI6ADLiUmI6sXfsISaioze9xiIvVkI6sXfsIybJJiO71Xf&fc=YNDyDwXYtQqUoUY8cnnGmw&pr=KLtIvqNiDuSSch5zkIWibQ&pmf=Jafk21P9wUt7cES1oN8dMQ&pmr=Jafk21P9wUt7cES1oN8dMQ
 
 final List<String> blockedDomains = [
-                'interlinecustomroofingllc.com',
-       "interlinecustomroofingllc.com",
-                "mon-sg.tiktokv.com",
-"mcs-sg.tiktokv.com",
-"mssdk-sg.tiktok.com/web/report",
-"webmssdk_ex.js",
-   "inhouseclick.net",
-"douxpatrix.click",
-"tagivi.com",
-"ls.anotuscottony.com",
-"rehangtinny.com",
-"cursive.whorishcropped.rest",
-"via.placeholder.com",
-"hexoic.ribsiuds.qpon",
-
+  'interlinecustomroofingllc.com',
+  "interlinecustomroofingllc.com",
+  "mon-sg.tiktokv.com",
+  "mcs-sg.tiktokv.com",
+  "mssdk-sg.tiktok.com/web/report",
+  "webmssdk_ex.js",
+  "inhouseclick.net",
+  "douxpatrix.click",
+  "tagivi.com",
+  "ls.anotuscottony.com",
+  "rehangtinny.com",
+  "cursive.whorishcropped.rest",
+  "via.placeholder.com",
+  "hexoic.ribsiuds.qpon",
   'worncalmy.cfd',
   'nkilxamb.com',
   'eo9viqvtjnmst.com',
@@ -518,12 +518,12 @@ class _PesumsToolbarState extends State<_PesumsToolbar> {
       color: Colors.transparent,
       child: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: Colors.white.pt,
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: const Color(0xFFE0E0E0), width: 0.4),
+          border: Border.all(color: const Color(0xFFE0E0E0).pt, width: 0.4),
           boxShadow: [
             BoxShadow(
-              color: const Color.fromARGB(255, 31, 31, 31).withOpacity(0.10),
+              color: const Color.fromARGB(255, 31, 31, 31).sh.withOpacity(0.10),
               blurRadius: 6,
               offset: const Offset(0, 2),
             ),
@@ -542,9 +542,9 @@ class _PesumsToolbarState extends State<_PesumsToolbar> {
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
                   border: !isLast
-                      ? const Border(
+                      ? Border(
                           right: BorderSide(
-                            color: Color.fromARGB(255, 235, 235, 235),
+                            color: Color.fromARGB(255, 235, 235, 235).pt,
                             width: 0.6,
                           ),
                         )
@@ -552,8 +552,8 @@ class _PesumsToolbarState extends State<_PesumsToolbar> {
                 ),
                 child: Text(
                   e.value.label,
-                  style: const TextStyle(
-                    color: Color.fromARGB(255, 9, 9, 9),
+                  style: TextStyle(
+                    color: Color.fromARGB(255, 9, 9, 9).pt,
                     fontSize: 13,
                     fontFamily: 'OCRF',
                     fontWeight: FontWeight.w500,
@@ -1877,7 +1877,7 @@ class PesumsBrowserState extends State<PesumsBrowser>
             color: Colors.transparent,
             child: Scaffold(
               resizeToAvoidBottomInset: false,
-              backgroundColor: Colors.white,
+              backgroundColor: Colors.white.pt,
               appBar: searchbar
                   ? PreferredSize(
                       preferredSize: const Size.fromHeight(56),
@@ -1914,17 +1914,24 @@ class PesumsBrowserState extends State<PesumsBrowser>
                     ),
                   ),
                   pesumsWebView(),
-                  Obx(() => SizedBox(
-                        child: shieldSettings.findinpage.value
-                            ? _buildFindInPage()
-                            : null,
-                      )),
-                  Container(
-                    child: pas.recentsearch &&
-                            shieldSettings.userissearching == true
-                        ? _buildRecentSearches()
-                        : null,
-                  ),
+
+// recent searches: exists only when there is something to show
+                  if (pas.recentsearch &&
+                      shieldSettings.userissearching == true)
+                    Container(
+                      color: Colors.transparent,
+                      child: _buildRecentSearches(),
+                    ),
+
+// find bar: last, so it sits on top
+                  Obx(() => shieldSettings.findinpage.value
+                      ? Positioned(
+                          top: 0,
+                          left: 0,
+                          right: 0,
+                          child: _buildFindInPage(),
+                        )
+                      : const SizedBox.shrink()),
                 ]),
               ),
             ),
@@ -2081,7 +2088,7 @@ class PesumsBrowserState extends State<PesumsBrowser>
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
-          backgroundColor: const Color.fromARGB(255, 253, 253, 253),
+          backgroundColor: const Color.fromARGB(255, 253, 253, 253).pt,
           child: Padding(
             padding: const EdgeInsets.all(20),
             child: Column(
@@ -2099,19 +2106,19 @@ class PesumsBrowserState extends State<PesumsBrowser>
                           borderRadius: BorderRadius.circular(8),
                           border: Border.all(
                             width: 0.4,
-                            color: Color.fromARGB(255, 255, 255, 255),
+                            color: Color.fromARGB(255, 255, 255, 255).pt,
                           )),
-                      child: const Icon(
+                      child: Icon(
                         Icons.question_mark_rounded,
-                        color: Color.fromARGB(255, 255, 255, 255),
+                        color: Color.fromARGB(255, 255, 255, 255).pt,
                         size: 18,
                       ),
                     ),
                     const SizedBox(width: 12),
-                    const Text(
+                    Text(
                       'Open in App?',
                       style: TextStyle(
-                        color: Color.fromARGB(255, 60, 60, 60),
+                        color: Color.fromARGB(255, 60, 60, 60).pt,
                         fontSize: 15,
                         fontFamily: 'OCRF',
                         fontWeight: FontWeight.w600,
@@ -2134,10 +2141,10 @@ class PesumsBrowserState extends State<PesumsBrowser>
                     fontFamily: 'OCRF',
                   ),
                 ),
-                const Text(
+                Text(
                   'This link wants to open an external app on your device.',
                   style: TextStyle(
-                    color: Color.fromARGB(255, 79, 79, 79),
+                    color: Color.fromARGB(255, 79, 79, 79).pt,
                     fontSize: 13,
                     height: 1.5,
                     fontFamily: 'OCRF',
@@ -2147,7 +2154,7 @@ class PesumsBrowserState extends State<PesumsBrowser>
                 // Divider
                 Container(
                   height: 1,
-                  color: const Color.fromARGB(255, 191, 191, 191),
+                  color: const Color.fromARGB(255, 191, 191, 191).pt,
                 ),
                 const SizedBox(height: 12),
                 // Buttons
@@ -2161,11 +2168,12 @@ class PesumsBrowserState extends State<PesumsBrowser>
                         child: Container(
                           height: 40,
                           decoration: BoxDecoration(
-                              color: const Color.fromARGB(255, 255, 255, 255),
+                              color:
+                                  const Color.fromARGB(255, 255, 255, 255).pt,
                               borderRadius: BorderRadius.circular(8),
                               border: Border.all(
                                 width: 1,
-                                color: Color.fromARGB(255, 39, 39, 39),
+                                color: Color.fromARGB(255, 39, 39, 39).pt,
                               )),
                           alignment: Alignment.center,
                           child: const Text(
@@ -2199,15 +2207,15 @@ class PesumsBrowserState extends State<PesumsBrowser>
                             color: const Color.fromARGB(255, 37, 124, 255),
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(
-                              color: const Color(0xFF3A3A3A),
+                              color: const Color(0xFF3A3A3A).pt,
                               width: 1,
                             ),
                           ),
                           alignment: Alignment.center,
-                          child: const Text(
+                          child: Text(
                             'Open App',
                             style: TextStyle(
-                              color: Color.fromARGB(255, 255, 255, 255),
+                              color: Color.fromARGB(255, 255, 255, 255).pt,
                               fontSize: 13,
                               fontFamily: 'OCRF',
                               fontWeight: FontWeight.w600,
@@ -2485,9 +2493,9 @@ class PesumsBrowserState extends State<PesumsBrowser>
     return AppBar(
       clipBehavior: Clip.none,
       shadowColor: Colors.transparent,
-      backgroundColor: Colors.white,
-      foregroundColor: const Color.fromARGB(0, 255, 255, 255),
-      surfaceTintColor: const Color.fromRGBO(255, 255, 255, 0),
+      backgroundColor: Colors.white.pt,
+      foregroundColor: const Color.fromARGB(0, 255, 255, 255).pt,
+      surfaceTintColor: const Color.fromRGBO(255, 255, 255, 0).pt,
       toolbarHeight: 56,
       toolbarOpacity: 0,
       automaticallyImplyLeading: true,
@@ -2513,7 +2521,7 @@ class PesumsBrowserState extends State<PesumsBrowser>
                             color: const Color.from(
                                 alpha: 0, red: 1, green: 1, blue: 1),
                             child: IconButton(
-                              color: const Color.fromARGB(0, 250, 250, 250),
+                              color: const Color.fromARGB(0, 250, 250, 250).pt,
                               onPressed: () {
                                 textEditingController.clear();
                                 textEditingController.text = '';
@@ -2525,7 +2533,8 @@ class PesumsBrowserState extends State<PesumsBrowser>
                                 });
                               },
                               icon: SvgPicture.asset('img/3.svg',
-                                  height: 20, color: const Color(0xFF6F6F6F)),
+                                  height: 20,
+                                  color: const Color(0xFF6F6F6F).pt),
                             ),
                           ),
                         ),
@@ -2570,7 +2579,7 @@ class PesumsBrowserState extends State<PesumsBrowser>
                                     backgroundColor: Colors.transparent,
                                     foregroundColor: Colors.transparent,
                                     backgroundImage:
-                                        const AssetImage('img/pfi.jpeg'),
+                                        AssetImage('img/pfi_dark.png'),
                                     radius: 16,
                                     child: count <= 0
                                         ? null
@@ -2587,7 +2596,7 @@ class PesumsBrowserState extends State<PesumsBrowser>
                                                   decoration: BoxDecoration(
                                                     border: Border.all(
                                                         width: 0.4,
-                                                        color: Colors.black),
+                                                        color: Colors.black.pt),
                                                     borderRadius:
                                                         BorderRadius.circular(
                                                             2),
@@ -2690,7 +2699,7 @@ class PesumsBrowserState extends State<PesumsBrowser>
                     ),
                   );
                 },
-                color: const Color.fromARGB(32, 163, 163, 163),
+                color: const Color.fromARGB(32, 163, 163, 163).pt,
                 icon: pas.tabs == true
                     ? CircleAvatar(
                         backgroundColor: Colors.transparent,
@@ -2704,7 +2713,7 @@ class PesumsBrowserState extends State<PesumsBrowser>
                               color: const Color.fromARGB(0, 255, 28, 28),
                               borderRadius: BorderRadius.circular(6),
                               border: Border.all(
-                                  color: Color.fromARGB(255, 0, 0, 0),
+                                  color: Color.fromARGB(255, 0, 0, 0).pt,
                                   width: 2.2),
                             ),
                             child: Center(
@@ -2730,7 +2739,8 @@ class PesumsBrowserState extends State<PesumsBrowser>
                                         style: TextStyle(
                                           overflow: TextOverflow.visible,
                                           color: const Color.fromARGB(
-                                              255, 22, 22, 22),
+                                                  255, 22, 22, 22)
+                                              .pt,
                                           fontFamily: 'OCRF',
                                           letterSpacing: iOM > 99 ? -3 : -1,
                                           fontSize: 16,
@@ -2745,7 +2755,7 @@ class PesumsBrowserState extends State<PesumsBrowser>
                         ),
                       )
                     : IconButton(
-                        color: const Color.fromARGB(0, 250, 250, 250),
+                        color: const Color.fromARGB(0, 250, 250, 250).pt,
                         onPressed: () {
                           shieldSettings.userissearching = true;
                           myController?.reload();
@@ -2770,14 +2780,17 @@ class PesumsBrowserState extends State<PesumsBrowser>
             filterQuality: FilterQuality.high,
             offset: const Offset(12, 0),
             child: IconButton(
-              color: const Color(0xFFDEDEDE),
+              color: const Color(0xFFDEDEDE).pt,
               onPressed: () async {
                 final c1 = myController;
                 if (c1 != null) await pesumsBrowserDailogs.loadNavState(c1);
                 pesumsBrowserDailogs.mENUMoRVERT(context, myController);
               },
-              icon: SvgPicture.asset('img/menu-vertical-svgrepo-com.svg',
-                  height: 27),
+              icon: SvgPicture.asset(
+                'img/menu-vertical-svgrepo-com.svg',
+                color: PesumsPaint.dark ? Colors.white : Colors.black,
+                height: 27,
+              ),
             ),
           ),
         ),
@@ -2793,11 +2806,11 @@ class PesumsBrowserState extends State<PesumsBrowser>
         child: Container(
           height: 57,
           padding: const EdgeInsets.fromLTRB(6, 7, 78, 7),
-          color: const Color(0xFFFFFFFF),
+          color: const Color(0xFFFFFFFF).pt,
           child: Container(
-            decoration: const BoxDecoration(boxShadow: [
+            decoration: BoxDecoration(boxShadow: [
               BoxShadow(
-                color: Color.fromARGB(169, 243, 243, 243),
+                color: Color.fromARGB(169, 243, 243, 243).sh,
                 offset: Offset(0, 0),
                 blurRadius: 6,
               ),
@@ -2822,23 +2835,23 @@ class PesumsBrowserState extends State<PesumsBrowser>
                   }
                 },
                 // ── onTap ────────────Y──────────────────────────────────────────────────
-             onTap: () {
-  if (!mounted) return;
-  setState(() {
-    shieldSettings.userissearching = true;
-    shieldSettings.search = false;
-    changetextval = false;
-    pesumsBrowserDailogs.changiNGsearCHenginES = false;
-  });
+                onTap: () {
+                  if (!mounted) return;
+                  setState(() {
+                    shieldSettings.userissearching = true;
+                    shieldSettings.search = false;
+                    changetextval = false;
+                    pesumsBrowserDailogs.changiNGsearCHenginES = false;
+                  });
 
-  // wait one frame so the TextField exists, then focus it
-  WidgetsBinding.instance.addPostFrameCallback((_) {
-    if (!mounted) return;
-    if (!focusNode.hasFocus) {
-      focusNode.requestFocus();
-    }
-  });
-},
+                  // wait one frame so the TextField exists, then focus it
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    if (!mounted) return;
+                    if (!focusNode.hasFocus) {
+                      focusNode.requestFocus();
+                    }
+                  });
+                },
 
                 // ── onChanged ──────────────────────────────────────────────────────────
                 onChanged: (value) {
@@ -2936,7 +2949,7 @@ class PesumsBrowserState extends State<PesumsBrowser>
                           borderRadius: BorderRadius.circular(12),
                         ),
                         backgroundColor:
-                            const Color.fromARGB(255, 244, 244, 244),
+                            const Color.fromARGB(255, 244, 244, 244).pt,
                         child: Container(
                           padding: EdgeInsets.all(24),
                           height: 233,
@@ -2955,18 +2968,20 @@ class PesumsBrowserState extends State<PesumsBrowser>
                                             255, 255, 189, 6),
                                         borderRadius: BorderRadius.circular(8),
                                         border: Border.all(
-                                            width: 0.6, color: Colors.black)),
-                                    child: const Icon(
+                                            width: 0.6,
+                                            color: Colors.black.pt)),
+                                    child: Icon(
                                       Icons.question_mark_rounded,
-                                      color: Color.fromARGB(255, 255, 255, 255),
+                                      color:
+                                          Color.fromARGB(255, 255, 255, 255).pt,
                                       size: 18,
                                     ),
                                   ),
                                   const SizedBox(width: 12),
-                                  const Text(
+                                  Text(
                                     'Open in App?',
                                     style: TextStyle(
-                                      color: Color.fromARGB(255, 60, 60, 60),
+                                      color: Color.fromARGB(255, 60, 60, 60).pt,
                                       fontSize: 15,
                                       fontFamily: 'OCRF',
                                       fontWeight: FontWeight.w600,
@@ -2995,10 +3010,10 @@ class PesumsBrowserState extends State<PesumsBrowser>
                                 ),
                               ),
 
-                              const Text(
+                              Text(
                                 'This link wants to open an external app on your device.',
                                 style: TextStyle(
-                                  color: Color.fromARGB(255, 79, 79, 79),
+                                  color: Color.fromARGB(255, 79, 79, 79).pt,
                                   fontSize: 13,
                                   height: 1.5,
                                   fontFamily: 'OCRF',
@@ -3008,7 +3023,8 @@ class PesumsBrowserState extends State<PesumsBrowser>
                               // Divider
                               Container(
                                 height: 1,
-                                color: const Color.fromARGB(255, 191, 191, 191),
+                                color:
+                                    const Color.fromARGB(255, 191, 191, 191).pt,
                               ),
                               const SizedBox(height: 12),
                               // Buttons
@@ -3061,14 +3077,16 @@ class PesumsBrowserState extends State<PesumsBrowser>
                                           borderRadius:
                                               BorderRadius.circular(8),
                                           border: Border.all(
-                                              width: 0.6, color: Colors.black),
+                                              width: 0.6,
+                                              color: Colors.black.pt),
                                         ),
                                         alignment: Alignment.center,
-                                        child: const Text(
+                                        child: Text(
                                           'Search it',
                                           style: TextStyle(
                                             color: Color.fromARGB(
-                                                255, 255, 255, 255),
+                                                    255, 255, 255, 255)
+                                                .pt,
                                             fontSize: 13,
                                             fontFamily: 'OCRF',
                                             fontWeight: FontWeight.w500,
@@ -3107,16 +3125,17 @@ class PesumsBrowserState extends State<PesumsBrowser>
                                           borderRadius:
                                               BorderRadius.circular(8),
                                           border: Border.all(
-                                            color: const Color(0xFF3A3A3A),
+                                            color: const Color(0xFF3A3A3A).pt,
                                             width: 1,
                                           ),
                                         ),
                                         alignment: Alignment.center,
-                                        child: const Text(
+                                        child: Text(
                                           'Open App',
                                           style: TextStyle(
                                             color: Color.fromARGB(
-                                                255, 255, 255, 255),
+                                                    255, 255, 255, 255)
+                                                .pt,
                                             fontSize: 13,
                                             fontFamily: 'OCRF',
                                             fontWeight: FontWeight.w600,
@@ -3366,30 +3385,30 @@ class PesumsBrowserState extends State<PesumsBrowser>
                 textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
                 style: shieldSettings.search &&
                         textEditingController.text.isNotEmpty
-                    ? const TextStyle(
+                    ? TextStyle(
                         overflow: TextOverflow.ellipsis,
                         fontSize: 13,
                         fontFamily: 'OCRF',
-                        color: Color(0xFF212121),
+                        color: Color(0xFF212121).pt,
                         letterSpacing: 0.4,
-                        decorationColor: Color.fromARGB(9, 255, 255, 255),
+                        decorationColor: Color.fromARGB(9, 255, 255, 255).pt,
                         decoration: TextDecoration.none,
                         shadows: [
                           Shadow(
                             blurRadius: 0,
                             offset: Offset(0.1, 0),
-                            color: Color(0xFF8F8F8F),
+                            color: Color(0xFF8F8F8F).pt,
                           )
                         ],
                         fontWeight: FontWeight.w600,
                       )
-                    : const TextStyle(
+                    : TextStyle(
                         overflow: TextOverflow.ellipsis,
                         fontSize: 17,
                         height: 1.3,
                         fontFamily: 'OCRF',
-                        color: Color(0xFF000000),
-                        decorationColor: Color.fromARGB(9, 255, 255, 255),
+                        color: Color(0xFF000000).pt,
+                        decorationColor: Color.fromARGB(9, 255, 255, 255).pt,
                         decoration: TextDecoration.none,
                         fontWeight: FontWeight.w500,
                         wordSpacing: -1,
@@ -3405,7 +3424,7 @@ class PesumsBrowserState extends State<PesumsBrowser>
                 enabled: true,
                 cursorWidth: 1.8,
                 cursorHeight: 26.1,
-                cursorColor: const Color.fromARGB(255, 35, 35, 35),
+                cursorColor: const Color.fromARGB(255, 35, 35, 35).pt,
                 controller: textEditingController,
                 keyboardType: TextInputType.url,
                 textInputAction: TextInputAction.go,
@@ -3414,32 +3433,32 @@ class PesumsBrowserState extends State<PesumsBrowser>
                 decoration: InputDecoration(
                   contentPadding: EdgeInsets.zero,
                   filled: true,
-                  fillColor: const Color(0xFFFFFFFF),
+                  fillColor: const Color(0xFFFFFFFF).pt,
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(11),
-                    borderSide: const BorderSide(
-                      color: Color.fromARGB(255, 171, 171, 171),
+                    borderSide: BorderSide(
+                      color: Color.fromARGB(255, 171, 171, 171).pt,
                       width: 0.2,
                     ),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(11),
-                    borderSide: const BorderSide(
-                      color: Color.fromARGB(255, 205, 205, 205),
+                    borderSide: BorderSide(
+                      color: Color.fromARGB(255, 205, 205, 205).pt,
                       width: 0.2,
                     ),
                   ),
                   hintText: languageManager
                           .translations['Search anything or go for any DNS'] ??
                       'Search anything or go for any DNS',
-                  hintStyle: const TextStyle(
+                  hintStyle: TextStyle(
                     overflow: TextOverflow.ellipsis,
                     fontFamily: 'OCRF',
                     wordSpacing: -1,
                     decoration: TextDecoration.none,
                     letterSpacing: -1,
                     fontSize: 18,
-                    color: Color.fromARGB(255, 109, 109, 109),
+                    color: Color.fromARGB(255, 109, 109, 109).pt,
                     fontWeight: FontWeight.w600,
                   ),
                   prefixStyle: const TextStyle(),
@@ -3499,14 +3518,14 @@ class PesumsBrowserState extends State<PesumsBrowser>
         tailLength: 94,
         borderRadius: BorderRadius.circular(11),
         elevation: 1,
-        backgroundColor: const Color.fromARGB(255, 255, 255, 255),
+        backgroundColor: const Color.fromARGB(255, 255, 255, 255).pt,
         content: Padding(
           padding: EdgeInsets.zero,
           child: Container(
             width: 446,
             padding: const EdgeInsets.all(6),
             decoration: BoxDecoration(
-              color: const Color.fromARGB(255, 255, 255, 255),
+              color: const Color.fromARGB(255, 255, 255, 255).pt,
               borderRadius: BorderRadius.circular(11),
             ),
             child: SingleChildScrollView(
@@ -3519,11 +3538,11 @@ class PesumsBrowserState extends State<PesumsBrowser>
           ),
         ),
         child: CircleAvatar(
-          backgroundColor: const Color.fromARGB(0, 255, 255, 255),
-          foregroundColor: const Color.fromARGB(0, 255, 255, 255),
+          backgroundColor: const Color.fromARGB(0, 255, 255, 255).pt,
+          foregroundColor: const Color.fromARGB(0, 255, 255, 255).pt,
           radius: 18,
           child: IconButton(
-            color: const Color.fromARGB(0, 214, 214, 214),
+            color: const Color.fromARGB(0, 214, 214, 214).pt,
             onPressed: () {
               focusNode.unfocus();
               setState(() {
@@ -3542,7 +3561,7 @@ class PesumsBrowserState extends State<PesumsBrowser>
         currentUrl.startsWith('content://');
 
     return IconButton(
-      color: const Color(0xFFF9F9F9),
+      color: const Color(0xFFF9F9F9).pt,
       onPressed: isLocalScheme
           ? null
           : () async {
@@ -3565,9 +3584,9 @@ class PesumsBrowserState extends State<PesumsBrowser>
       // Fixed: show the warning/info icon ONLY when actually insecure AND not a local scheme.
       icon: (isInsecureConnection == true && !isLocalScheme)
           ? SvgPicture.asset('img/info-svgrepo-com.svg',
-              height: 33, color: const Color.fromARGB(255, 87, 87, 87))
+              height: 33, color: const Color.fromARGB(255, 87, 87, 87).pt)
           : SvgPicture.asset('img/options-svgrepo-com (3).svg',
-              height: 33, color: const Color(0xFF6F6F6F)),
+              height: 33, color: const Color(0xFF6F6F6F).pt),
     );
   }
 
@@ -3599,10 +3618,10 @@ class PesumsBrowserState extends State<PesumsBrowser>
   StatefulBuilder buildSEarchENginES(BuildContext context) {
     const activeColor = Color.fromARGB(255, 255, 58, 14);
     const unselectedColor = Color(0xFF9E9E9E); // grey
-    const titleStyle = TextStyle(
+    final titleStyle = TextStyle(
       fontSize: 19,
       letterSpacing: -1,
-      color: Colors.black,
+      color: Colors.black.pt,
       fontFamily: 'OCRF',
     );
 
@@ -3642,7 +3661,7 @@ class PesumsBrowserState extends State<PesumsBrowser>
     Widget divider({bool full = false}) => Padding(
           padding: EdgeInsets.fromLTRB(full ? 0 : 12, 0, full ? 0 : 12, 0),
           child: Divider(
-              color: const Color.fromARGB(255, 220, 220, 220), height: 1),
+              color: const Color.fromARGB(255, 220, 220, 220).pt, height: 1),
         );
 
     Widget engineTile({
@@ -3665,7 +3684,7 @@ class PesumsBrowserState extends State<PesumsBrowser>
               pesumsBrowserDailogs.update();
             },
             leading: CircleAvatar(
-              backgroundColor: Color.fromARGB(255, 251, 251, 251),
+              backgroundColor: Color.fromARGB(255, 251, 251, 251).pt,
               radius: 14,
               child: icon,
             ),
@@ -3700,9 +3719,9 @@ class PesumsBrowserState extends State<PesumsBrowser>
                 child: Text(
                   languageManager.translations['chosesearchengine'] ??
                       'Chose Search Engine',
-                  style: const TextStyle(
+                  style: TextStyle(
                     decoration: TextDecoration.none,
-                    color: Color.fromARGB(255, 54, 54, 54),
+                    color: Color.fromARGB(255, 54, 54, 54).pt,
                     fontWeight: FontWeight.normal,
                     fontSize: 18,
                     letterSpacing: -4,
@@ -3770,7 +3789,7 @@ class PesumsBrowserState extends State<PesumsBrowser>
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: const Color(0x00FFFFFF),
+        color: const Color(0x00FFFFFF).pt,
         borderRadius: BorderRadius.circular(radius),
         image: DecorationImage(image: AssetImage(asset), fit: BoxFit.contain),
       ),
@@ -3793,119 +3812,87 @@ class PesumsBrowserState extends State<PesumsBrowser>
 
   // ── Find in page ──────────────────────────────────────────────────────
   Widget _buildFindInPage() {
+    final grey = const Color.fromARGB(255, 66, 66, 66).pt;
+
+    void close() {
+      findInteractionController.clearMatches();
+      shieldSettings.findinpage.value = false;
+      if (mounted) setState(() => textFound = '');
+    }
+
+    void find(String value) {
+      if (value.isEmpty) {
+        findInteractionController.clearMatches();
+        if (mounted) setState(() => textFound = '');
+      } else {
+        findInteractionController.findAll(find: value);
+        findInteractionController.findNext();
+      }
+    }
+
+    Widget button(String asset, double size, VoidCallback onTap) =>
+        GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: SizedBox(
+            width: 44,
+            height: 44,
+            child: Center(
+              child: Transform.rotate(
+                angle: 58.1,
+                child: SvgPicture.asset(asset, height: size, color: grey),
+              ),
+            ),
+          ),
+        );
+
     return Container(
       height: 64,
-      padding: const EdgeInsets.all(12),
-      child: TextField(
-        minLines: 1,
-        autofocus: true,
-        autocorrect: false,
-        cursorWidth: 1.8,
-        cursorHeight: 26.1,
-        cursorColor: const Color.fromARGB(255, 74, 74, 74),
-        textInputAction: TextInputAction.search,
-        decoration: InputDecoration(
-          contentPadding: EdgeInsets.zero,
-          filled: true,
-          fillColor: const Color.fromARGB(253, 255, 255, 255),
-          enabledBorder: OutlineInputBorder(
+      padding: const EdgeInsets.all(8),
+      // taps on the buttons count as "inside" the text field
+      child: TextFieldTapRegion(
+        child: Container(
+          decoration: BoxDecoration(
+            color: const Color.fromARGB(253, 255, 255, 255).pt,
             borderRadius: BorderRadius.circular(12),
-            borderSide: const BorderSide(
-                color: Color.fromARGB(255, 151, 151, 151), width: 0.0),
+            border: Border.all(
+                color: const Color.fromARGB(255, 151, 151, 151).pt, width: 0.5),
           ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(11),
-            borderSide: const BorderSide(
-                color: Color.fromARGB(255, 151, 151, 151), width: 0.0),
-          ),
-          prefixIcon: Container(
-            padding: const EdgeInsets.all(9),
-            child: SvgPicture.asset('img/search-svgrepo-com (1).svg',
-                height: 12, color: const Color.fromARGB(255, 66, 66, 66)),
-          ),
-          suffixText: textFound,
-          suffixIcon: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const SizedBox(width: 10),
-              IconButton(
-                icon: Transform.rotate(
-                    angle: 58.1,
-                    child: SvgPicture.asset(
-                        'img/arrow-back-basic-svgrepo-com.svg',
-                        height: 27,
-                        color: const Color.fromARGB(255, 66, 66, 66))),
-                onPressed: () {
-                  findInteractionController.findNext(forward: false);
-                },
+          child: Row(children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: SvgPicture.asset('img/search-svgrepo-com (1).svg',
+                  height: 20, color: grey),
+            ),
+            Expanded(
+              child: TextField(
+                controller: searchController,
+                autofocus: true,
+                autocorrect: false,
+                textInputAction: TextInputAction.search,
+                cursorColor: const Color.fromARGB(255, 74, 74, 74).pt,
+                decoration: const InputDecoration(
+                    border: InputBorder.none, isCollapsed: true),
+                style: TextStyle(
+                  fontSize: 17,
+                  fontFamily: 'OCRF',
+                  color: const Color.fromARGB(255, 39, 39, 39).pt,
+                  fontWeight: FontWeight.w500,
+                  letterSpacing: -1,
+                ),
+                onChanged: find,
+                onSubmitted: find,
+                // onTapOutside: (_) => close(),
               ),
-              IconButton(
-                icon: Transform.rotate(
-                    angle: 58.1,
-                    child: SvgPicture.asset(
-                        'img/arrow-basic-forward-svgrepo-com.svg',
-                        height: 27,
-                        color: const Color.fromARGB(255, 66, 66, 66))),
-                onPressed: () {
-                  findInteractionController.findNext();
-                },
-              ),
-              IconButton(
-                icon: Transform.rotate(
-                    angle: 58.1,
-                    child: SvgPicture.asset('img/3.svg',
-                        height: 21,
-                        color: const Color.fromARGB(255, 66, 66, 66))),
-                onPressed: () {
-                  if (mounted)
-                    setState(() {
-                      findInteractionController.clearMatches();
-                      textFound = '';
-                      shieldSettings.findinpage.value = false;
-                    });
-                },
-              ),
-            ],
-          ),
+            ),
+            Text(textFound, style: TextStyle(fontSize: 13, color: grey)),
+            button('img/arrow-back-basic-svgrepo-com.svg', 27,
+                () => findInteractionController.findNext(forward: false)),
+            button('img/arrow-basic-forward-svgrepo-com.svg', 27,
+                () => findInteractionController.findNext()),
+            button('img/3.svg', 21, close),
+          ]),
         ),
-        controller: searchController,
-        keyboardType: TextInputType.text,
-        style: const TextStyle(
-          overflow: TextOverflow.ellipsis,
-          fontSize: 17,
-          height: 1.3,
-          decoration: TextDecoration.none,
-          fontFamily: 'OCRF',
-          color: Color.fromARGB(255, 39, 39, 39),
-          fontWeight: FontWeight.w500,
-          wordSpacing: -1,
-          letterSpacing: -1,
-        ),
-        onSubmitted: (value) {
-          if (value.isEmpty) {
-            findInteractionController.clearMatches();
-            if (mounted)
-              setState(() {
-                textFound = '';
-              });
-          } else {
-            findInteractionController.findAll(find: value);
-            findInteractionController.findNext();
-          }
-        },
-        onChanged: (value) {
-          if (value.isEmpty) {
-            findInteractionController.clearMatches();
-            if (mounted)
-              setState(() {
-                textFound = '';
-              });
-          } else {
-            findInteractionController.findAll(find: value);
-            findInteractionController.findNext();
-          }
-        },
       ),
     );
   }
@@ -3988,7 +3975,7 @@ class PesumsBrowserState extends State<PesumsBrowser>
         Container(
           height: double.infinity,
           decoration:
-              const BoxDecoration(color: Color.fromARGB(220, 255, 255, 255)),
+              BoxDecoration(color: Color.fromARGB(220, 255, 255, 255).pt),
           padding: const EdgeInsets.fromLTRB(4, 0, 4, 0),
           child: ListView.builder(
             physics: const BouncingScrollPhysics(),
@@ -4002,18 +3989,18 @@ class PesumsBrowserState extends State<PesumsBrowser>
                   decoration: BoxDecoration(
                     border: Border.all(
                         width: 0.6,
-                        color: const Color.fromARGB(255, 219, 219, 219)),
+                        color: const Color.fromARGB(255, 219, 219, 219).pt),
                     borderRadius: BorderRadius.circular(9),
-                    boxShadow: const [
+                    boxShadow: [
                       BoxShadow(
-                          color: Color.fromARGB(217, 241, 241, 241),
+                          color: Color.fromARGB(217, 241, 241, 241).sh,
                           offset: Offset(1, 4),
                           blurRadius: 3),
                     ],
                   ),
                   height: 46,
                   child: Material(
-                    color: const Color.fromARGB(255, 255, 255, 255),
+                    color: const Color.fromARGB(255, 255, 255, 255).pt,
                     borderRadius: BorderRadius.circular(9),
                     clipBehavior: Clip.antiAlias,
                     child: Transform.translate(
@@ -4029,16 +4016,17 @@ class PesumsBrowserState extends State<PesumsBrowser>
                                 padding: const EdgeInsets.all(6),
                                 child: SvgPicture.asset('img/emptyb.svg',
                                     height: 24,
-                                    color: const Color.fromARGB(
-                                        255, 137, 137, 137)),
+                                    color:
+                                        const Color.fromARGB(255, 137, 137, 137)
+                                            .pt),
                               ),
                               title: Text(
                                 domain,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   overflow: TextOverflow.ellipsis,
                                   fontFamily: 'OCRF',
                                   fontSize: 16,
-                                  color: Color.fromARGB(255, 64, 64, 64),
+                                  color: Color.fromARGB(255, 64, 64, 64).pt,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
@@ -4048,21 +4036,22 @@ class PesumsBrowserState extends State<PesumsBrowser>
                                 offset: const Offset(0, -1),
                                 child: Text(
                                   '$value/',
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     overflow: TextOverflow.ellipsis,
                                     fontFamily: 'OCRF',
                                     fontSize: 12,
-                                    color: Color.fromARGB(255, 43, 43, 43),
+                                    color: Color.fromARGB(255, 43, 43, 43).pt,
                                     fontWeight: FontWeight.w600,
                                   ),
                                 ),
                               ),
                               trailing: IconButton(
-                                color: const Color.fromARGB(46, 229, 229, 229),
+                                color:
+                                    const Color.fromARGB(46, 229, 229, 229).pt,
                                 icon: SvgPicture.asset(
                                     'img/copy-svgrepo-com (copy).svg',
                                     height: 24,
-                                    color: const Color(0xFF2C2C2C)),
+                                    color: const Color(0xFF2C2C2C).pt),
                                 onPressed: () {
                                   focusNode.requestFocus();
                                   Clipboard.setData(ClipboardData(text: value));
@@ -4124,7 +4113,7 @@ class PesumsBrowserState extends State<PesumsBrowser>
           height: double.infinity,
           decoration: BoxDecoration(
               color: recsearchrshow
-                  ? const Color.fromARGB(220, 255, 255, 255)
+                  ? const Color.fromARGB(220, 255, 255, 255).pt
                   : Colors.transparent),
           padding: const EdgeInsets.fromLTRB(4, 0, 4, 0),
           child: Column(
@@ -4148,7 +4137,7 @@ class PesumsBrowserState extends State<PesumsBrowser>
                                 context: context,
                                 builder: (BuildContext dialogContext) {
                                   return Dialog(
-                                    backgroundColor: Colors.white,
+                                    backgroundColor: Colors.white.pt,
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(6),
                                     ),
@@ -4159,14 +4148,14 @@ class PesumsBrowserState extends State<PesumsBrowser>
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
                                         children: [
-                                          const Text(
+                                          Text(
                                             'Clear all recent searches?',
                                             style: TextStyle(
                                               fontFamily: 'BBQ',
                                               fontSize: 18,
                                               letterSpacing: -4,
                                               wordSpacing: 4,
-                                              color: Colors.black,
+                                              color: Colors.black.pt,
                                             ),
                                           ),
                                           const SizedBox(height: 24),
@@ -4178,11 +4167,12 @@ class PesumsBrowserState extends State<PesumsBrowser>
                                                 onPressed: () =>
                                                     Navigator.of(dialogContext)
                                                         .pop(false),
-                                                child: const Text('No',
+                                                child: Text('No',
                                                     style: TextStyle(
                                                         fontFamily: 'BBQ',
                                                         letterSpacing: -2,
-                                                        color: Colors.black)),
+                                                        color:
+                                                            Colors.black.pt)),
                                               ),
                                               const SizedBox(width: 8),
                                               TextButton(
@@ -4217,16 +4207,16 @@ class PesumsBrowserState extends State<PesumsBrowser>
                                 });
                               }
                             },
-                            child: const Text(
+                            child: Text(
                               'Clear All',
                               style: TextStyle(
                                 fontSize: 14,
                                 height: 1.3,
                                 decorationColor:
-                                    Color.fromARGB(255, 242, 242, 242),
+                                    Color.fromARGB(255, 242, 242, 242).pt,
                                 decoration: TextDecoration.underline,
                                 fontFamily: 'OCRF',
-                                color: Color.fromARGB(255, 82, 82, 82),
+                                color: Color.fromARGB(255, 82, 82, 82).pt,
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
@@ -4241,16 +4231,16 @@ class PesumsBrowserState extends State<PesumsBrowser>
                             });
                           },
                           child: Container(
-                            color: Colors.white,
+                            color: Colors.white.pt,
                             child: Text(
                               recsearchrshow ? 'Hide' : 'Show',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 decoration: TextDecoration.underline,
                                 fontFamily: 'BBQ',
                                 fontSize: 12,
                                 letterSpacing: -1,
                                 wordSpacing: 4,
-                                color: Color.fromARGB(255, 19, 19, 19),
+                                color: Color.fromARGB(255, 19, 19, 19).pt,
                               ),
                             ),
                           ),
@@ -4276,18 +4266,20 @@ class PesumsBrowserState extends State<PesumsBrowser>
                               decoration: BoxDecoration(
                                 border: Border.all(
                                     width: 0.6,
-                                    color: const Color.fromARGB(
-                                        255, 219, 219, 219)),
+                                    color:
+                                        const Color.fromARGB(255, 219, 219, 219)
+                                            .pt),
                                 borderRadius: BorderRadius.circular(9),
-                                boxShadow: const [
+                                boxShadow: [
                                   BoxShadow(
-                                      color: Color.fromARGB(217, 241, 241, 241),
+                                      color:
+                                          Color.fromARGB(217, 241, 241, 241).sh,
                                       offset: Offset(1, 4),
                                       blurRadius: 3),
                                 ],
                               ),
                               child: Material(
-                                color: Colors.white,
+                                color: Colors.white.pt,
                                 borderRadius: BorderRadius.circular(9),
                                 clipBehavior: Clip.antiAlias,
                                 child: Row(
@@ -4326,11 +4318,14 @@ class PesumsBrowserState extends State<PesumsBrowser>
                                                         height: 27,
                                                         decoration:
                                                             BoxDecoration(
+                                                          shape: BoxShape
+                                                              .circle, // clips the image to a circle
                                                           image:
                                                               DecorationImage(
                                                             image: MemoryImage(
                                                                 item.rsscWebIco!),
-                                                            fit: BoxFit.contain,
+                                                            fit: BoxFit
+                                                                .cover, // fills the whole circle
                                                           ),
                                                         ),
                                                       ),
@@ -4348,12 +4343,13 @@ class PesumsBrowserState extends State<PesumsBrowser>
                                                     maxLines: 1,
                                                     overflow:
                                                         TextOverflow.ellipsis,
-                                                    style: const TextStyle(
+                                                    style: TextStyle(
                                                       fontFamily: 'OCRF',
                                                       fontSize: 16,
                                                       height: 1.2,
                                                       color: Color.fromARGB(
-                                                          255, 64, 64, 64),
+                                                              255, 64, 64, 64)
+                                                          .pt,
                                                       fontWeight:
                                                           FontWeight.w600,
                                                     ),
@@ -4363,12 +4359,13 @@ class PesumsBrowserState extends State<PesumsBrowser>
                                                     maxLines: 1,
                                                     overflow:
                                                         TextOverflow.ellipsis,
-                                                    style: const TextStyle(
+                                                    style: TextStyle(
                                                       fontFamily: 'OCRF',
                                                       fontSize: 12,
                                                       height: 1.2,
                                                       color: Color.fromARGB(
-                                                          255, 43, 43, 43),
+                                                              255, 43, 43, 43)
+                                                          .pt,
                                                       fontWeight:
                                                           FontWeight.w600,
                                                     ),
@@ -4395,7 +4392,7 @@ class PesumsBrowserState extends State<PesumsBrowser>
                                         child: SvgPicture.asset(
                                           'img/copy-svgrepo-com (copy).svg',
                                           height: 24,
-                                          color: const Color(0xFF2C2C2C),
+                                          color: const Color(0xFF2C2C2C).pt,
                                         ),
                                       ),
                                     ),
@@ -4419,7 +4416,7 @@ class PesumsBrowserState extends State<PesumsBrowser>
                                         child: SvgPicture.asset(
                                           'img/3.svg',
                                           height: 22,
-                                          color: const Color(0xFF2C2C2C),
+                                          color: const Color(0xFF2C2C2C).pt,
                                         ),
                                       ),
                                     ),
@@ -4450,7 +4447,7 @@ class PesumsBrowserState extends State<PesumsBrowser>
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
         ),
-        backgroundColor: const Color.fromARGB(255, 244, 244, 244),
+        backgroundColor: const Color.fromARGB(255, 244, 244, 244).pt,
         child: Container(
           padding: const EdgeInsets.all(20),
           child: Column(
@@ -4467,17 +4464,17 @@ class PesumsBrowserState extends State<PesumsBrowser>
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(width: 0.4, color: Colors.red),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.warning_amber_rounded,
-                      color: Colors.white,
+                      color: Colors.white.pt,
                       size: 18,
                     ),
                   ),
                   const SizedBox(width: 12),
-                  const Text(
+                  Text(
                     'Suspicious Redirect',
                     style: TextStyle(
-                      color: Color.fromARGB(255, 60, 60, 60),
+                      color: Color.fromARGB(255, 60, 60, 60).pt,
                       fontSize: 15,
                       fontFamily: 'OCRF',
                       fontWeight: FontWeight.w600,
@@ -4504,10 +4501,10 @@ class PesumsBrowserState extends State<PesumsBrowser>
                 ),
               ),
               const SizedBox(height: 6),
-              const Text(
+              Text(
                 'Pesums flagged this redirect as potentially harmful. You decide.',
                 style: TextStyle(
-                  color: Color.fromARGB(255, 79, 79, 79),
+                  color: Color.fromARGB(255, 79, 79, 79).pt,
                   fontSize: 13,
                   height: 1.5,
                   fontFamily: 'OCRF',
@@ -4515,7 +4512,8 @@ class PesumsBrowserState extends State<PesumsBrowser>
               ),
               const SizedBox(height: 20),
               Container(
-                  height: 1, color: const Color.fromARGB(255, 191, 191, 191)),
+                  height: 1,
+                  color: const Color.fromARGB(255, 191, 191, 191).pt),
               const SizedBox(height: 12),
               Row(
                 children: [
@@ -4528,14 +4526,14 @@ class PesumsBrowserState extends State<PesumsBrowser>
                       child: Container(
                         height: 40,
                         decoration: BoxDecoration(
-                          color: const Color.fromARGB(255, 172, 172, 172),
+                          color: const Color.fromARGB(255, 172, 172, 172).pt,
                           borderRadius: BorderRadius.circular(8),
                         ),
                         alignment: Alignment.center,
-                        child: const Text(
+                        child: Text(
                           'Block',
                           style: TextStyle(
-                            color: Colors.white,
+                            color: Colors.white.pt,
                             fontSize: 13,
                             fontFamily: 'OCRF',
                             fontWeight: FontWeight.w500,
@@ -4558,10 +4556,10 @@ class PesumsBrowserState extends State<PesumsBrowser>
                           borderRadius: BorderRadius.circular(8),
                         ),
                         alignment: Alignment.center,
-                        child: const Text(
+                        child: Text(
                           'Allow',
                           style: TextStyle(
-                            color: Colors.white,
+                            color: Colors.white.pt,
                             fontSize: 13,
                             fontFamily: 'OCRF',
                             fontWeight: FontWeight.w600,
@@ -5145,48 +5143,49 @@ class PesumsBrowserState extends State<PesumsBrowser>
 
 // true only for a real http or https URL
 // true only for a real http or https URL
-bool _isWebUrl(String s) {
-  final u = Uri.tryParse(s.trim());
-  if (u == null) return false;
-  final sc = u.scheme.toLowerCase();
-  return sc == 'http' || sc == 'https';
-}
+  bool _isWebUrl(String s) {
+    final u = Uri.tryParse(s.trim());
+    if (u == null) return false;
+    final sc = u.scheme.toLowerCase();
+    return sc == 'http' || sc == 'https';
+  }
 
 // true only for a local file URL like file:///data/user/0/.../x.mp4
-bool _isLocalFileUrl(String s) {
-  final t = s.trim();
-  final u = Uri.tryParse(t);
-  if (u == null) return false;
-  if (u.scheme.toLowerCase() != 'file') return false;
-  // require file:/// form (empty authority) and a real path
-  if (u.host.isNotEmpty) return false;
-  return u.path.length > 1;
-}
+  bool _isLocalFileUrl(String s) {
+    final t = s.trim();
+    final u = Uri.tryParse(t);
+    if (u == null) return false;
+    if (u.scheme.toLowerCase() != 'file') return false;
+    // require file:/// form (empty authority) and a real path
+    if (u.host.isNotEmpty) return false;
+    return u.path.length > 1;
+  }
 
 // matches things like intent://, market://, mailto:, javascript:, data:
-final RegExp _badBar = RegExp(
-  r'^\s*(?:[a-z][a-z0-9+.\-]*://|(?:intent|market|mailto|tel|sms|geo|javascript|data|blob|file|content):)',
-  caseSensitive: false,
-);
+  final RegExp _badBar = RegExp(
+    r'^\s*(?:[a-z][a-z0-9+.\-]*://|(?:intent|market|mailto|tel|sms|geo|javascript|data|blob|file|content):)',
+    caseSensitive: false,
+  );
 
 // the super guard: runs on EVERY change of the URL bar text
-void _guardBar() {
-  if (_fixingBar) return;
+  void _guardBar() {
+    if (_fixingBar) return;
 
-  final t = textEditingController.text;
-  final bad = _badBar.hasMatch(t) && !_isWebUrl(t) && !_isLocalFileUrl(t);
-  if (!bad) {
-    _lastGoodBar = t;
-    return;
+    final t = textEditingController.text;
+    final bad = _badBar.hasMatch(t) && !_isWebUrl(t) && !_isLocalFileUrl(t);
+    if (!bad) {
+      _lastGoodBar = t;
+      return;
+    }
+    debugPrint(' ☣ [PS] BAR GUARD blocked "$t"\n${StackTrace.current}');
+    _fixingBar = true;
+    textEditingController.value = TextEditingValue(
+      text: _lastGoodBar,
+      selection: TextSelection.collapsed(offset: _lastGoodBar.length),
+    );
+    _fixingBar = false;
   }
-  debugPrint(' ☣ [PS] BAR GUARD blocked "$t"\n${StackTrace.current}');
-  _fixingBar = true;
-  textEditingController.value = TextEditingValue(
-    text: _lastGoodBar,
-    selection: TextSelection.collapsed(offset: _lastGoodBar.length),
-  );
-  _fixingBar = false;
-}
+
 // ================= CUSTOM CONTEXT MENU =================
   bool _ctxBusy = false;
 
@@ -5424,7 +5423,7 @@ void _guardBar() {
           child: Container(
               width: 76,
               height: 76,
-              color: const Color(0xFFF1F1F1),
+              color: const Color(0xFFF1F1F1).pt,
               alignment: Alignment.center,
               child: c),
         );
@@ -5466,15 +5465,15 @@ void _guardBar() {
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
         child: Row(children: [
-          Icon(icon, size: 20, color: const Color(0xFF222222)),
+          Icon(icon, size: 20, color: const Color(0xFF222222).pt),
           const SizedBox(width: 14),
           Expanded(
               child: Text(label,
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontFamily: 'BBQ',
                       letterSpacing: -2,
                       wordSpacing: 3,
-                      color: Color(0xFF111111),
+                      color: Color(0xFF111111).pt,
                       fontSize: 14.5))),
         ]),
       ),
@@ -5631,8 +5630,8 @@ void _guardBar() {
                       Text(title,
                           maxLines: 3,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                              color: Color(0xFF111111),
+                          style: TextStyle(
+                              color: Color(0xFF111111).pt,
                               fontSize: 13.5,
                               fontFamily: 'OCRF',
                               height: 1.3)),
@@ -5640,9 +5639,9 @@ void _guardBar() {
                         Padding(
                             padding: const EdgeInsets.only(top: 4),
                             child: Text(sub,
-                                style: const TextStyle(
+                                style: TextStyle(
                                     fontFamily: 'OCRF',
-                                    color: Color(0xFF666666),
+                                    color: Color(0xFF666666).pt,
                                     fontSize: 12))),
                     ])),
               ]),
@@ -5657,7 +5656,7 @@ void _guardBar() {
                 rows[i]['f'] as Future<void> Function()));
           }
           return AlertDialog(
-            backgroundColor: Colors.white,
+            backgroundColor: Colors.white.pt,
             surfaceTintColor: Colors.transparent,
             clipBehavior: Clip.antiAlias,
             shape:
@@ -5672,7 +5671,7 @@ void _guardBar() {
                 child: ScrollbarTheme(
                   data: ScrollbarThemeData(
                     thumbColor: WidgetStateProperty.all(
-                        const Color.fromARGB(255, 214, 214, 214)),
+                        const Color.fromARGB(255, 214, 214, 214).pt),
                     thickness: WidgetStateProperty.all(4),
                     radius: const Radius.circular(4),
                   ),
@@ -5788,12 +5787,8 @@ void _guardBar() {
                             },
 
                             onWebViewCreated: (controller) async {
-
-
-
-PesumsMedia.attach(controller);
-
-
+                              PesumsMedia.attach(controller);
+                              PesumsWeb.attach(controller);
                               controller.addJavaScriptHandler(
                                   handlerName: 'psCtx',
                                   callback: (args) {
@@ -5805,13 +5800,7 @@ PesumsMedia.attach(controller);
                                   int.parse(widget.permanentTabKey));
 
                               SystemChrome.setSystemUIOverlayStyle(
-                                  const SystemUiOverlayStyle(
-                                systemNavigationBarColor: Colors.white,
-                                systemNavigationBarIconBrightness:
-                                    Brightness.dark,
-                                statusBarIconBrightness: Brightness.dark,
-                                statusBarColor: Colors.white,
-                              ));
+                                  pesumsBars());
 
                               shieldSettings.setController(
                                   int.parse(widget.permanentTabKey),
@@ -5840,7 +5829,7 @@ PesumsMedia.attach(controller);
                                   if (args.isNotEmpty && args[0] is Map) {
                                     final m = Map<String, dynamic>.from(
                                         args[0] as Map);
-                                       
+
                                     if (m['reason'] == 'ghost-watch')
                                       _pesumsLastGhostTap = DateTime.now();
                                     debugPrint(
@@ -5900,8 +5889,6 @@ PesumsMedia.attach(controller);
                                       url.toString(), controller);
                                 }
                               }
-
-
 
                               if (url.toString().isNotEmpty &&
                                   url.toString() != 'null') {
@@ -6270,38 +6257,39 @@ PesumsMedia.attach(controller);
                                       barrierDismissible: false,
                                       builder: (ctx) => AlertDialog(
                                         backgroundColor:
-                                            const Color(0xFFFFFFFF),
+                                            const Color(0xFFFFFFFF).pt,
                                         shape: RoundedRectangleBorder(
                                             borderRadius:
                                                 BorderRadius.circular(8)),
-                                        title: const Text(
+                                        title: Text(
                                           'Camera Request',
                                           style: TextStyle(
                                             fontFamily: 'OCRF',
                                             fontSize: 19,
-                                            color: Color(0xFF111111),
+                                            color: Color(0xFF111111).pt,
                                             fontWeight: FontWeight.bold,
                                           ),
                                         ),
                                         content: Text(
                                           '$host wants to access your camera.',
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             fontFamily: 'OCRF',
                                             fontSize: 16,
-                                            color: Color(0xFF444444),
+                                            color: Color(0xFF444444).pt,
                                           ),
                                         ),
                                         actions: [
                                           TextButton(
                                             onPressed: () =>
                                                 Navigator.of(ctx).pop(false),
-                                            child: const Text(
+                                            child: Text(
                                               'Deny',
                                               style: TextStyle(
                                                 fontFamily: 'OCRF',
                                                 fontSize: 18,
                                                 color: Color.fromARGB(
-                                                    255, 25, 25, 25),
+                                                        255, 25, 25, 25)
+                                                    .pt,
                                               ),
                                             ),
                                           ),
@@ -6336,38 +6324,39 @@ PesumsMedia.attach(controller);
                                       barrierDismissible: false,
                                       builder: (ctx) => AlertDialog(
                                         backgroundColor:
-                                            const Color(0xFFFFFFFF),
+                                            const Color(0xFFFFFFFF).pt,
                                         shape: RoundedRectangleBorder(
                                             borderRadius:
                                                 BorderRadius.circular(8)),
-                                        title: const Text(
+                                        title: Text(
                                           'Microphone Request',
                                           style: TextStyle(
                                             fontFamily: 'OCRF',
                                             fontSize: 17,
-                                            color: Color(0xFF111111),
+                                            color: Color(0xFF111111).pt,
                                             fontWeight: FontWeight.bold,
                                           ),
                                         ),
                                         content: Text(
                                           '$host wants to access your microphone.',
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             fontFamily: 'OCRF',
                                             fontSize: 16,
-                                            color: Color(0xFF444444),
+                                            color: Color(0xFF444444).pt,
                                           ),
                                         ),
                                         actions: [
                                           TextButton(
                                             onPressed: () =>
                                                 Navigator.of(ctx).pop(false),
-                                            child: const Text(
+                                            child: Text(
                                               'Deny',
                                               style: TextStyle(
                                                 fontFamily: 'OCRF',
                                                 fontSize: 18,
                                                 color: Color.fromARGB(
-                                                    255, 27, 27, 27),
+                                                        255, 27, 27, 27)
+                                                    .pt,
                                               ),
                                             ),
                                           ),
@@ -6430,26 +6419,26 @@ PesumsMedia.attach(controller);
                                 context: context,
                                 barrierDismissible: false,
                                 builder: (ctx) => AlertDialog(
-                                  backgroundColor: const Color(0xFFFFFFFF),
+                                  backgroundColor: const Color(0xFFFFFFFF).pt,
                                   shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(8)),
                                   title: Text(
                                     'Location Request',
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontFamily: 'BBQ',
                                       fontSize: 17,
                                       wordSpacing: 2,
                                       letterSpacing: -2,
-                                      color: Color(0xFF111111),
+                                      color: Color(0xFF111111).pt,
                                       fontWeight: FontWeight.bold,
                                     ),
                                   ),
                                   content: Text(
                                     '$host wants to access your location.',
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontFamily: 'OCRF',
                                       fontSize: 14,
-                                      color: Color(0xFF444444),
+                                      color: Color(0xFF444444).pt,
                                     ),
                                   ),
                                   actions: [
@@ -7358,7 +7347,6 @@ PesumsMedia.attach(controller);
                             //   return NavigationActionPolicy.ALLOW;
                             // },
 
-
                             onDownloadStartRequest:
                                 (controller, downloadStartRequest) async {
                               if (pageCommitted == false) {
@@ -7427,7 +7415,7 @@ PesumsMedia.attach(controller);
                                 return;
                               }
 
-                                                           await downloadManager.downloadFile(
+                              await downloadManager.downloadFile(
                                 url: url,
                                 serverMimeType: downloadStartRequest.mimeType,
                               );
@@ -7448,7 +7436,7 @@ PesumsMedia.attach(controller);
 
                             onLoadStart: (controller, url) async {
                               startLoadProgress();
-PesumsMedia.release(controller);
+                              PesumsMedia.release(controller);
                               final urlStr = url.toString();
                               debugPrint(
                                   'text editing is getting $urlStr this url from onLoadStart');
@@ -7513,6 +7501,8 @@ PesumsMedia.release(controller);
                             onScrollChanged: _onWebViewScroll,
 
                             onLoadStop: (controller, url) async {
+                              PesumsWeb.apply(controller);
+
                               finishLoadProgress();
 
                               shieldSettings.trace(
@@ -7559,13 +7549,6 @@ PesumsMedia.release(controller);
                                     .first
                                     .trim());
                                 await _injectMediaSession(fileName);
-                              }
-
-                              if (isLocalMediaFile(url: urlStr)) {
-                                await controller.evaluateJavascript(source: '''
-      document.documentElement.style.backgroundColor = 'white';
-      document.body.style.backgroundColor = 'white';
-    ''');
                               }
 
                               await shieldSettings.handleVisit(urlStr);
@@ -7629,7 +7612,7 @@ PesumsMedia.release(controller);
 // ===== STEP 2: replace your whole onProgressChanged with this =====
                             onProgressChanged: (controller, progress) async {
                               shieldSettings.trace('onProgressChanged');
-
+                              if (progress > 50) PesumsWeb.apply(controller);
                               // final newProgress = progress / 100;
 
                               // FAST DECISION: progress must only move FORWARD during one load.
@@ -7809,7 +7792,7 @@ PesumsMedia.release(controller);
             ? LinearProgressIndicator(
                 value: gwndprogress_function,
                 minHeight: 1.6,
-                backgroundColor: const Color.fromARGB(255, 237, 237, 237),
+                backgroundColor: const Color.fromARGB(255, 237, 237, 237).pt,
                 color: progresscolor_swip
                     ? Color.fromARGB(255, 255, 120, 29)
                     : Color(0xFFFF5A23))
@@ -7909,17 +7892,17 @@ PesumsMedia.release(controller);
           builder: (BuildContext context) => AlertDialog(
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(6),
-              side: const BorderSide(
-                color: Color.fromARGB(255, 200, 200, 200),
+              side: BorderSide(
+                color: Color.fromARGB(255, 200, 200, 200).pt,
                 width: 0.2,
               ),
             ),
             title: ListTile(
               contentPadding: EdgeInsets.all(0),
               title: Text('Shred site data?',
-                  style: const TextStyle(
+                  style: TextStyle(
                       decoration: TextDecoration.none,
-                      color: Color(0xFF111111),
+                      color: Color(0xFF111111).pt,
                       fontFamily: 'BBQ',
                       fontSize: 18,
                       wordSpacing: 4,
@@ -7927,9 +7910,9 @@ PesumsMedia.release(controller);
                       fontWeight: FontWeight.w600)),
               subtitle: Text(
                   '\nShredding will delete data for ${stripUrlToOrigin(mainTitle)}, including cookies and saved page storage.\nThis cannot be undone.',
-                  style: const TextStyle(
+                  style: TextStyle(
                       decoration: TextDecoration.none,
-                      color: Color.fromARGB(255, 19, 19, 19),
+                      color: Color.fromARGB(255, 19, 19, 19).pt,
                       fontFamily: 'OCRF',
                       fontSize: 17,
                       fontWeight: FontWeight.w600)),
@@ -7940,10 +7923,10 @@ PesumsMedia.release(controller);
                   onPressed: () {
                     Navigator.of(context).pop();
                   },
-                  child: const Text('Cancel',
+                  child: Text('Cancel',
                       style: TextStyle(
                           decoration: TextDecoration.none,
-                          color: Color.fromARGB(255, 25, 25, 25),
+                          color: Color.fromARGB(255, 25, 25, 25).pt,
                           fontFamily: 'OCRF',
                           fontSize: 17,
                           fontWeight: FontWeight.w600))),
@@ -8032,11 +8015,11 @@ PesumsMedia.release(controller);
           builder: (BuildContext context) => AlertDialog(
             title: ListTile(
               leading: SvgPicture.asset('img/warning-solid-svgrepo-com.svg',
-                  height: 27, color: const Color(0xFF282828)),
+                  height: 27, color: const Color(0xFF282828).pt),
               title: Text(url,
-                  style: const TextStyle(
+                  style: TextStyle(
                       decoration: TextDecoration.none,
-                      color: Color(0xFF111111),
+                      color: Color(0xFF111111).pt,
                       fontFamily: 'OCRF',
                       fontSize: 12,
                       fontWeight: FontWeight.w600)),
@@ -8044,10 +8027,10 @@ PesumsMedia.release(controller);
             actions: [
               TextButton(
                   onPressed: () => Navigator.of(context).pop(false),
-                  child: const Text('Cancel',
+                  child: Text('Cancel',
                       style: TextStyle(
                           decoration: TextDecoration.none,
-                          color: Color(0xFF141414),
+                          color: Color(0xFF141414).pt,
                           fontFamily: 'OCRF',
                           fontSize: 12,
                           fontWeight: FontWeight.w600))),
@@ -8087,7 +8070,7 @@ PesumsMedia.release(controller);
         return StatefulBuilder(
           builder: (context, setDialogState) {
             return Material(
-              color: const Color(0x00000000),
+              color: const Color(0x00000000).pt,
               child: Center(
                 child: Align(
                   alignment: Alignment.topCenter,
@@ -8176,10 +8159,10 @@ PesumsMedia.release(controller);
       drawerScrimColor: Colors.transparent,
       appBar: AppBar(
         toolbarHeight: 12,
-        backgroundColor: Colors.white,
-        shadowColor: Colors.white,
-        foregroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
+        backgroundColor: Colors.white.pt,
+        shadowColor: Colors.white.sh,
+        foregroundColor: Colors.white.pt,
+        surfaceTintColor: Colors.white.pt,
       ),
       body: ListView(
         physics: BouncingScrollPhysics(),
@@ -8189,11 +8172,11 @@ PesumsMedia.release(controller);
             width: double.infinity,
             padding: const EdgeInsets.fromLTRB(0, 0, 0, 4),
             decoration: BoxDecoration(
-              border: const BorderDirectional(
-                  bottom: BorderSide(color: Color(0xFFE6E6E6))),
+              border: BorderDirectional(
+                  bottom: BorderSide(color: Color(0xFFE6E6E6).pt)),
               borderRadius:
                   const BorderRadius.vertical(bottom: Radius.circular(24)),
-              color: Colors.white,
+              color: Colors.white.pt,
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -8207,7 +8190,7 @@ PesumsMedia.release(controller);
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(22, 4, 33, 6),
                       child: SvgPicture.asset('img/3.svg',
-                          height: 24, color: const Color(0xFF2A2A2A)),
+                          height: 24, color: const Color(0xFF2A2A2A).pt),
                     ),
                   ),
                   title: Row(
@@ -8217,13 +8200,13 @@ PesumsMedia.release(controller);
                       Center(
                         child: CircleAvatar(
                           radius: 12,
-                          backgroundColor: Colors.white,
+                          backgroundColor: Colors.white.pt,
                           child: Container(
                             width: 24,
                             height: 24,
                             decoration: BoxDecoration(
                               color: isInsecureConnection == false
-                                  ? Color.fromARGB(255, 104, 104, 104)
+                                  ? Color.fromARGB(255, 104, 104, 104).pt
                                   : Color.fromARGB(255, 255, 85, 23),
                               borderRadius: BorderRadius.circular(22),
                             ),
@@ -8242,9 +8225,10 @@ PesumsMedia.release(controller);
                                             .characters
                                             .first
                                             .toUpperCase(),
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       decoration: TextDecoration.none,
-                                      color: Color.fromARGB(255, 255, 255, 255),
+                                      color:
+                                          Color.fromARGB(255, 255, 255, 255).pt,
                                       fontFamily: 'BBQ',
                                       overflow: TextOverflow.clip,
                                       fontSize: 21,
@@ -8270,7 +8254,7 @@ PesumsMedia.release(controller);
                               decoration: TextDecoration.none,
                               color: achilles.certInvalid
                                   ? Color.fromARGB(255, 255, 85, 23)
-                                  : Color(0xFF111111),
+                                  : Color(0xFF111111).pt,
                               overflow: TextOverflow.clip,
                               fontFamily: 'BBQ',
                               fontSize: 16,
@@ -8297,7 +8281,7 @@ PesumsMedia.release(controller);
                           : 'img/info-svgrepo-com.svg',
                       height: 22,
                       color: isInsecureConnection == false
-                          ? const Color.fromARGB(255, 30, 30, 30)
+                          ? const Color.fromARGB(255, 30, 30, 30).pt
                           : Color.fromARGB(255, 255, 85, 23),
                     ),
                     title: Text(
@@ -8307,9 +8291,9 @@ PesumsMedia.release(controller);
                           : languageManager
                                   .translations['connectionnotsecure'] ??
                               "Connection is not secure",
-                      style: const TextStyle(
+                      style: TextStyle(
                         decoration: TextDecoration.none,
-                        color: Color.fromARGB(255, 0, 0, 0),
+                        color: Color.fromARGB(255, 0, 0, 0).pt,
                         fontFamily: 'OCRF',
                         fontSize: 18,
                         fontWeight: FontWeight.w600,
@@ -8324,7 +8308,7 @@ PesumsMedia.release(controller);
                             style: TextStyle(
                               decoration: TextDecoration.none,
                               color: isInsecureConnection == false
-                                  ? const Color.fromARGB(255, 30, 30, 30)
+                                  ? const Color.fromARGB(255, 30, 30, 30).pt
                                   : Color.fromARGB(255, 255, 85, 23),
                               fontFamily: 'OCRF',
                               fontSize: 14,
@@ -8333,7 +8317,7 @@ PesumsMedia.release(controller);
                           ),
                   ),
                 ),
-                const Divider(color: Color(0xFFF1F1F1), height: 1),
+                Divider(color: Color(0xFFF1F1F1).pt, height: 1),
                 // Material(
                 //   color: Colors.transparent,
                 //   child: ListTile(
@@ -8427,13 +8411,13 @@ PesumsMedia.release(controller);
                     },
                     leading: SvgPicture.asset('img/gui-shred-svgrepo-com.svg',
                         height: 26,
-                        color: const Color.fromARGB(255, 30, 30, 30)),
+                        color: const Color.fromARGB(255, 30, 30, 30).pt),
                     title: Text(
                       languageManager.translations['shred'] ??
                           "Shred site data",
-                      style: const TextStyle(
+                      style: TextStyle(
                         decoration: TextDecoration.none,
-                        color: Color.fromARGB(255, 0, 0, 0),
+                        color: Color.fromARGB(255, 0, 0, 0).pt,
                         fontFamily: 'OCRF',
                         fontSize: 18,
                         fontWeight: FontWeight.w600,
@@ -8456,30 +8440,30 @@ PesumsMedia.release(controller);
                   ),
                 ),
 
-                const Divider(color: Color(0xFFF1F1F1), height: 1),
+                Divider(color: Color(0xFFF1F1F1).pt, height: 1),
                 Material(
                   color: Colors.transparent,
                   child: ListTile(
                     onTap: () {
                       Navigator.of(context).pop();
-                   Navigator.push(
-      context,
-      PageRouteBuilder(
-        pageBuilder: (_, __, ___) => History(),
-        transitionDuration: Duration.zero,
-      ),
-    );
+                      Navigator.push(
+                        context,
+                        PageRouteBuilder(
+                          pageBuilder: (_, __, ___) => History(),
+                          transitionDuration: Duration.zero,
+                        ),
+                      );
                     },
                     leading: SvgPicture.asset(
                         height: 31,
                         'img/history-svgrepo-comc.svg',
-                        color: const Color(0xFF282828)),
+                        color: const Color(0xFF282828).pt),
                     title: Obx(() => Text(
                           shieldSettings.displayText,
-                          style: const TextStyle(
+                          style: TextStyle(
                               decoration: TextDecoration.none,
                               overflow: TextOverflow.clip,
-                              color: Color(0xFF111111),
+                              color: Color(0xFF111111).pt,
                               fontFamily: 'OCRF',
                               fontSize: 18,
                               fontWeight: FontWeight.w600),
@@ -8500,10 +8484,10 @@ PesumsMedia.release(controller);
       drawerScrimColor: Colors.transparent,
       appBar: AppBar(
         toolbarHeight: 12,
-        backgroundColor: Colors.white,
-        shadowColor: Colors.white,
-        foregroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
+        backgroundColor: Colors.white.pt,
+        shadowColor: Colors.white.sh,
+        foregroundColor: Colors.white.pt,
+        surfaceTintColor: Colors.white.pt,
       ),
       body: ListView(
         physics: BouncingScrollPhysics(),
@@ -8513,11 +8497,11 @@ PesumsMedia.release(controller);
             width: double.infinity,
             padding: const EdgeInsets.fromLTRB(0, 0, 0, 4),
             decoration: BoxDecoration(
-              border: const BorderDirectional(
-                  bottom: BorderSide(color: Color(0xFFE6E6E6))),
+              border: BorderDirectional(
+                  bottom: BorderSide(color: Color(0xFFE6E6E6).pt)),
               borderRadius:
                   const BorderRadius.vertical(bottom: Radius.circular(24)),
-              color: Colors.white,
+              color: Colors.white.pt,
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -8530,21 +8514,21 @@ PesumsMedia.release(controller);
                         child: SvgPicture.asset(
                             'img/arrow-back-basic-svgrepo-com.svg',
                             height: 36,
-                            color: const Color(0xFF2A2A2A))),
+                            color: const Color(0xFF2A2A2A).pt)),
                   ),
-                  title: const Text('Security',
+                  title: Text('Security',
                       style: TextStyle(
                           decoration: TextDecoration.none,
-                          color: Color.fromARGB(255, 27, 27, 27),
+                          color: Color.fromARGB(255, 27, 27, 27).pt,
                           fontFamily: 'OCRF',
                           fontSize: 18,
                           overflow: TextOverflow.ellipsis,
                           fontWeight: FontWeight.w600)),
                   subtitle: Text(
                       mainTitle.isEmpty ? '' : mainTitle.replaceAll('www.', ''),
-                      style: const TextStyle(
+                      style: TextStyle(
                           decoration: TextDecoration.none,
-                          color: Color.fromARGB(255, 52, 52, 52),
+                          color: Color.fromARGB(255, 52, 52, 52).pt,
                           fontFamily: 'BBQ',
                           fontSize: 17,
                           overflow: TextOverflow.ellipsis,
@@ -8553,7 +8537,7 @@ PesumsMedia.release(controller);
                   trailing: GestureDetector(
                       onTap: () => Navigator.of(context).pop(),
                       child: SvgPicture.asset('img/3.svg',
-                          height: 27, color: const Color(0xFF2A2A2A))),
+                          height: 27, color: const Color(0xFF2A2A2A).pt)),
                 ),
                 ListTile(
                   leading: Container(
@@ -8561,8 +8545,8 @@ PesumsMedia.release(controller);
                     height: 44,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: const Color.fromARGB(
-                          255, 255, 255, 255), // amber tint
+                      color: const Color.fromARGB(255, 255, 255, 255)
+                          .pt, // amber tint
                     ),
                     child: Icon(
                       isInsecureConnection == false
@@ -8580,12 +8564,12 @@ PesumsMedia.release(controller);
                             'Connection is secure'
                         : languageManager.translations['notsecure'] ??
                             'Connection is not secure',
-                    style: const TextStyle(
+                    style: TextStyle(
                         height: 1.2,
                         fontSize: 17,
                         fontFamily: 'OCRF',
                         fontWeight: FontWeight.w500,
-                        color: Colors.black),
+                        color: Colors.black.pt),
                   ),
                   subtitle: Padding(
                     padding: const EdgeInsets.only(top: 4),
@@ -8595,11 +8579,11 @@ PesumsMedia.release(controller);
                               'Your information, if you fill forms, is privately sent to this site.'
                           : languageManager.translations['notseuredesc'] ??
                               'Information you send may be visible to others on this network.',
-                      style: const TextStyle(
+                      style: TextStyle(
                           height: 1.5,
                           fontSize: 14,
                           fontFamily: 'OCRF',
-                          color: Color(0xFF444444)),
+                          color: Color(0xFF444444).pt),
                     ),
                   ),
                 ),
@@ -8608,7 +8592,7 @@ PesumsMedia.release(controller);
                   leading: SvgPicture.asset(
                       color: achilles.certInvalid
                           ? Color.fromARGB(255, 255, 75, 10)
-                          : Color(0xFF212121),
+                          : Color(0xFF212121).pt,
                       height: 27,
                       achilles.certInvalid
                           ? 'img/info-svgrepo-com.svg'
@@ -8629,14 +8613,14 @@ PesumsMedia.release(controller);
                           decoration: TextDecoration.none,
                           color: achilles.certInvalid
                               ? Color.fromARGB(255, 255, 75, 10)
-                              : Color(0xFF212121),
+                              : Color(0xFF212121).pt,
                           fontFamily: 'OCRF',
                           fontSize: 18,
                           fontWeight: FontWeight.w600)),
                   trailing: SvgPicture.asset('img/right-arrow-svgrepo-com.svg',
                       color: achilles.certInvalid
                           ? Color.fromARGB(255, 255, 75, 10)
-                          : Color(0xFF212121),
+                          : Color(0xFF212121).pt,
                       height: 22),
                 ),
                 const SizedBox(height: 8),
@@ -8659,10 +8643,10 @@ PesumsMedia.release(controller);
       drawerScrimColor: Colors.transparent,
       appBar: AppBar(
         toolbarHeight: 12,
-        backgroundColor: Colors.white,
-        shadowColor: Colors.white,
-        foregroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
+        backgroundColor: Colors.white.pt,
+        shadowColor: Colors.white.sh,
+        foregroundColor: Colors.white.pt,
+        surfaceTintColor: Colors.white.pt,
       ),
       body: ListView(
         physics: BouncingScrollPhysics(),
@@ -8674,9 +8658,9 @@ PesumsMedia.release(controller);
               maxHeight: MediaQuery.of(context).size.height * 0.76,
             ),
             padding: EdgeInsets.fromLTRB(0, 10, 0, 4),
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               borderRadius: BorderRadius.vertical(bottom: Radius.circular(24)),
-              color: Colors.white,
+              color: Colors.white.pt,
             ),
             child: Column(
               children: [
@@ -8690,7 +8674,7 @@ PesumsMedia.release(controller);
                         child: SvgPicture.asset(
                           'img/arrow-back-basic-svgrepo-com.svg',
                           height: 36,
-                          color: const Color(0xFF2A2A2A),
+                          color: const Color(0xFF2A2A2A).pt,
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -8701,16 +8685,16 @@ PesumsMedia.release(controller);
                             Text(
                               languageManager.translations['cv'] ??
                                   'Certificate view',
-                              style: const TextStyle(
-                                color: Colors.black,
+                              style: TextStyle(
+                                color: Colors.black.pt,
                                 fontSize: 18,
                                 fontFamily: 'OCRF',
                               ),
                             ),
                             Text(
                               domain,
-                              style: const TextStyle(
-                                color: Color(0xFF1B1B1B),
+                              style: TextStyle(
+                                color: Color(0xFF1B1B1B).pt,
                                 fontFamily: 'BBQ',
                                 fontSize: 17,
                                 letterSpacing: -4,
@@ -8726,7 +8710,7 @@ PesumsMedia.release(controller);
                           child: SvgPicture.asset(
                             'img/3.svg',
                             height: 27,
-                            color: const Color(0xFF2A2A2A),
+                            color: const Color(0xFF2A2A2A).pt,
                           ),
                         ),
                       ),
@@ -8735,8 +8719,7 @@ PesumsMedia.release(controller);
                 ),
 
                 const SizedBox(height: 8),
-                const Divider(
-                    height: 1, thickness: 0.2, color: Color(0xFFE0E0E0)),
+                Divider(height: 1, thickness: 0.2, color: Color(0xFFE0E0E0).pt),
 
                 // ── Content ──
                 Expanded(
@@ -8797,10 +8780,10 @@ PesumsMedia.release(controller);
           padding: const EdgeInsets.fromLTRB(18, 16, 18, 6),
           child: Text(
             title,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 11,
               fontFamily: 'OCRF',
-              color: Color.fromARGB(255, 83, 83, 83),
+              color: Color.fromARGB(255, 83, 83, 83).pt,
               letterSpacing: 0.8,
             ),
           ),
@@ -8808,10 +8791,10 @@ PesumsMedia.release(controller);
         Container(
           margin: const EdgeInsets.symmetric(horizontal: 12),
           decoration: BoxDecoration(
-            color: const Color.fromARGB(255, 254, 254, 254),
+            color: const Color.fromARGB(255, 254, 254, 254).pt,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-                color: const Color.fromARGB(255, 244, 244, 244), width: 0.5),
+                color: const Color.fromARGB(255, 244, 244, 244).pt, width: 0.5),
           ),
           child: Column(children: rows),
         ),
@@ -8829,20 +8812,20 @@ PesumsMedia.release(controller);
         children: [
           Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 11,
               fontFamily: 'OCRF',
-              color: Color.fromARGB(255, 74, 74, 74),
+              color: Color.fromARGB(255, 74, 74, 74).pt,
               letterSpacing: 0.4,
             ),
           ),
           const SizedBox(height: 3),
           SelectableText(
             value,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13,
               fontFamily: 'OCRF',
-              color: Color.fromARGB(255, 5, 5, 5),
+              color: Color.fromARGB(255, 5, 5, 5).pt,
               letterSpacing: 0.3,
               height: 1.4,
             ),
@@ -9029,11 +9012,11 @@ PesumsMedia.release(controller);
       body: Container(
         width: double.infinity,
         padding: const EdgeInsets.fromLTRB(6, 11, 6, 11),
-        decoration: const BoxDecoration(
-          border:
-              BorderDirectional(bottom: BorderSide(color: Color(0xFFE6E6E6))),
+        decoration: BoxDecoration(
+          border: BorderDirectional(
+              bottom: BorderSide(color: Color(0xFFE6E6E6).pt)),
           borderRadius: BorderRadius.vertical(bottom: Radius.circular(24)),
-          color: Colors.white,
+          color: Colors.white.pt,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -9044,23 +9027,25 @@ PesumsMedia.release(controller);
                   child: SvgPicture.asset(
                       'img/arrow-back-basic-svgrepo-com.svg',
                       height: 36,
-                      color: const Color(0xFF2A2A2A))),
+                      color: const Color(0xFF2A2A2A).pt)),
               trailing: GestureDetector(
                   onTap: () => Navigator.of(context).pop(),
                   child: Padding(
                       padding: const EdgeInsets.fromLTRB(0, 4, 22, 6),
                       child: SvgPicture.asset('img/3.svg',
-                          height: 27, color: const Color(0xFF2A2A2A)))),
+                          height: 27, color: const Color(0xFF2A2A2A).pt))),
               title: Text(
                   languageManager.translations['sitesettings'] ??
                       "Site Settings",
-                  style: const TextStyle(
-                      color: Colors.black, fontSize: 21, fontFamily: 'OCRF')),
+                  style: TextStyle(
+                      color: Colors.black.pt,
+                      fontSize: 21,
+                      fontFamily: 'OCRF')),
               subtitle: Text(
                   mainTitle.isEmpty ? '' : mainTitle.replaceAll('www.', ''),
-                  style: const TextStyle(
+                  style: TextStyle(
                       decoration: TextDecoration.none,
-                      color: Color.fromARGB(255, 52, 52, 52),
+                      color: Color.fromARGB(255, 52, 52, 52).pt,
                       fontFamily: 'OCRF',
                       fontSize: 17,
                       overflow: TextOverflow.ellipsis,
@@ -9071,9 +9056,9 @@ PesumsMedia.release(controller);
               child: Text(
                 languageManager.translations['tfsetc'] ??
                     "The following settings can be modified in the main site settings at any time.",
-                style: const TextStyle(
+                style: TextStyle(
                     decoration: TextDecoration.none,
-                    color: Color.fromARGB(255, 27, 27, 27),
+                    color: Color.fromARGB(255, 27, 27, 27).pt,
                     fontFamily: 'OCRF',
                     fontSize: 17,
                     fontWeight: FontWeight.w600),
@@ -9092,7 +9077,7 @@ PesumsMedia.release(controller);
                 myController?.reload();
               },
             ),
-            const Divider(color: Color(0xFFF1F1F1), height: 1),
+            Divider(color: Color(0xFFF1F1F1).pt, height: 1),
             _buildSiteSettingsTile(
               icon: siteSettings.cookies
                   ? 'img/cookies-svgrepo-comhis.svg'
@@ -9106,7 +9091,7 @@ PesumsMedia.release(controller);
                 myController?.reload();
               },
             ),
-            const Divider(color: Color(0xFFF1F1F1), height: 1),
+            Divider(color: Color(0xFFF1F1F1).pt, height: 1),
             _buildSiteSettingsTile(
               icon: siteSettings.speaker
                   ? 'img/speaker-2-svgrepo-com.svg'
@@ -9138,27 +9123,28 @@ PesumsMedia.release(controller);
   }) {
     return ListTile(
       leading:
-          SvgPicture.asset(height: 27, icon, color: const Color(0xFF282828)),
+          SvgPicture.asset(height: 27, icon, color: const Color(0xFF282828).pt),
       onTap: () => onChanged(!value),
       title: Text(label,
-          style: const TextStyle(
+          style: TextStyle(
               decoration: TextDecoration.none,
-              color: Color(0xFF111111),
+              color: Color(0xFF111111).pt,
               fontFamily: 'OCRF',
               fontSize: 18,
               fontWeight: FontWeight.w600)),
       trailing: Switch(
         value: value,
         onChanged: onChanged,
-        hoverColor: Colors.white,
-        inactiveTrackColor: const Color.fromARGB(255, 240, 240, 240),
+        hoverColor: Colors.white.pt,
+        inactiveTrackColor: const Color.fromARGB(255, 240, 240, 240).pt,
         activeTrackColor: const Color(0xFF8DB7FF),
-        focusColor: const Color(0xFFFFFFFF),
-        activeColor: Colors.black,
-        inactiveThumbColor: const Color(0xFFDBDBDB),
+        focusColor: const Color(0xFFFFFFFF).pt,
+        activeColor: Colors.black.pt,
+        inactiveThumbColor: const Color(0xFFDBDBDB).pt,
         trackOutlineWidth: const MaterialStatePropertyAll(13),
         splashRadius: 0,
-        trackOutlineColor: MaterialStateProperty.all(const Color(0xFFFFFFFF)),
+        trackOutlineColor:
+            MaterialStateProperty.all(const Color(0xFFFFFFFF).pt),
       ),
     );
   }
@@ -9516,24 +9502,10 @@ class AuthPopupPage extends StatelessWidget {
   }
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
 class PesumsMedia {
   static const MethodChannel _ch = MethodChannel('com.pesums.browser/media');
   static InAppWebViewController? _active; // the tab that played last
   static bool _ready = false;
-
-
 
   /// Call once per tab, in onWebViewCreated.
   static void attach(InAppWebViewController c) {
@@ -9583,13 +9555,14 @@ class PesumsMedia {
       final pos = (m['pos'] as num?)?.toInt() ?? 0;
       print('PM dart: cmd $cmd $pos active=${a != null}');
       if (a == null) return null;
-      if (cmd is! String || !RegExp(r'^[a-z]{2,10}$').hasMatch(cmd)) return null;
+      if (cmd is! String || !RegExp(r'^[a-z]{2,10}$').hasMatch(cmd))
+        return null;
       try {
         await a.evaluateJavascript(
-            source: "window.__pesumsMediaCmd&&window.__pesumsMediaCmd('$cmd',$pos);");
+            source:
+                "window.__pesumsMediaCmd&&window.__pesumsMediaCmd('$cmd',$pos);");
       } catch (_) {}
       return null;
     });
   }
-
 }

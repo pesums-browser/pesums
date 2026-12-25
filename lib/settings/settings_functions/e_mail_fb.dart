@@ -1,5 +1,6 @@
 // ignore_for_file: prefer_const_constructors, use_build_context_synchronously
 
+import 'package:pesums/pesums_color.dart';
 import 'dart:async';
 import 'dart:io';
 import 'dart:ui';
@@ -154,11 +155,11 @@ class _UserFeedbackScreenState extends State<UserFeedbackScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      backgroundColor: Colors.white,
+      backgroundColor: Colors.white.pt,
       appBar: AppBar(
-        backgroundColor: const Color.fromARGB(255, 255, 255, 255),
-        foregroundColor: const Color.fromARGB(255, 255, 255, 255),
-        surfaceTintColor: const Color.fromARGB(255, 255, 255, 255),
+        backgroundColor: const Color.fromARGB(255, 255, 255, 255).pt,
+        foregroundColor: const Color.fromARGB(255, 255, 255, 255).pt,
+        surfaceTintColor: const Color.fromARGB(255, 255, 255, 255).pt,
         flexibleSpace: ClipRect(
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 46, sigmaY: 64),
@@ -176,10 +177,10 @@ class _UserFeedbackScreenState extends State<UserFeedbackScreen> {
             ),
           ),
         ),
-        title: const Text(
+        title: Text(
           'Feedback',
           style:
-              TextStyle(fontSize: 18, color: Colors.black, fontFamily: 'OCRF'),
+              TextStyle(fontSize: 18, color: Colors.black.pt, fontFamily: 'OCRF'),
         ),
       ),
       body: !_hasConnection
@@ -199,21 +200,21 @@ class _UserFeedbackScreenState extends State<UserFeedbackScreen> {
                 padding:
                     const EdgeInsets.symmetric(vertical: 36, horizontal: 24),
                 children: [
-                  const Text(
+                  Text(
                     'Your feedback',
                     style: TextStyle(
                       fontSize: 14,
                       fontFamily: 'OCRF',
                       fontWeight: FontWeight.w600,
-                      color: Color(0xFF3F3F3F),
+                      color: Color(0xFF3F3F3F).pt,
                     ),
                   ),
                   const SizedBox(height: 8),
                   TextFormField(
                     controller: _feedbackController,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 16,
-                      color: Colors.black,
+                      color: Colors.black.pt,
                       fontFamily: 'OCRF',
                     ),
                     minLines: 5,
@@ -226,8 +227,8 @@ class _UserFeedbackScreenState extends State<UserFeedbackScreen> {
                       contentPadding: const EdgeInsets.fromLTRB(11, 10, 11, 10),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(6),
-                        borderSide: const BorderSide(
-                            color: Color(0xFF909090), width: 1),
+                        borderSide: BorderSide(
+                            color: Color(0xFF909090).pt, width: 1),
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(6),
@@ -237,11 +238,11 @@ class _UserFeedbackScreenState extends State<UserFeedbackScreen> {
                       hintText:
                           'Describe your problem or suggestion. If reporting a bug, '
                           'include when it happened and any error message you saw.',
-                      hintStyle: const TextStyle(
+                      hintStyle: TextStyle(
                         fontFamily: 'OCRF',
                         fontSize: 14,
                         height: 1.3,
-                        color: Color(0xFF7A7A7A),
+                        color: Color(0xFF7A7A7A).pt,
                       ),
                       errorStyle: const TextStyle(
                         color: Color(0xFFFF452C),
@@ -264,19 +265,19 @@ class _UserFeedbackScreenState extends State<UserFeedbackScreen> {
                       ),
                       child: Center(
                         child: _isLaunching
-                            ? const SizedBox(
+                            ? SizedBox(
                                 height: 22,
                                 width: 22,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2.5,
                                   valueColor: AlwaysStoppedAnimation<Color>(
-                                      Colors.white),
+                                      Colors.white.pt),
                                 ),
                               )
-                            : const Text(
+                            : Text(
                                 'Send feedback',
                                 style: TextStyle(
-                                  color: Colors.white,
+                                  color: Colors.white.pt,
                                   fontFamily: 'OCRF',
                                   fontSize: 17,
                                   fontWeight: FontWeight.w600,
@@ -290,11 +291,11 @@ class _UserFeedbackScreenState extends State<UserFeedbackScreen> {
                     padding:
                         const EdgeInsets.symmetric(vertical: 16, horizontal: 4),
                     child: RichText(
-                      text: const TextSpan(children: [
+                      text: TextSpan(children: [
                         TextSpan(
                           text: 'You can also contact us directly at ',
                           style: TextStyle(
-                            color: Color.fromARGB(255, 56, 56, 56),
+                            color: Color.fromARGB(255, 56, 56, 56).pt,
                             fontSize: 14,
                             fontFamily: 'OCRF',
                             height: 1.4,
@@ -315,7 +316,7 @@ class _UserFeedbackScreenState extends State<UserFeedbackScreen> {
                               ' through your device\'s mail app tapping "Send feedback" above '
                               'opens it for you automatically.',
                           style: TextStyle(
-                            color: Color.fromARGB(255, 56, 56, 56),
+                            color: Color.fromARGB(255, 56, 56, 56).pt,
                             fontSize: 13,
                             fontFamily: 'OCRF',
                             height: 1.4,

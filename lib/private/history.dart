@@ -1,3 +1,4 @@
+import 'package:pesums/pesums_color.dart';
 import 'dart:ui';
 import 'package:get/get.dart';
 import 'package:flutter_svg/svg.dart';
@@ -40,11 +41,11 @@ class PrivateHistoryState extends State<PrivateHistory> {
     SystemChannels.textInput.invokeMethod('TextInput.hide');
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      backgroundColor: const Color(0xFFFFFFFF),
+      backgroundColor: const Color(0xFFFFFFFF).pt,
       appBar: AppBar(
-        backgroundColor: const Color(0xFFFFFFFF),
-        foregroundColor: const Color.fromARGB(0, 255, 255, 255),
-        surfaceTintColor: const Color.fromARGB(0, 255, 255, 255),
+        backgroundColor: const Color(0xFFFFFFFF).pt,
+        foregroundColor: const Color.fromARGB(0, 255, 255, 255).pt,
+        surfaceTintColor: const Color.fromARGB(0, 255, 255, 255).pt,
         flexibleSpace: ClipRect(
           child: BackdropFilter(
             filter: ImageFilter.blur(
@@ -61,7 +62,7 @@ class PrivateHistoryState extends State<PrivateHistory> {
           languageManager.translations['history'] ?? 'History',
           style: TextStyle(
             fontWeight: FontWeight.normal,
-            color: const Color.fromARGB(255, 65, 65, 65),
+            color: const Color.fromARGB(255, 65, 65, 65).pt,
             fontFamily: 'OCRF',
             fontSize: 24,
           ),
@@ -75,7 +76,7 @@ class PrivateHistoryState extends State<PrivateHistory> {
               icon: SvgPicture.asset(
                 'img/3.svg',
                 height: 22,
-                color: const Color(0xFF202020),
+                color: const Color(0xFF202020).pt,
               )),
         ],
       ),
@@ -90,7 +91,7 @@ class PrivateHistoryState extends State<PrivateHistory> {
             SvgPicture.asset(
               'img/website-history-web-svgrepo-com.svg',
               height: 96,
-              color: const Color.fromARGB(255, 87, 87, 87),
+              color: const Color.fromARGB(255, 87, 87, 87).pt,
             ),
             Text(
               textAlign: TextAlign.center,
@@ -98,7 +99,7 @@ class PrivateHistoryState extends State<PrivateHistory> {
                   "Sites you visite aren't saved in Private",
               style: TextStyle(
                 fontWeight: FontWeight.normal,
-                color: const Color.fromARGB(255, 65, 65, 65),
+                color: const Color.fromARGB(255, 65, 65, 65).pt,
                 fontFamily: 'OCRF',
                 fontSize: 22,
               ),
@@ -112,7 +113,7 @@ class PrivateHistoryState extends State<PrivateHistory> {
                   "History of Private browsing not even store anywhere, after close all Private tabs cookies sites data sessions cache, all clear.",
               style: TextStyle(
                 fontWeight: FontWeight.normal,
-                color: const Color.fromARGB(255, 65, 65, 65),
+                color: const Color.fromARGB(255, 65, 65, 65).pt,
                 fontFamily: 'OCRF',
                 fontSize: 13,
               ),

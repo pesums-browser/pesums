@@ -1,3 +1,4 @@
+import 'package:pesums/pesums_color.dart';
 import 'dart:ui' as ui;
 import 'package:get/get.dart';
 import 'package:flutter_svg/svg.dart';
@@ -279,27 +280,27 @@ class _RegionorLanguageSettingsState extends State<RegionorLanguageSettings> {
     // print('Country name: $getCountryName()');
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      backgroundColor: Colors.white,
+      backgroundColor: Colors.white.pt,
       appBar: AppBar(
-        backgroundColor: ui.Color.fromARGB(255, 255, 255, 255),
-        foregroundColor: Color(0xFFFFFFFF),
-        surfaceTintColor: Color(0xFFFFFFFF),
+        backgroundColor: ui.Color.fromARGB(255, 255, 255, 255).pt,
+        foregroundColor: Color(0xFFFFFFFF).pt,
+        surfaceTintColor: Color(0xFFFFFFFF).pt,
         title: Text(
           languageManager.translations['lop'] ?? '',
           style: TextStyle(
-              color: ui.Color.fromARGB(255, 0, 0, 0),
+              color: ui.Color.fromARGB(255, 0, 0, 0).pt,
               fontSize: 21,
               letterSpacing: -1,
               fontFamily: 'OCRF'),
         ),
         actions: [
           CircleAvatar(
-              backgroundColor: ui.Color.fromARGB(255, 255, 255, 255),
+              backgroundColor: ui.Color.fromARGB(255, 255, 255, 255).pt,
               radius: 18,
-              foregroundColor: Colors.white,
+              foregroundColor: Colors.white.pt,
               child: SvgPicture.asset(
                 'img/translate-svgrepo-com.svg',
-                color: ui.Color.fromARGB(255, 0, 0, 0),
+                color: ui.Color.fromARGB(255, 0, 0, 0).pt,
                 height: 27,
               )),
           SizedBox(
@@ -325,12 +326,12 @@ class _RegionorLanguageSettingsState extends State<RegionorLanguageSettings> {
             title: Text(
               languageManager.translations['lop'] ?? '',
               style: TextStyle(
-                  fontSize: 17, color: Color(0xFF252525), fontFamily: 'OCRF'),
+                  fontSize: 17, color: Color(0xFF252525).pt, fontFamily: 'OCRF'),
             ),
             subtitle: Text(
               '(${languageManager.languageCode})',
               style: TextStyle(
-                  fontSize: 13, color: Colors.grey, fontFamily: 'OCRF'),
+                  fontSize: 13, color: Colors.grey.pt, fontFamily: 'OCRF'),
             ),
             onTap: () {
               Navigator.push(
@@ -345,18 +346,18 @@ class _RegionorLanguageSettingsState extends State<RegionorLanguageSettings> {
           ),
           Divider(
             height: 1,
-            color: const Color(0xFFF7F7F7),
+            color: const Color(0xFFF7F7F7).pt,
           ),
           ListTile(
             title: Text(
               languageManager.translations['ur'] ?? '',
               style: TextStyle(
-                  fontSize: 17, color: Color(0xFF252525), fontFamily: 'OCRF'),
+                  fontSize: 17, color: Color(0xFF252525).pt, fontFamily: 'OCRF'),
             ),
             subtitle: Text(
               getCountryName(),
               style: TextStyle(
-                  fontSize: 13, color: Colors.grey, fontFamily: 'OCRF'),
+                  fontSize: 13, color: Colors.grey.pt, fontFamily: 'OCRF'),
             ),
             onTap: () {},
           ),
@@ -373,13 +374,13 @@ class Jctc4 extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      backgroundColor: const Color(0xFFFFFFFF),
+      backgroundColor: const Color(0xFFFFFFFF).pt,
       appBar: AppBar(
         toolbarHeight: 1,
         shadowColor: Colors.transparent,
-        backgroundColor: const ui.Color.fromARGB(255, 255, 255, 255),
-        foregroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
+        backgroundColor: const ui.Color.fromARGB(255, 255, 255, 255).pt,
+        foregroundColor: Colors.white.pt,
+        surfaceTintColor: Colors.white.pt,
         bottomOpacity: 0,
         toolbarOpacity: 0,
       ),

@@ -1,5 +1,6 @@
 // ignore_for_file: file_names, unused_element, use_build_context_synchronously, deprecated_member_use, sized_box_for_whitespace, unrelated_type_equality_checks, non_constant_identifier_names, body_might_complete_normally_catch_error
 
+import 'package:pesums/pesums_color.dart';
 import 'dart:io';
 
 import 'package:android_intent_plus/android_intent.dart';
@@ -148,21 +149,21 @@ class PesumsBrowserDailogs extends GetxController {
       content: Container(
         padding: EdgeInsets.all(2),
         decoration: BoxDecoration(
-            color: Color.fromARGB(255, 222, 222, 222),
+            color: Color.fromARGB(255, 222, 222, 222).pt,
             borderRadius: BorderRadius.circular(33)),
         alignment: Alignment.center,
         child: Text(
           languageManager.translations['copied'] ?? 'Copied',
           style: TextStyle(
               overflow: TextOverflow.ellipsis,
-              color: Color(0xFF131313),
+              color: Color(0xFF131313).pt,
               fontFamily: 'OCRF',
               fontSize: 13),
         ),
       ),
       width: 68,
       behavior: SnackBarBehavior.floating,
-      backgroundColor: Color(0x00FFFFFF),
+      backgroundColor: Color(0x00FFFFFF).pt,
       elevation: 0,
     ));
   }
@@ -242,7 +243,7 @@ class PesumsBrowserDailogs extends GetxController {
 
     showModalBottomSheet(
       context: context,
-      backgroundColor: Colors.white,
+      backgroundColor: Colors.white.pt,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(14)),
       ),
@@ -256,7 +257,7 @@ class PesumsBrowserDailogs extends GetxController {
               width: 36,
               height: 4,
               decoration: BoxDecoration(
-                color: const Color(0xFFDDDDDD),
+                color: const Color(0xFFDDDDDD).pt,
                 borderRadius: BorderRadius.circular(10),
               ),
             ),
@@ -277,7 +278,7 @@ class PesumsBrowserDailogs extends GetxController {
                         errorBuilder: (_, __, ___) => SvgPicture.asset(
                           'img/image-svgrepo-com.svg',
                           height: 18,
-                          color: Color(0xFF888888),
+                          color: Color(0xFF888888).pt,
                         ),
                       ),
                     ),
@@ -285,10 +286,10 @@ class PesumsBrowserDailogs extends GetxController {
                     Expanded(
                       child: Text(
                         truncatedText,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontFamily: 'OCRF',
                           fontSize: 13,
-                          color: Color(0xFF666666),
+                          color: Color(0xFF666666).pt,
                           decoration: TextDecoration.none,
                         ),
                         maxLines: 2,
@@ -306,16 +307,16 @@ class PesumsBrowserDailogs extends GetxController {
                     SvgPicture.asset(
                       'img/unlink-chain-svgrepo-com.svg',
                       height: 18,
-                      color: const Color(0xFF888888),
+                      color: const Color(0xFF888888).pt,
                     ),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
                         truncatedText,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontFamily: 'OCRF',
                           fontSize: 13,
-                          color: Color(0xFF666666),
+                          color: Color(0xFF666666).pt,
                           decoration: TextDecoration.none,
                         ),
                         maxLines: 2,
@@ -326,7 +327,7 @@ class PesumsBrowserDailogs extends GetxController {
                 ),
               ),
 
-            const Divider(height: 16, thickness: 0.5, color: Color(0xFFEEEEEE)),
+            Divider(height: 16, thickness: 0.5, color: Color(0xFFEEEEEE).pt),
 
             // actions
             if (isImage) ...[
@@ -457,14 +458,14 @@ class PesumsBrowserDailogs extends GetxController {
             SvgPicture.asset(
               svgPath,
               height: 24,
-              color: const Color(0xFF2C2C2C),
+              color: const Color(0xFF2C2C2C).pt,
             ),
             const SizedBox(width: 16),
             Text(
               label,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 16,
-                color: Color(0xFF2C2C2C),
+                color: Color(0xFF2C2C2C).pt,
                 fontFamily: 'OCRF',
               ),
             ),
@@ -528,13 +529,14 @@ class PesumsBrowserDailogs extends GetxController {
                           height: 514,
                           decoration: BoxDecoration(
                             border: Border.all(
-                                color: const Color.fromARGB(255, 182, 182, 182),
+                                color:
+                                    const Color.fromARGB(255, 182, 182, 182).pt,
                                 width: 0.6),
-                            color: const Color.fromARGB(255, 255, 255, 255),
+                            color: const Color.fromARGB(255, 255, 255, 255).pt,
                             borderRadius: BorderRadius.circular(8),
-                            boxShadow: const [
+                            boxShadow: [
                               BoxShadow(
-                                color: Color.fromARGB(3, 255, 255, 255),
+                                color: Color.fromARGB(3, 255, 255, 255).sh,
                                 offset: Offset(2, 4),
                                 blurRadius: 2,
                               ),
@@ -576,8 +578,8 @@ class PesumsBrowserDailogs extends GetxController {
                                                   'img/2.svg',
                                                   height: 24,
                                                   color: canGoForward.value
-                                                      ? Colors.black
-                                                      : Colors.grey
+                                                      ? Colors.black.pt
+                                                      : Colors.grey.pt
                                                           .withOpacity(0.4),
                                                 ),
                                               ),
@@ -594,8 +596,8 @@ class PesumsBrowserDailogs extends GetxController {
                                                 : null,
                                             icon: SvgPicture.asset('img/b1.svg',
                                                 color: hasUrl.value
-                                                    ? Colors.black
-                                                    : Colors.grey
+                                                    ? Colors.black.pt
+                                                    : Colors.grey.pt
                                                         .withOpacity(0.4),
                                                 height: 27),
                                           ),
@@ -624,8 +626,8 @@ class PesumsBrowserDailogs extends GetxController {
                                                   'img/4.svg',
                                                   height: 24,
                                                   color: hasUrl.value
-                                                      ? Colors.black
-                                                      : Colors.grey
+                                                      ? Colors.black.pt
+                                                      : Colors.grey.pt
                                                           .withOpacity(0.4),
                                                 ),
                                               ),
@@ -649,8 +651,8 @@ class PesumsBrowserDailogs extends GetxController {
                                                   'img/2.svg',
                                                   height: 24,
                                                   color: canGoBack.value
-                                                      ? Colors.black
-                                                      : Colors.grey
+                                                      ? Colors.black.pt
+                                                      : Colors.grey.pt
                                                           .withOpacity(0.4),
                                                 ),
                                               ),
@@ -692,8 +694,8 @@ class PesumsBrowserDailogs extends GetxController {
                                           icon: SvgPicture.asset(
                                               'img/print-svgrepo-com (3).svg',
                                               color: hasUrl.value
-                                                  ? Colors.black
-                                                  : Colors.grey
+                                                  ? Colors.black.pt
+                                                  : Colors.grey.pt
                                                       .withOpacity(0.4),
                                               height: 27),
                                         ),
@@ -733,7 +735,8 @@ class PesumsBrowserDailogs extends GetxController {
                                           'img/square-plus-svgrepo-com.svg',
                                           height: 28,
                                           color: const Color.fromARGB(
-                                              255, 60, 60, 60)),
+                                                  255, 60, 60, 60)
+                                              .pt),
                                       const SizedBox(width: 14),
                                       Text(
                                         pas.tabs
@@ -743,11 +746,11 @@ class PesumsBrowserDailogs extends GetxController {
                                             : languageManager.translations[
                                                     'newtempage'] ??
                                                 'New temporary page',
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                             overflow: TextOverflow.ellipsis,
                                             fontSize: 18,
                                             fontFamily: 'OCRF',
-                                            color: Color(0xFF1B1B1B)),
+                                            color: Color(0xFF1B1B1B).pt),
                                       ),
                                     ],
                                   ),
@@ -759,13 +762,13 @@ class PesumsBrowserDailogs extends GetxController {
                                 behavior: HitTestBehavior.opaque,
                                 onTap: () {
                                   Navigator.of(ctx).pop();
-                                               Navigator.push(
-      context,
-      PageRouteBuilder(
-        pageBuilder: (_, __, ___) => FileStuff(),
-        transitionDuration: Duration.zero,
-      ),
-    );
+                                  Navigator.push(
+                                    context,
+                                    PageRouteBuilder(
+                                      pageBuilder: (_, __, ___) => FileStuff(),
+                                      transitionDuration: Duration.zero,
+                                    ),
+                                  );
                                 },
                                 child: Padding(
                                   padding:
@@ -775,17 +778,17 @@ class PesumsBrowserDailogs extends GetxController {
                                       SvgPicture.asset(
                                           'img/download-svgrepo-com (4).svg',
                                           height: 24,
-                                          color: Colors.black),
+                                          color: Colors.black.pt),
                                       const SizedBox(width: 15),
                                       Text(
                                         languageManager
                                                 .translations['downloads'] ??
                                             'Downloads',
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                             overflow: TextOverflow.ellipsis,
                                             fontSize: 18,
                                             fontFamily: 'OCRF',
-                                            color: Color(0xFF1B1B1B)),
+                                            color: Color(0xFF1B1B1B).pt),
                                       ),
                                     ],
                                   ),
@@ -804,19 +807,20 @@ class PesumsBrowserDailogs extends GetxController {
                                       const EdgeInsets.fromLTRB(9, 7, 0, 7),
                                   child: Row(
                                     children: [
-                                      SvgPicture.asset('img/gNvuoq01 (1).svg',
-                                          height: 36,
+                                      SvgPicture.asset('img/aths.svg',
+                                          height: 26,
                                           color: const Color.fromARGB(
-                                              255, 48, 48, 48)),
+                                                  255, 58, 58, 58)
+                                              .pt),
                                       const SizedBox(width: 14),
                                       Text(
                                         languageManager.translations['athc'] ??
                                             'Add to homescreen',
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                             overflow: TextOverflow.ellipsis,
                                             fontSize: 18,
                                             fontFamily: 'OCRF',
-                                            color: Color(0xFF1B1B1B)),
+                                            color: Color(0xFF1B1B1B).pt),
                                       ),
                                     ],
                                   ),
@@ -844,17 +848,17 @@ class PesumsBrowserDailogs extends GetxController {
                                       SvgPicture.asset(
                                           'img/history-svgrepo-comc.svg',
                                           height: 33,
-                                          color: const Color(0xFF343434)),
+                                          color: const Color(0xFF343434).pt),
                                       const SizedBox(width: 14),
                                       Text(
                                         languageManager
                                                 .translations['history'] ??
                                             'History',
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                             overflow: TextOverflow.ellipsis,
                                             fontSize: 18,
                                             fontFamily: 'OCRF',
-                                            color: Color(0xFF1B1B1B)),
+                                            color: Color(0xFF1B1B1B).pt),
                                       ),
                                     ],
                                   ),
@@ -887,17 +891,17 @@ class PesumsBrowserDailogs extends GetxController {
                                     children: [
                                       SvgPicture.asset('img/b1.svg',
                                           height: 24,
-                                          color: const Color(0xFF343434)),
+                                          color: const Color(0xFF343434).pt),
                                       const SizedBox(width: 17),
                                       Text(
                                         languageManager
                                                 .translations['bookmarks'] ??
                                             'Bookmarks',
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                             overflow: TextOverflow.ellipsis,
                                             fontSize: 18,
                                             fontFamily: 'OCRF',
-                                            color: Color(0xFF1B1B1B)),
+                                            color: Color(0xFF1B1B1B).pt),
                                       ),
                                     ],
                                   ),
@@ -930,7 +934,7 @@ class PesumsBrowserDailogs extends GetxController {
                                       SvgPicture.asset(
                                         'img/screen-svgrepo-com.svg',
                                         height: 26,
-                                        color: const Color(0xFF343434),
+                                        color: const Color(0xFF343434).pt,
                                       ),
                                       const SizedBox(width: 14),
                                       Expanded(
@@ -938,11 +942,11 @@ class PesumsBrowserDailogs extends GetxController {
                                           languageManager
                                                   .translations['desktop'] ??
                                               'Desktop',
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             overflow: TextOverflow.ellipsis,
                                             fontSize: 18,
                                             fontFamily: 'OCRF',
-                                            color: Color(0xFF1B1B1B),
+                                            color: Color(0xFF1B1B1B).pt,
                                           ),
                                         ),
                                       ),
@@ -958,16 +962,16 @@ class PesumsBrowserDailogs extends GetxController {
                                                     .shrinkWrap,
                                             activeColor:
                                                 const Color(0xFFFF4B1F),
-                                            checkColor: Colors.white,
+                                            checkColor: Colors.white.pt,
                                             fillColor: MaterialStateProperty
                                                 .resolveWith(
                                               (states) => states.contains(
                                                       MaterialState.selected)
                                                   ? const Color(0xFFFF4B1F)
-                                                  : Colors.white,
+                                                  : Colors.white.pt,
                                             ),
-                                            side: const BorderSide(
-                                                color: Color(0xFF888888),
+                                            side: BorderSide(
+                                                color: Color(0xFF888888).pt,
                                                 width: 1.2),
                                             shape: RoundedRectangleBorder(
                                               borderRadius:
@@ -999,10 +1003,7 @@ class PesumsBrowserDailogs extends GetxController {
                                 behavior: HitTestBehavior.opaque,
                                 onTap: () {
                                   Navigator.of(context).pop();
-
-                                  setState(() {
-                                    shieldSettings.findinpage.value = true;
-                                  });
+                                  shieldSettings.findinpage.value = true;
                                 },
                                 child: Padding(
                                   padding:
@@ -1012,16 +1013,16 @@ class PesumsBrowserDailogs extends GetxController {
                                       SvgPicture.asset(
                                           'img/search-svgrepo-com (1).svg',
                                           height: 24,
-                                          color: Colors.black),
+                                          color: Colors.black.pt),
                                       const SizedBox(width: 15),
                                       Text(
                                         languageManager.translations['fip'] ??
                                             'Find in page',
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                             overflow: TextOverflow.ellipsis,
                                             fontSize: 18,
                                             fontFamily: 'OCRF',
-                                            color: Colors.black),
+                                            color: Colors.black.pt),
                                       ),
                                     ],
                                   ),
@@ -1045,15 +1046,15 @@ class PesumsBrowserDailogs extends GetxController {
                                       SvgPicture.asset(
                                           'img/check-list-list-svgrepo-com.svg',
                                           height: 24,
-                                          color: Colors.black),
+                                          color: Colors.black.pt),
                                       const SizedBox(width: 15),
-                                      const Text(
+                                      Text(
                                         'Load local files',
                                         style: TextStyle(
                                             overflow: TextOverflow.ellipsis,
                                             fontSize: 18,
                                             fontFamily: 'OCRF',
-                                            color: Colors.black),
+                                            color: Colors.black.pt),
                                       ),
                                     ],
                                   ),
@@ -1072,15 +1073,15 @@ class PesumsBrowserDailogs extends GetxController {
                                       SvgPicture.asset(
                                           'img/ai-ai-svgrepo-com.svg',
                                           height: 20,
-                                          color: Colors.black),
+                                          color: Colors.black.pt),
                                       const SizedBox(width: 19),
-                                      const Text(
+                                      Text(
                                         'PAS-AI',
                                         style: TextStyle(
                                             overflow: TextOverflow.ellipsis,
                                             fontSize: 18,
                                             fontFamily: 'OCRF',
-                                            color: Colors.black),
+                                            color: Colors.black.pt),
                                       ),
                                     ],
                                   ),
@@ -1093,14 +1094,13 @@ class PesumsBrowserDailogs extends GetxController {
                                 onTap: () {
                                   Navigator.of(context).pop();
                                   shieldSettings.webViewController = controller;
-                   Navigator.push(
-      context,
-      PageRouteBuilder(
-        pageBuilder: (_, __, ___) => SetPagCont(),
-        transitionDuration: Duration.zero,
-      ),
-    );
-                                 
+                                  Navigator.push(
+                                    context,
+                                    PageRouteBuilder(
+                                      pageBuilder: (_, __, ___) => SetPagCont(),
+                                      transitionDuration: Duration.zero,
+                                    ),
+                                  );
                                 },
                                 child: Padding(
                                   padding:
@@ -1110,17 +1110,17 @@ class PesumsBrowserDailogs extends GetxController {
                                       SvgPicture.asset(
                                           'img/settings-svgrepo-com (2).svg',
                                           height: 27,
-                                          color: const Color(0xFF292929)),
+                                          color: const Color(0xFF292929).pt),
                                       const SizedBox(width: 17),
                                       Text(
                                         languageManager
                                                 .translations['settings'] ??
                                             'Settings',
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                             overflow: TextOverflow.ellipsis,
                                             fontSize: 18,
                                             fontFamily: 'OCRF',
-                                            color: Colors.black),
+                                            color: Colors.black.pt),
                                       ),
                                     ],
                                   ),
@@ -1146,17 +1146,17 @@ class PesumsBrowserDailogs extends GetxController {
                                       SvgPicture.asset(
                                           'img/password-svgrepo-com.svg',
                                           height: 22,
-                                          color: const Color(0xFF292929)),
+                                          color: const Color(0xFF292929).pt),
                                       const SizedBox(width: 17),
                                       Text(
                                         languageManager
                                                 .translations['passger'] ??
                                             'Passwords manager',
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                             overflow: TextOverflow.ellipsis,
                                             fontSize: 18,
                                             fontFamily: 'OCRF',
-                                            color: Colors.black),
+                                            color: Colors.black.pt),
                                       ),
                                     ],
                                   ),
@@ -1177,17 +1177,17 @@ class PesumsBrowserDailogs extends GetxController {
                                         child: SvgPicture.asset(
                                             'img/play-svgrepo-com.svg',
                                             height: 30,
-                                            color: const Color(0xFF292929)),
+                                            color: const Color(0xFF292929).pt),
                                       ),
                                       const SizedBox(width: 12),
                                       Text(
                                         languageManager.translations['close'] ??
                                             'Close',
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                             overflow: TextOverflow.ellipsis,
                                             fontSize: 18,
                                             fontFamily: 'OCRF',
-                                            color: Colors.black),
+                                            color: Colors.black.pt),
                                       ),
                                     ],
                                   ),
@@ -1237,12 +1237,13 @@ class PesumsBrowserDailogs extends GetxController {
                             width: double.infinity,
                             padding: const EdgeInsets.fromLTRB(6, 0, 6, 0),
                             decoration: BoxDecoration(
-                              color: Colors.white,
+                              color: Colors.white.pt,
                               borderRadius: BorderRadius.circular(18),
                               boxShadow: [
                                 BoxShadow(
                                   offset: Offset(0, 0),
-                                  color: const Color(0x00FFFFFF).withOpacity(0),
+                                  color:
+                                      const Color(0x00FFFFFF).sh.withOpacity(0),
                                   blurRadius: 0,
                                   spreadRadius: 0,
                                 ),
@@ -1265,7 +1266,7 @@ class PesumsBrowserDailogs extends GetxController {
                                               'Chose search engine',
                                           style: TextStyle(
                                             decoration: TextDecoration.none,
-                                            color: Colors.black,
+                                            color: Colors.black.pt,
                                             fontSize: 18,
                                             fontFamily: 'OCRF',
                                           ),
@@ -1278,7 +1279,8 @@ class PesumsBrowserDailogs extends GetxController {
                                         const EdgeInsets.fromLTRB(0, 0, 0, 0),
                                     child: Divider(
                                       color: const Color.fromARGB(
-                                          255, 246, 246, 246),
+                                              255, 246, 246, 246)
+                                          .pt,
                                       height: 1,
                                     ),
                                   ),
@@ -1312,7 +1314,7 @@ class PesumsBrowserDailogs extends GetxController {
                                       title: Text(
                                         "Google",
                                         style: TextStyle(
-                                          color: Colors.black,
+                                          color: Colors.black.pt,
                                           fontSize: 18,
                                           fontFamily: 'OCRF',
                                         ),
@@ -1324,7 +1326,8 @@ class PesumsBrowserDailogs extends GetxController {
                                         const EdgeInsets.fromLTRB(12, 0, 12, 0),
                                     child: Divider(
                                       color: const Color.fromARGB(
-                                          255, 244, 244, 244),
+                                              255, 244, 244, 244)
+                                          .pt,
                                       height: 1,
                                     ),
                                   ),
@@ -1359,7 +1362,7 @@ class PesumsBrowserDailogs extends GetxController {
                                         "DuckDuckGo",
                                         style: TextStyle(
                                           fontSize: 18,
-                                          color: Colors.black,
+                                          color: Colors.black.pt,
                                           fontFamily: 'OCRF',
                                         ),
                                       ),
@@ -1370,7 +1373,8 @@ class PesumsBrowserDailogs extends GetxController {
                                         const EdgeInsets.fromLTRB(12, 0, 12, 0),
                                     child: Divider(
                                       color: const Color.fromARGB(
-                                          255, 244, 244, 244),
+                                              255, 244, 244, 244)
+                                          .pt,
                                       height: 1,
                                     ),
                                   ),
@@ -1415,7 +1419,7 @@ class PesumsBrowserDailogs extends GetxController {
                                         "Bing",
                                         style: TextStyle(
                                           fontSize: 18,
-                                          color: Colors.black,
+                                          color: Colors.black.pt,
                                           fontFamily: 'OCRF',
                                         ),
                                       ),
@@ -1426,7 +1430,8 @@ class PesumsBrowserDailogs extends GetxController {
                                         const EdgeInsets.fromLTRB(12, 0, 12, 0),
                                     child: Divider(
                                       color: const Color.fromARGB(
-                                          255, 244, 244, 244),
+                                              255, 244, 244, 244)
+                                          .pt,
                                       height: 1,
                                     ),
                                   ),
@@ -1472,7 +1477,7 @@ class PesumsBrowserDailogs extends GetxController {
                                         "Ecosia",
                                         style: TextStyle(
                                           fontSize: 18,
-                                          color: Colors.black,
+                                          color: Colors.black.pt,
                                           fontFamily: 'OCRF',
                                         ),
                                       ),
@@ -1483,7 +1488,8 @@ class PesumsBrowserDailogs extends GetxController {
                                         const EdgeInsets.fromLTRB(12, 0, 12, 0),
                                     child: Divider(
                                       color: const Color.fromARGB(
-                                          255, 244, 244, 244),
+                                              255, 244, 244, 244)
+                                          .pt,
                                       height: 1,
                                     ),
                                   ),
@@ -1529,7 +1535,7 @@ class PesumsBrowserDailogs extends GetxController {
                                         "Startpage",
                                         style: TextStyle(
                                           fontSize: 18,
-                                          color: Colors.black,
+                                          color: Colors.black.pt,
                                           fontFamily: 'OCRF',
                                         ),
                                       ),
@@ -1540,7 +1546,8 @@ class PesumsBrowserDailogs extends GetxController {
                                         const EdgeInsets.fromLTRB(12, 0, 12, 0),
                                     child: Divider(
                                       color: const Color.fromARGB(
-                                          255, 244, 244, 244),
+                                              255, 244, 244, 244)
+                                          .pt,
                                       height: 1,
                                     ),
                                   ),
@@ -1585,7 +1592,7 @@ class PesumsBrowserDailogs extends GetxController {
                                         "Qwant",
                                         style: TextStyle(
                                           fontSize: 18,
-                                          color: Colors.black,
+                                          color: Colors.black.pt,
                                           fontFamily: 'OCRF',
                                         ),
                                       ),
@@ -1596,7 +1603,8 @@ class PesumsBrowserDailogs extends GetxController {
                                         const EdgeInsets.fromLTRB(12, 0, 12, 0),
                                     child: Divider(
                                       color: const Color.fromARGB(
-                                          255, 244, 244, 244),
+                                              255, 244, 244, 244)
+                                          .pt,
                                       height: 1,
                                     ),
                                   ),
@@ -1642,7 +1650,7 @@ class PesumsBrowserDailogs extends GetxController {
                                         "Brave search",
                                         style: TextStyle(
                                           fontSize: 18,
-                                          color: Colors.black,
+                                          color: Colors.black.pt,
                                           fontFamily: 'OCRF',
                                         ),
                                       ),
@@ -1653,7 +1661,8 @@ class PesumsBrowserDailogs extends GetxController {
                                         const EdgeInsets.fromLTRB(12, 0, 12, 0),
                                     child: Divider(
                                       color: const Color.fromARGB(
-                                          255, 244, 244, 244),
+                                              255, 244, 244, 244)
+                                          .pt,
                                       height: 1,
                                     ),
                                   ),
@@ -1698,7 +1707,7 @@ class PesumsBrowserDailogs extends GetxController {
                                         "Mojeek",
                                         style: TextStyle(
                                           fontSize: 18,
-                                          color: Colors.black,
+                                          color: Colors.black.pt,
                                           fontFamily: 'OCRF',
                                         ),
                                       ),
@@ -1751,14 +1760,14 @@ class PesumsBrowserDailogs extends GetxController {
                     width: 207,
                     decoration: BoxDecoration(
                       border: Border.all(
-                        color: const Color.fromARGB(255, 113, 113, 113),
+                        color: const Color.fromARGB(255, 113, 113, 113).pt,
                         width: 0.2,
                       ),
-                      color: const Color.fromARGB(255, 255, 255, 255),
+                      color: const Color.fromARGB(255, 255, 255, 255).pt,
                       borderRadius: BorderRadius.circular(8),
-                      boxShadow: const [
+                      boxShadow: [
                         BoxShadow(
-                          color: Color.fromARGB(90, 234, 234, 234),
+                          color: Color.fromARGB(90, 234, 234, 234).sh,
                           offset: Offset(4, 6),
                           blurRadius: 0,
                         ),
@@ -1769,10 +1778,10 @@ class PesumsBrowserDailogs extends GetxController {
                       padding: const EdgeInsets.fromLTRB(0, 6, 0, 6),
                       shrinkWrap: true,
                       itemCount: aiList.length,
-                      separatorBuilder: (_, __) => const Divider(
+                      separatorBuilder: (_, __) => Divider(
                         height: 1,
                         thickness: 0.2,
-                        color: Color.fromARGB(255, 200, 200, 200),
+                        color: Color.fromARGB(255, 200, 200, 200).pt,
                         indent: 16,
                         endIndent: 16,
                       ),
@@ -1789,9 +1798,9 @@ class PesumsBrowserDailogs extends GetxController {
                                 horizontal: 18, vertical: 11),
                             child: Text(
                               ai['name']!,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 18,
-                                color: Colors.black,
+                                color: Colors.black.pt,
                                 fontFamily: 'OCRF',
                               ),
                             ),
@@ -1841,16 +1850,16 @@ class PesumsBrowserDailogs extends GetxController {
     await showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: Colors.white,
+        backgroundColor: Colors.white.pt,
         shadowColor: Colors.transparent,
-        surfaceTintColor: Colors.white,
+        surfaceTintColor: Colors.white.pt,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(6.0),
         ),
         title: Text('Change title if you went (optional)',
             style: TextStyle(
               decoration: TextDecoration.none,
-              color: Colors.black,
+              color: Colors.black.pt,
               fontFamily: 'OCRF',
               fontSize: 18,
               fontWeight: FontWeight.w600,
@@ -1859,8 +1868,8 @@ class PesumsBrowserDailogs extends GetxController {
           children: [
             if (faviconBytes != null)
               CircleAvatar(
-                backgroundColor: const Color.fromARGB(255, 255, 255, 255),
-                foregroundColor: Colors.white,
+                backgroundColor: const Color.fromARGB(255, 255, 255, 255).pt,
+                foregroundColor: Colors.white.pt,
                 radius: 12,
                 child: Container(
                   width: 24,
@@ -1877,7 +1886,7 @@ class PesumsBrowserDailogs extends GetxController {
                   controller: controller,
                   style: TextStyle(
                     decoration: TextDecoration.none,
-                    color: Colors.black,
+                    color: Colors.black.pt,
                     fontFamily: 'OCRF',
                     fontSize: 18,
                     fontWeight: FontWeight.w600,
@@ -1887,7 +1896,7 @@ class PesumsBrowserDailogs extends GetxController {
                   decoration: InputDecoration(
                     contentPadding: EdgeInsets.fromLTRB(0, 0, 0, 0),
                     filled: true,
-                    fillColor: Color(0xFFFFFFFF),
+                    fillColor: Color(0xFFFFFFFF).pt,
                     enabledBorder: UnderlineInputBorder(
                         borderRadius: BorderRadius.circular(0),
                         borderSide: const BorderSide(
@@ -1906,7 +1915,7 @@ class PesumsBrowserDailogs extends GetxController {
                       decoration: TextDecoration.none,
                       letterSpacing: -1,
                       fontSize: 18,
-                      color: const Color.fromARGB(255, 109, 109, 109),
+                      color: const Color.fromARGB(255, 109, 109, 109).pt,
                       fontWeight: FontWeight.w600,
                     ),
                   )),
@@ -1919,7 +1928,7 @@ class PesumsBrowserDailogs extends GetxController {
               child: Text("Cancel",
                   style: TextStyle(
                     decoration: TextDecoration.none,
-                    color: Colors.black,
+                    color: Colors.black.pt,
                     fontFamily: 'OCRF',
                     fontSize: 18,
                     fontWeight: FontWeight.w600,
@@ -1937,7 +1946,7 @@ class PesumsBrowserDailogs extends GetxController {
             child: Text("Create",
                 style: TextStyle(
                   decoration: TextDecoration.none,
-                  color: Colors.black,
+                  color: Colors.black.pt,
                   fontFamily: 'OCRF',
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
@@ -1984,16 +1993,16 @@ class PesumsBrowserDailogs extends GetxController {
     await showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: Colors.white,
+        backgroundColor: Colors.white.pt,
         shadowColor: Colors.transparent,
-        surfaceTintColor: Colors.white,
+        surfaceTintColor: Colors.white.pt,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(6.0),
         ),
         title: Text('Change title if you went (optional)',
             style: TextStyle(
               decoration: TextDecoration.none,
-              color: Colors.black,
+              color: Colors.black.pt,
               fontFamily: 'OCRF',
               fontSize: 18,
               fontWeight: FontWeight.w600,
@@ -2002,8 +2011,8 @@ class PesumsBrowserDailogs extends GetxController {
           children: [
             if (faviconBytes != null)
               CircleAvatar(
-                backgroundColor: const Color.fromARGB(255, 255, 255, 255),
-                foregroundColor: Colors.white,
+                backgroundColor: const Color.fromARGB(255, 255, 255, 255).pt,
+                foregroundColor: Colors.white.pt,
                 radius: 12,
                 child: Container(
                   width: 24,
@@ -2020,7 +2029,7 @@ class PesumsBrowserDailogs extends GetxController {
                   controller: shieldSettings.shortcutTitle,
                   style: TextStyle(
                     decoration: TextDecoration.none,
-                    color: Colors.black,
+                    color: Colors.black.pt,
                     fontFamily: 'OCRF',
                     fontSize: 18,
                     fontWeight: FontWeight.w600,
@@ -2030,7 +2039,7 @@ class PesumsBrowserDailogs extends GetxController {
                   decoration: InputDecoration(
                     contentPadding: EdgeInsets.fromLTRB(0, 0, 0, 0),
                     filled: true,
-                    fillColor: Color(0xFFFFFFFF),
+                    fillColor: Color(0xFFFFFFFF).pt,
                     enabledBorder: UnderlineInputBorder(
                         borderRadius: BorderRadius.circular(0),
                         borderSide: const BorderSide(
@@ -2049,7 +2058,7 @@ class PesumsBrowserDailogs extends GetxController {
                       decoration: TextDecoration.none,
                       letterSpacing: -1,
                       fontSize: 18,
-                      color: const Color.fromARGB(255, 109, 109, 109),
+                      color: const Color.fromARGB(255, 109, 109, 109).pt,
                       fontWeight: FontWeight.w600,
                     ),
                   )),
@@ -2062,7 +2071,7 @@ class PesumsBrowserDailogs extends GetxController {
               child: Text("Cancel",
                   style: TextStyle(
                     decoration: TextDecoration.none,
-                    color: Colors.black,
+                    color: Colors.black.pt,
                     fontFamily: 'OCRF',
                     fontSize: 18,
                     fontWeight: FontWeight.w600,
@@ -2082,7 +2091,7 @@ class PesumsBrowserDailogs extends GetxController {
             child: Text("Create",
                 style: TextStyle(
                   decoration: TextDecoration.none,
-                  color: Colors.black,
+                  color: Colors.black.pt,
                   fontFamily: 'OCRF',
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
@@ -2111,7 +2120,7 @@ class PesumsBrowserDailogs extends GetxController {
                   textAlign: TextAlign.left,
                   style: TextStyle(
                     decoration: TextDecoration.none,
-                    color: const Color.fromARGB(249, 255, 255, 255),
+                    color: const Color.fromARGB(249, 255, 255, 255).pt,
                     fontWeight: FontWeight.normal,
                     fontSize: 22,
                     letterSpacing: -4,
@@ -2129,7 +2138,7 @@ class PesumsBrowserDailogs extends GetxController {
               color: const Color.fromARGB(255, 60, 177, 255),
               fontWeight: FontWeight.normal,
               fontSize: 14,
-              backgroundColor: Colors.white,
+              backgroundColor: Colors.white.pt,
               letterSpacing: 0,
               wordSpacing: 4,
               fontFamily: 'BBQ',
@@ -2140,7 +2149,7 @@ class PesumsBrowserDailogs extends GetxController {
                 'Make sure you are visiting trusted domain. This website has been blocked for your security. It is flagged as unsafe and may contain malware, phishing, or harmful content.',
             style: TextStyle(
               decoration: TextDecoration.none,
-              color: const Color.fromARGB(255, 255, 255, 255),
+              color: const Color.fromARGB(255, 255, 255, 255).pt,
               fontWeight: FontWeight.normal,
               fontSize: 19,
               // letterSpacing: -4,
@@ -2152,7 +2161,7 @@ class PesumsBrowserDailogs extends GetxController {
             languageManager.translations['recomend'] ?? 'Recommendation:',
             style: TextStyle(
               decoration: TextDecoration.none,
-              color: const Color.fromARGB(255, 255, 255, 255),
+              color: const Color.fromARGB(255, 255, 255, 255).pt,
               fontWeight: FontWeight.normal,
               fontSize: 22,
               letterSpacing: -4,
@@ -2165,7 +2174,7 @@ class PesumsBrowserDailogs extends GetxController {
                 'Do not visit; ignore and block it. Report the URL to your bank and local cyber-crime/consumer authorities, immediately change passwords, enable MFA on exposed accounts, and monitor (or freeze) your bank/credit activity. If you already submitted information on that website, treat it as a phishing incident and take urgent financial and social-security precautions.',
             style: TextStyle(
               decoration: TextDecoration.none,
-              color: const Color.fromARGB(255, 255, 255, 255),
+              color: const Color.fromARGB(255, 255, 255, 255).pt,
               fontWeight: FontWeight.normal,
               fontSize: 19,
               // letterSpacing: -4,
@@ -2178,7 +2187,7 @@ class PesumsBrowserDailogs extends GetxController {
                 'Warning: Proceeding is Unsafe:',
             style: TextStyle(
               decoration: TextDecoration.none,
-              color: const Color.fromARGB(255, 255, 255, 255),
+              color: const Color.fromARGB(255, 255, 255, 255).pt,
               fontWeight: FontWeight.normal,
               fontSize: 22,
               letterSpacing: -4,
@@ -2191,7 +2200,7 @@ class PesumsBrowserDailogs extends GetxController {
                 'This site is flagged as dangerous. Visiting it may expose you to scams, malware, or identity theft. If you still want to view it only to see what it looks like, you may continue at your own risk.',
             style: TextStyle(
               decoration: TextDecoration.none,
-              color: const Color.fromARGB(255, 255, 255, 255),
+              color: const Color.fromARGB(255, 255, 255, 255).pt,
               fontWeight: FontWeight.normal,
               fontSize: 19,
               // letterSpacing: -4,
@@ -2206,7 +2215,7 @@ class PesumsBrowserDailogs extends GetxController {
               color: const Color.fromARGB(255, 60, 177, 255),
               fontWeight: FontWeight.normal,
               fontSize: 14,
-              backgroundColor: Colors.white,
+              backgroundColor: Colors.white.pt,
               letterSpacing: 0,
               wordSpacing: 4,
               fontFamily: 'BBQ',
@@ -2229,7 +2238,7 @@ class PesumsBrowserDailogs extends GetxController {
                   '[ Continue Anyway ]',
               style: TextStyle(
                 decoration: TextDecoration.none,
-                color: const Color.fromARGB(255, 255, 255, 255),
+                color: const Color.fromARGB(255, 255, 255, 255).pt,
                 fontWeight: FontWeight.normal,
                 fontSize: 19,
                 // letterSpacing: -4,

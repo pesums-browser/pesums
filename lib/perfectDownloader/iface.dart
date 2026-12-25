@@ -1,5 +1,6 @@
 // ignore_for_file: must_be_immutable, prefer_typing_uninitialized_variables, unnecessary_string_interpolations, sized_box_for_whitespace, deprecated_member_use, unnecessary_brace_in_string_interps, avoid_print, use_build_context_synchronously, curly_braces_in_flow_control_structures, strict_top_level_inference
 
+import 'package:pesums/pesums_color.dart';
 import 'dart:io';
 import 'dart:ui';
 import 'package:flutter/services.dart';
@@ -87,9 +88,9 @@ class FileStuff extends StatelessWidget {
   const FileStuff({super.key});
 
   @override
-  Widget build(BuildContext context) => const Scaffold(
+  Widget build(BuildContext context) => Scaffold(
         resizeToAvoidBottomInset: true,
-        backgroundColor: Color(0xFFFFFFFF),
+        backgroundColor: Color(0xFFFFFFFF).pt,
         body: Ifaceloader(),
       );
 }
@@ -191,7 +192,7 @@ class _IfaceloaderState extends State<Ifaceloader> {
 
           return Scaffold(
             resizeToAvoidBottomInset: true,
-            backgroundColor: const Color.fromARGB(255, 255, 255, 255),
+            backgroundColor: const Color.fromARGB(255, 255, 255, 255).pt,
             appBar: _buildAppBar(filtered),
             body: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -201,7 +202,7 @@ class _IfaceloaderState extends State<Ifaceloader> {
                   child: Text('Storage ${_formatBytes(freeSpace)} available',
                       style: TextStyle(
                         decoration: TextDecoration.none,
-                        color: const Color(0xFF464646),
+                        color: const Color(0xFF464646).pt,
                         fontFamily: 'BBQ',
                         letterSpacing: -2,
                         wordSpacing: 4,
@@ -222,17 +223,17 @@ class _IfaceloaderState extends State<Ifaceloader> {
   // ── AppBar ─────────────────────────────────────────────────────────────────
   PreferredSizeWidget _buildAppBar(List<DownloadingModel> filtered) {
     return AppBar(
-      backgroundColor: const Color(0xEFFFFFFF),
-      foregroundColor: const Color(0xEFFFFFFF),
-      surfaceTintColor: const Color(0xEFFFFFFF),
+      backgroundColor: const Color(0xEFFFFFFF).pt,
+      foregroundColor: const Color(0xEFFFFFFF).pt,
+      surfaceTintColor: const Color(0xEFFFFFFF).pt,
       centerTitle: false,
       flexibleSpace: ClipRect(
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 46, sigmaY: 64),
           child: Container(
             color: pestabs.isEmpty
-                ? const Color.fromARGB(87, 252, 252, 252)
-                : const Color.fromARGB(234, 255, 255, 255),
+                ? const Color.fromARGB(87, 252, 252, 252).pt
+                : const Color.fromARGB(234, 255, 255, 255).pt,
           ),
         ),
       ),
@@ -242,7 +243,7 @@ class _IfaceloaderState extends State<Ifaceloader> {
           overflow: TextOverflow.ellipsis,
           fontSize: 21,
           fontFamily: 'OCRF',
-          color: Color(0xFF252525),
+          color: Color(0xFF252525).pt,
           fontWeight: FontWeight.w600,
         ),
       ),
@@ -253,16 +254,16 @@ class _IfaceloaderState extends State<Ifaceloader> {
         icon: SvgPicture.asset(
           'img/arrow-back-basic-svgrepo-com.svg',
           height: 33,
-          color: Colors.black,
+          color: Colors.black.pt,
         ),
       ),
       actions: [
         IconButton(
-          color: const Color.fromARGB(46, 229, 229, 229),
+          color: const Color.fromARGB(46, 229, 229, 229).pt,
           icon: SvgPicture.asset(
             'img/menu-vertical-svgrepo-com.svg',
             height: 24,
-            color: const Color(0xFF2C2C2C),
+            color: const Color(0xFF2C2C2C).pt,
           ),
           onPressed: () => _showMenu(context as BuildContext),
         ),
@@ -335,16 +336,16 @@ class _IfaceloaderState extends State<Ifaceloader> {
               child: SvgPicture.asset(
                 'img/folder-download-svgrepo-com.svg',
                 height: 44,
-                color: const Color.fromARGB(255, 192, 192, 192),
+                color: const Color.fromARGB(255, 192, 192, 192).pt,
               ),
             ),
-            const Padding(
+            Padding(
               padding: EdgeInsets.all(8.0),
               child: Text(
                 'Files you download appear here',
                 style: TextStyle(
                   fontSize: 18,
-                  color: Color.fromARGB(255, 36, 36, 36),
+                  color: Color.fromARGB(255, 36, 36, 36).pt,
                   fontFamily: 'OCRF',
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -378,11 +379,11 @@ class _IfaceloaderState extends State<Ifaceloader> {
                 padding: const EdgeInsets.fromLTRB(14, 14, 0, 4),
                 child: Text(
                   currentHeader,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     fontFamily: 'OCRF',
                     fontWeight: FontWeight.w600,
-                    color: Color.fromARGB(255, 1, 1, 1),
+                    color: Color.fromARGB(255, 1, 1, 1).pt,
                   ),
                 ),
               ),
@@ -416,13 +417,13 @@ class _IfaceloaderState extends State<Ifaceloader> {
           height: 27,
           decoration: BoxDecoration(
             color: active
-                ? const Color.fromARGB(255, 101, 101, 101)
-                : const Color.fromARGB(255, 247, 247, 247),
+                ? const Color.fromARGB(255, 101, 101, 101).pt
+                : const Color.fromARGB(255, 247, 247, 247).pt,
             boxShadow: [
               BoxShadow(
                 color: active
-                    ? Color.fromARGB(248, 245, 245, 245)
-                    : Color.fromARGB(255, 243, 243, 243),
+                    ? Color.fromARGB(248, 245, 245, 245).sh
+                    : Color.fromARGB(255, 243, 243, 243).sh,
                 blurRadius: 4,
               )
             ],
@@ -430,8 +431,8 @@ class _IfaceloaderState extends State<Ifaceloader> {
             border: Border.all(
               width: 0.6,
               color: active
-                  ? const Color.fromARGB(255, 225, 235, 255)
-                  : Colors.grey,
+                  ? const Color.fromARGB(255, 225, 235, 255).pt
+                  : Colors.grey.pt,
             ),
           ),
           child: Center(
@@ -442,7 +443,7 @@ class _IfaceloaderState extends State<Ifaceloader> {
                 // letterSpacing: active ? -3 : 0,
                 fontFamily: 'OCRF',
                 fontWeight: FontWeight.w600,
-                color: active ? Colors.white : Colors.black,
+                color: active ? Colors.white.pt : Colors.black.pt,
                 overflow: TextOverflow.ellipsis,
               ),
             ),
@@ -473,14 +474,14 @@ class _IfaceloaderState extends State<Ifaceloader> {
                 height: 167,
                 decoration: BoxDecoration(
                   border: Border.all(
-                    color: const Color.fromARGB(255, 113, 113, 113),
+                    color: const Color.fromARGB(255, 113, 113, 113).pt,
                     width: 0.2,
                   ),
-                  color: Colors.white,
+                  color: Colors.white.pt,
                   borderRadius: BorderRadius.circular(8),
-                  boxShadow: const [
+                  boxShadow: [
                     BoxShadow(
-                      color: Color.fromARGB(90, 234, 234, 234),
+                      color: Color.fromARGB(90, 234, 234, 234).sh,
                       offset: Offset(4, 6),
                     )
                   ],
@@ -496,7 +497,7 @@ class _IfaceloaderState extends State<Ifaceloader> {
                             context: context,
                             builder: (BuildContext dialogContext) {
                               return Dialog(
-                                backgroundColor: Colors.white,
+                                backgroundColor: Colors.white.pt,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(6),
                                 ),
@@ -507,25 +508,25 @@ class _IfaceloaderState extends State<Ifaceloader> {
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      const Text(
+                                      Text(
                                         'Clear all downloads?',
                                         style: TextStyle(
                                           fontFamily: 'BBQ',
                                           fontSize: 18,
                                           letterSpacing: -4,
                                           wordSpacing: 4,
-                                          color: Colors.black,
+                                          color: Colors.black.pt,
                                         ),
                                       ),
                                       const SizedBox(height: 24),
-                                      const Text(
+                                      Text(
                                         'This only removes the download entries, your files stay on your device.',
                                         style: TextStyle(
                                           fontFamily: 'OCRF',
                                           fontSize: 16,
                                           letterSpacing: 1,
                                           wordSpacing: 1,
-                                          color: Colors.black,
+                                          color: Colors.black.pt,
                                         ),
                                       ),
                                       const SizedBox(height: 24),
@@ -537,12 +538,12 @@ class _IfaceloaderState extends State<Ifaceloader> {
                                             onPressed: () =>
                                                 Navigator.of(dialogContext)
                                                     .pop(false),
-                                            child: const Text(
+                                            child: Text(
                                               'No',
                                               style: TextStyle(
                                                 fontFamily: 'BBQ',
                                                 letterSpacing: -2,
-                                                color: Colors.black,
+                                                color: Colors.black.pt,
                                               ),
                                             ),
                                           ),
@@ -579,14 +580,14 @@ class _IfaceloaderState extends State<Ifaceloader> {
                         leading: SvgPicture.asset(
                           'img/delete-svgrepo-com.svg',
                           height: 24,
-                          color: const Color.fromARGB(255, 41, 41, 41),
+                          color: const Color.fromARGB(255, 41, 41, 41).pt,
                         ),
-                        title: const Text(
+                        title: Text(
                           'Clear All',
                           style: TextStyle(
                             fontSize: 17,
                             fontFamily: 'OCRF',
-                            color: Color.fromARGB(255, 30, 30, 30),
+                            color: Color.fromARGB(255, 30, 30, 30).pt,
                           ),
                         ),
                       ),
@@ -604,14 +605,14 @@ class _IfaceloaderState extends State<Ifaceloader> {
                       leading: SvgPicture.asset(
                         'img/settings-svgrepo-com (2).svg',
                         height: 29,
-                        color: const Color(0xFF343434),
+                        color: const Color(0xFF343434).pt,
                       ),
                       title: Text(
                         languageManager.translations['settings'] ?? 'Settings',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 17,
                           fontFamily: 'OCRF',
-                          color: Color(0xFF1B1B1B),
+                          color: Color(0xFF1B1B1B).pt,
                         ),
                       ),
                     ),
@@ -622,15 +623,15 @@ class _IfaceloaderState extends State<Ifaceloader> {
                         child: SvgPicture.asset(
                           'img/play-svgrepo-com.svg',
                           height: 30,
-                          color: const Color(0xFF292929),
+                          color: const Color(0xFF292929).pt,
                         ),
                       ),
                       title: Text(
                         languageManager.translations['close'] ?? 'Close',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 17,
                           fontFamily: 'OCRF',
-                          color: Colors.black,
+                          color: Colors.black.pt,
                         ),
                       ),
                     ),
@@ -646,15 +647,15 @@ class _IfaceloaderState extends State<Ifaceloader> {
                           child: SvgPicture.asset(
                             'img/play-svgrepo-com.svg',
                             height: 30,
-                            color: const Color(0xFF292929),
+                            color: const Color(0xFF292929).pt,
                           ),
                         ),
-                        title: const Text(
+                        title: Text(
                           'Exit',
                           style: TextStyle(
                             fontSize: 17,
                             fontFamily: 'OCRF',
-                            color: Color.fromARGB(255, 30, 30, 30),
+                            color: Color.fromARGB(255, 30, 30, 30).pt,
                           ),
                         ),
                       ),
@@ -839,14 +840,14 @@ class _DownloadItem extends StatelessWidget {
     if (path == null) {
       debugPrint('[UI] File not found anywhere: ${model.fileName}');
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
             backgroundColor: Color.fromARGB(255, 255, 201, 37),
             content: Text(
               'File not found',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 17,
                 fontFamily: 'OCRF',
-                color: Color.fromARGB(255, 255, 255, 255),
+                color: Color.fromARGB(255, 255, 255, 255).pt,
                 overflow: TextOverflow.clip,
               ),
             )),
@@ -898,10 +899,10 @@ class _DownloadItem extends StatelessWidget {
                 backgroundColor: Colors.amber,
                 content: Text(
                   'Cannot open file: ${result.message}',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 17,
                     fontFamily: 'OCRF',
-                    color: Color.fromARGB(255, 30, 30, 30),
+                    color: Color.fromARGB(255, 30, 30, 30).pt,
                     overflow: TextOverflow.ellipsis,
                   ),
                 )),
@@ -916,10 +917,10 @@ class _DownloadItem extends StatelessWidget {
               backgroundColor: Colors.amber,
               content: Text(
                 'Error opening file: $e',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 17,
                   fontFamily: 'OCRF',
-                  color: Color.fromARGB(255, 30, 30, 30),
+                  color: Color.fromARGB(255, 30, 30, 30).pt,
                   overflow: TextOverflow.ellipsis,
                 ),
               )),
@@ -1044,10 +1045,10 @@ class _DownloadItem extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(0, 4, 0, 4),
           child: Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 17,
               fontFamily: 'OCRF',
-              color: Color.fromARGB(255, 30, 30, 30),
+              color: Color.fromARGB(255, 30, 30, 30).pt,
               overflow: TextOverflow.ellipsis,
             ),
           ),
@@ -1057,17 +1058,17 @@ class _DownloadItem extends StatelessWidget {
   PopupMenuButton<void> _popupBtn(BuildContext context, DownloadingModel model,
           {required bool white}) =>
       PopupMenuButton<void>(
-        color: Colors.white,
+        color: Colors.white.pt,
         iconSize: 25,
         tooltip: '',
         icon: SvgPicture.asset(
-            color: white ? Colors.white : Colors.black,
+            color: white ? Colors.white.pt : Colors.black.pt,
             'img/menu-vertical-svgrepo-com.svg',
             height: 24),
-        surfaceTintColor: Colors.white,
+        surfaceTintColor: Colors.white.pt,
         elevation: 4,
-        shadowColor: const Color.fromARGB(102, 145, 145, 145),
-        iconColor: const Color.fromARGB(255, 230, 230, 230),
+        shadowColor: const Color.fromARGB(102, 145, 145, 145).sh,
+        iconColor: const Color.fromARGB(255, 230, 230, 230).pt,
         offset: const Offset(-46, -11),
         itemBuilder: (ctx) => [
           PopupMenuItem<void>(child: _menuContent(ctx, model)),
@@ -1082,15 +1083,15 @@ class _DownloadItem extends StatelessWidget {
     if (model.progress >= 1.0) {
       if (forVideo) {
         return CircleAvatar(
-          backgroundColor: Colors.white,
+          backgroundColor: Colors.white.pt,
           child: IconButton(
-            color: const Color(0xFFDEDEDE),
+            color: const Color(0xFFDEDEDE).pt,
             onPressed: () {
               _openFile(context, model);
             },
             icon: SvgPicture.asset(
               'img/play-svgrepo-com (copy).svg',
-              color: const Color.fromARGB(255, 162, 162, 162),
+              color: const Color.fromARGB(255, 162, 162, 162).pt,
               height: 27,
             ),
           ),
@@ -1101,19 +1102,19 @@ class _DownloadItem extends StatelessWidget {
 
     if (forVideo) {
       return CircleAvatar(
-        backgroundColor: Colors.white,
+        backgroundColor: Colors.white.pt,
         child: Stack(children: [
           CircularProgressIndicator(
             value: progress,
             color: const Color.fromARGB(255, 255, 101, 41),
-            backgroundColor: Colors.white,
+            backgroundColor: Colors.white.pt,
             strokeWidth: 2.1,
           ),
           Padding(
             padding: const EdgeInsets.all(3),
             child: SvgPicture.asset(
               'img/file-svgrepo-com.svg',
-              color: Colors.black,
+              color: Colors.black.pt,
             ),
           ),
         ]),
@@ -1129,7 +1130,7 @@ class _DownloadItem extends StatelessWidget {
           CircularProgressIndicator(
             value: progress,
             color: const Color.fromRGBO(255, 73, 18, 1),
-            backgroundColor: const Color.fromARGB(255, 229, 229, 229),
+            backgroundColor: const Color.fromARGB(255, 229, 229, 229).pt,
             strokeWidth: 2.1,
           ),
           Container(
@@ -1174,7 +1175,7 @@ class _DownloadItem extends StatelessWidget {
         },
         child: Container(
           decoration: BoxDecoration(
-              color: const Color.fromARGB(255, 255, 255, 255),
+              color: const Color.fromARGB(255, 255, 255, 255).pt,
               // boxShadow: [
               //   BoxShadow(
               //     color: const Color.fromARGB(255, 234, 234, 234),
@@ -1184,7 +1185,7 @@ class _DownloadItem extends StatelessWidget {
               //   ),
               // ],
               border: Border.all(
-                  width: 1, color: const Color.fromARGB(255, 247, 247, 247)),
+                  width: 1, color: const Color.fromARGB(255, 247, 247, 247).pt),
               borderRadius: BorderRadius.vertical(
                 bottom: Radius.circular(4),
                 top: Radius.circular(6),
@@ -1217,7 +1218,7 @@ class _DownloadItem extends StatelessWidget {
                     Positioned.fill(
                       // ← fixed: Positioned.fill is now direct Stack child
                       child: Container(
-                        color: Colors.black38,
+                        color: Colors.black38.pt,
                         child: Center(
                             child: _progressIndicator(context,
                                 model)), // ← Center now wraps content correctly
@@ -1246,10 +1247,10 @@ class _DownloadItem extends StatelessWidget {
                           children: [
                             Text(
                               model.fileName,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 16,
                                 fontFamily: 'OCRF',
-                                color: Color.fromARGB(255, 255, 255, 255),
+                                color: Color.fromARGB(255, 255, 255, 255).pt,
                                 letterSpacing: -0.4,
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -1257,10 +1258,10 @@ class _DownloadItem extends StatelessWidget {
                             const SizedBox(height: 2),
                             Text(
                               "${_subtitle(model)}${_hostSuffix(model.url)}",
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 14,
                                 fontFamily: 'OCRF',
-                                color: Color.fromARGB(255, 255, 255, 255),
+                                color: Color.fromARGB(255, 255, 255, 255).pt,
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
@@ -1281,9 +1282,9 @@ class _DownloadItem extends StatelessWidget {
 
   Widget _imagePlaceholder() {
     return Container(
-      color: const Color.fromARGB(255, 240, 240, 240),
-      child: const Center(
-        child: Icon(Icons.broken_image, size: 40, color: Color(0xFFAAAAAA)),
+      color: const Color.fromARGB(255, 240, 240, 240).pt,
+      child: Center(
+        child: Icon(Icons.broken_image, size: 40, color: Color(0xFFAAAAAA).pt),
       ),
     );
   }
@@ -1294,10 +1295,10 @@ class _DownloadItem extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(9, 10, 9, 10),
       child: Container(
         decoration: BoxDecoration(
-          border: Border.all(color: const Color.fromARGB(255, 232, 232, 232)),
-          color: const Color.fromARGB(88, 81, 81, 81),
-          boxShadow: const [
-            BoxShadow(color: Color.fromARGB(24, 71, 71, 71), blurRadius: 2),
+          border: Border.all(color: const Color.fromARGB(255, 232, 232, 232).pt),
+          color: const Color.fromARGB(88, 81, 81, 81).pt,
+          boxShadow: [
+            BoxShadow(color: Color.fromARGB(24, 71, 71, 71).sh, blurRadius: 2),
           ],
           borderRadius: BorderRadius.circular(9),
         ),
@@ -1311,13 +1312,13 @@ class _DownloadItem extends StatelessWidget {
           const SizedBox(height: 46),
           Container(
             height: 64,
-            decoration: const BoxDecoration(
-              color: Color.fromARGB(231, 240, 240, 240),
+            decoration: BoxDecoration(
+              color: Color.fromARGB(231, 240, 240, 240).pt,
               border: Border(
-                top: BorderSide(color: Color.fromARGB(255, 232, 232, 232)),
-                left: BorderSide(color: Color.fromARGB(255, 232, 232, 232)),
-                right: BorderSide(color: Color.fromARGB(255, 232, 232, 232)),
-                bottom: BorderSide(color: Color.fromARGB(255, 232, 232, 232)),
+                top: BorderSide(color: Color.fromARGB(255, 232, 232, 232).pt),
+                left: BorderSide(color: Color.fromARGB(255, 232, 232, 232).pt),
+                right: BorderSide(color: Color.fromARGB(255, 232, 232, 232).pt),
+                bottom: BorderSide(color: Color.fromARGB(255, 232, 232, 232).pt),
               ),
               borderRadius: BorderRadius.only(
                 bottomLeft: Radius.circular(9),
@@ -1332,10 +1333,10 @@ class _DownloadItem extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(11, 0, 0, 0),
                 child: Text(
                   model.fileName,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 16,
                     fontFamily: 'OCRF',
-                    color: Color.fromARGB(255, 30, 30, 30),
+                    color: Color.fromARGB(255, 30, 30, 30).pt,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
@@ -1344,10 +1345,10 @@ class _DownloadItem extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(11, 0, 0, 0),
                 child: Text(
                   "${_subtitle(model)} • ${Uri.parse(model.url).host}",
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 14,
                     fontFamily: 'OCRF',
-                    color: Color.fromARGB(255, 30, 30, 30),
+                    color: Color.fromARGB(255, 30, 30, 30).pt,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
@@ -1383,7 +1384,7 @@ class _DownloadItem extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(9, 10, 9, 10),
       child: Container(
         height: 49,
-        color: Colors.white,
+        color: Colors.white.pt,
         child: ListTile(
           contentPadding: EdgeInsets.zero,
           minTileHeight: 0,
@@ -1409,10 +1410,10 @@ class _DownloadItem extends StatelessWidget {
           ),
           title: Text(
             formatFileNameForDisplay(model.fileName),
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 16,
               fontFamily: 'OCRF',
-              color: Color.fromARGB(255, 30, 30, 30),
+              color: Color.fromARGB(255, 30, 30, 30).pt,
               letterSpacing: -0.4,
             ),
             maxLines: 1,
@@ -1422,11 +1423,11 @@ class _DownloadItem extends StatelessWidget {
             model.progress >= 1.0
                 ? "${_subtitle(model)} • ${Uri.parse(model.url).host}"
                 : "${_subtitle(model)}\n${Uri.parse(model.url).host}",
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 14,
               fontFamily: 'OCRF',
               letterSpacing: -0.6,
-              color: Color.fromARGB(255, 30, 30, 30),
+              color: Color.fromARGB(255, 30, 30, 30).pt,
             ),
             maxLines: model.progress >= 1.0 ? 1 : 2,
             overflow: TextOverflow.ellipsis,

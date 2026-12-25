@@ -1,5 +1,6 @@
 // ignore_for_file: deprecated_member_use, prefer_const_constructors, non_constant_identifier_names, use_build_context_synchronously
 
+import 'package:pesums/pesums_color.dart';
 import 'dart:ui';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
@@ -17,9 +18,9 @@ Widget _pSwitch({required bool value, required ValueChanged<bool> onChanged}) {
     value: value,
     onChanged: onChanged,
     activeTrackColor: const Color(0xFFFF6123),
-    activeColor: Colors.white,
-    inactiveTrackColor: const Color(0xFFE8E8E8),
-    inactiveThumbColor: Colors.white,
+    activeColor: Colors.white.pt,
+    inactiveTrackColor: const Color(0xFFE8E8E8).pt,
+    inactiveThumbColor: Colors.white.pt,
     trackOutlineColor: MaterialStateProperty.all(Colors.transparent),
     trackOutlineWidth: MaterialStateProperty.all(0),
     splashRadius: 0,
@@ -33,10 +34,10 @@ Widget _sectionHeader(String label) => Padding(
       padding: const EdgeInsets.fromLTRB(18, 22, 18, 6),
       child: Text(
         label.toUpperCase(),
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 12,
           fontFamily: 'BBQ',
-          color: Color.fromARGB(255, 138, 138, 138),
+          color: Color.fromARGB(255, 138, 138, 138).pt,
           letterSpacing: -1,
         ),
       ),
@@ -69,7 +70,7 @@ Widget _settingRow({
                     fontFamily: 'OCRF',
                     color: danger
                         ? const Color(0xFFCC3300)
-                        : const Color(0xFF111111),
+                        : const Color(0xFF111111).pt,
                     letterSpacing: -0.2,
                   ),
                 ),
@@ -80,8 +81,8 @@ Widget _settingRow({
                     fontSize: 12,
                     fontFamily: 'OCRF',
                     color: value
-                        ? const Color.fromARGB(255, 90, 90, 90)
-                        : const Color.fromARGB(255, 111, 111, 111),
+                        ? const Color.fromARGB(255, 90, 90, 90).pt
+                        : const Color.fromARGB(255, 111, 111, 111).pt,
                   ),
                 ),
               ],
@@ -133,26 +134,26 @@ Widget _settingRowSelect({
               children: [
                 Text(
                   title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 16,
                     fontFamily: 'OCRF',
-                    color: Color(0xFF111111),
+                    color: Color(0xFF111111).pt,
                     letterSpacing: -0.2,
                   ),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   currentLabel,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     fontFamily: 'OCRF',
-                    color: Color.fromARGB(255, 90, 90, 90),
+                    color: Color.fromARGB(255, 90, 90, 90).pt,
                   ),
                 ),
               ],
             ),
           ),
-          const Icon(Icons.keyboard_arrow_down, color: Color(0xFF999999)),
+          Icon(Icons.keyboard_arrow_down, color: Color(0xFF999999).pt),
         ],
       ),
     ),
@@ -168,7 +169,7 @@ void _showSelectSheet({
 }) {
   showModalBottomSheet(
     context: context,
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.white.pt,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
     ),
@@ -183,10 +184,10 @@ void _showSelectSheet({
                 alignment: Alignment.centerLeft,
                 child: Text(
                   title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: 'OCRF',
                     fontSize: 16,
-                    color: Color(0xFF111111),
+                    color: Color(0xFF111111).pt,
                   ),
                 ),
               ),
@@ -197,10 +198,10 @@ void _showSelectSheet({
                   activeColor: const Color(0xFFFF6123),
                   title: Text(
                     opt.label,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontFamily: 'OCRF',
                       fontSize: 15,
-                      color: Color(0xFF111111),
+                      color: Color(0xFF111111).pt,
                     ),
                   ),
                   onChanged: (v) {
@@ -216,10 +217,10 @@ void _showSelectSheet({
   );
 }
 
-Widget _divider() => const Divider(
+Widget _divider() => Divider(
       height: 1,
       thickness: 0.18,
-      color: Color(0xFFEEEEEE),
+      color: Color(0xFFEEEEEE).pt,
       indent: 18,
       endIndent: 18,
     );
@@ -328,11 +329,11 @@ class SiteSettingsPageState extends State<SiteSettingsPage> {
 
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      backgroundColor: const Color(0xFFFFFFFF),
+      backgroundColor: const Color(0xFFFFFFFF).pt,
       appBar: AppBar(
-        backgroundColor: const Color.fromARGB(0, 255, 255, 255),
-        foregroundColor: const Color.fromARGB(0, 255, 255, 255),
-        surfaceTintColor: const Color.fromARGB(0, 255, 255, 255),
+        backgroundColor: const Color.fromARGB(0, 255, 255, 255).pt,
+        foregroundColor: const Color.fromARGB(0, 255, 255, 255).pt,
+        surfaceTintColor: const Color.fromARGB(0, 255, 255, 255).pt,
         flexibleSpace: ClipRect(
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 46, sigmaY: 64),
@@ -341,16 +342,16 @@ class SiteSettingsPageState extends State<SiteSettingsPage> {
         ),
         title: Text(
           t['Sitset'] ?? 'Global Site Settings',
-          style: const TextStyle(
+          style: TextStyle(
             fontFamily: 'OCRF',
-            color: Color(0xFF222222),
+            color: Color(0xFF222222).pt,
             fontSize: 20,
             letterSpacing: -0.5,
           ),
         ),
         leading: IconButton(
           onPressed: () => Navigator.of(context).pop(),
-          icon: SvgPicture.asset('img/3.svg', height: 22, color: Colors.black),
+          icon: SvgPicture.asset('img/3.svg', height: 22, color: Colors.black.pt),
         ),
       ),
       body: ListView(
@@ -362,9 +363,9 @@ class SiteSettingsPageState extends State<SiteSettingsPage> {
               child: Text(
                 '\nThese are your global default settings. New sites and sites you haven’t visit yet will use them.\n'
                 'If you already changed a site settings in its (Shield Settings) that site keeps its own settings and ignores these.',
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'BBQ',
-                  color: Color.fromARGB(255, 97, 97, 97),
+                  color: Color.fromARGB(255, 97, 97, 97).pt,
                   fontSize: 12,
                   wordSpacing: 6,
                   letterSpacing: -1,
@@ -527,11 +528,11 @@ class SitSet extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      backgroundColor: const Color(0xFFFFFFFF),
+      backgroundColor: const Color(0xFFFFFFFF).pt,
       appBar: AppBar(
         toolbarHeight: 1,
-        backgroundColor: const Color(0xFFFFFFFF),
-        surfaceTintColor: Colors.white,
+        backgroundColor: const Color(0xFFFFFFFF).pt,
+        surfaceTintColor: Colors.white.pt,
         elevation: 0,
       ),
       body: SiteSettingsPage(),
